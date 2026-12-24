@@ -84,7 +84,7 @@ _FALLBACK_MODEL: dict[str, str] = {
     # broken credential.
     "google-vertex": "google/gemini-3.5-flash-lite",
     "aws-bedrock": "openai.gpt-oss-20b-1:0",
-    "local-ollama": "llama3.2:3b-instruct-q4_K_M",
+    "local-ollama": "qwen3:4b-instruct-2507-q4_K_M",
     "local-vllm": "default",
     "local-litellm": "prahari-triage",
     "custom": "default",

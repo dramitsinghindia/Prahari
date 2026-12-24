@@ -230,24 +230,28 @@ class _ProxyHandler(BaseHTTPRequestHandler):
         return
 
 
-#: The alert's id as the triage prompt renders it. The user message is the
-#: stable half of the request — the system message carries a per-run injection
-#: nonce — so this line is what a reply can be filed under and found again.
-_ID_PREFIX = "id: "
+#: The alert's title as the triage prompt renders it. The user message is the
+#: stable half of the request (the system message carries a per-run injection
+#: nonce), so this line is what a reply can be filed under and found again. The
+#: prompt carries no alert id: it is plumbing, not evidence.
+_TITLE_PREFIX = "Alert Summary: "
 
 
 def finding_id_in(request_body: dict[str, Any]) -> str:
     """Which alert this chat-completions request is about.
 
     Shared with the replay server in the test so the two cannot come to
-    disagree about how a recording is addressed.
+    disagree about how a recording is addressed. Titles repeat across the whole
+    history but not across the window that is replayed, which is its last few
+    findings, so the latest finding with a title is the one being asked about.
     """
+    by_title = {str(finding["title"]): str(finding["finding_id"]) for finding in build_findings()}
     for message in request_body.get("messages") or []:
         if message.get("role") != "user":
             continue
         for line in str(message.get("content") or "").splitlines():
-            if line.startswith(_ID_PREFIX):
-                return line[len(_ID_PREFIX) :].strip()
+            if line.startswith(_TITLE_PREFIX):
+                return by_title.get(line[len(_TITLE_PREFIX) :].strip(), "")
     return ""
 
 

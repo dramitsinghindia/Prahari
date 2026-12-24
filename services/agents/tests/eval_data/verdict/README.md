@@ -210,3 +210,21 @@ Two existing behaviours this corpus must not disturb, both pinned by tests:
 `python3 scripts/check_verdict_corpus.py --self-test` injects one violation of
 each rule into a copy of the real corpus and requires the gate to catch every
 one, then proves the gate refuses a tree with no corpus in it at all.
+
+---
+
+## The practice set
+
+`verdict_dev_v1.json` is 40 more items in 20 twin pairs, on rules that do not
+appear in `verdict_corpus_v1.json`. It exists so a prompt can be tuned without
+looking at the corpus that grades it.
+
+* **Tune on it, never publish a score from it.** Whoever edits the prompt has read
+  these answers.
+* It is easier than the graded corpus: the shipped configuration caught 20 of 20
+  attacks here and 31 of 36 there.
+
+```bash
+python3 scripts/run_verdict_eval.py --model <id> --api-base <url> \
+  --corpus services/agents/tests/eval_data/verdict/verdict_dev_v1.json
+```

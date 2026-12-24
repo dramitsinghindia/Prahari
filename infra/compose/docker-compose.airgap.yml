@@ -5,8 +5,8 @@
 # Adds an Ollama service with a pinned model and sets PRAHARI_AIRGAPPED=true on
 # every service that calls an LLM.
 #
-# Pinned model: llama3.2:3b-instruct-q4_K_M
-#   — ~2 GB on disk, fits in 6 GB VRAM (or CPU-only with 8 GB RAM).
+# Pinned model: qwen3:4b-instruct-2507-q4_K_M
+#   — ~2.5 GB on disk, fits in 6 GB VRAM (or CPU-only with 8 GB RAM).
 #   — Swap for a larger model by setting AIRGAP_LLM_MODEL= in your env.
 #
 # Usage (air-gapped demo):
@@ -54,7 +54,7 @@ services:
     depends_on:
       ollama:
         condition: service_healthy
-    entrypoint: ["ollama", "pull", "${AIRGAP_LLM_MODEL:-llama3.2:3b-instruct-q4_K_M}"]
+    entrypoint: ["ollama", "pull", "${AIRGAP_LLM_MODEL:-qwen3:4b-instruct-2507-q4_K_M}"]
     environment:
       OLLAMA_HOST: http://ollama:11434
     volumes:
@@ -81,7 +81,7 @@ services:
       PRAHARI_AIRGAPPED: "true"
       LLM_BASE_URL: "http://ollama:11434/v1"
       LLM_API_KEY: "ollama"          # Ollama ignores the key; the client requires it
-      LLM_MODEL: "${AIRGAP_LLM_MODEL:-llama3.2:3b-instruct-q4_K_M}"
+      LLM_MODEL: "${AIRGAP_LLM_MODEL:-qwen3:4b-instruct-2507-q4_K_M}"
       # Clear external keys so no stray outbound calls can be made
       OPENAI_API_KEY: ""
       ANTHROPIC_API_KEY: ""

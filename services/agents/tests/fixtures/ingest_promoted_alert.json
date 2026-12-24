@@ -1,0 +1,53 @@
+{
+  "_comment": "One alert as services/ingest and services/fusion produce it: normalized by the Go normalizer, promoted by app.services.promoter. The vendor's fields are in raw_event.raw_data, a JSON string. Hand-authored event (VRD-AWS-01-M), captured output.",
+  "alert": {
+    "tenant_id": "00000000-0000-0000-0000-0000000000de",
+    "title": "Break-glass administrative role assumed",
+    "severity": "high",
+    "risk_score": null,
+    "src_ip": null,
+    "dst_ip": null,
+    "hostname": null,
+    "username": null,
+    "file_hash": null,
+    "mitre_techniques": [],
+    "raw_event": {
+      "activity": {
+        "actor": {
+          "kind": "unknown"
+        },
+        "action": "assume.role",
+        "resource": {},
+        "location": {
+          "reputation_known": false,
+          "client": {}
+        },
+        "outcome": "unknown",
+        "session": {}
+      },
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_name": "Security Finding",
+      "class_uid": 2001,
+      "event_id": "128d21a0-7deb-559e-9d6a-50859e8af85d",
+      "ingest_time": "2026-12-24T03:14:23.031463418Z",
+      "message": "Break-glass administrative role assumed",
+      "metadata": {
+        "ingested_time": "2026-12-24T03:14:23Z",
+        "product": {
+          "name": "aws_cloudtrail",
+          "vendor_name": "aws_cloudtrail"
+        },
+        "tenant_uid": "00000000-0000-0000-0000-0000000000de",
+        "version": "1.1.0"
+      },
+      "raw_data": "{\"raw_event\":{\"actionsInSession\":[\"CreateAccessKey\",\"AttachUserPolicy\",\"StopLogging\"],\"changeTicket\":null,\"eventName\":\"AssumeRole\",\"mfaAuthenticated\":false,\"principal\":\"oncall.sre@example.com\",\"roleArn\":\"arn:aws:iam::210987654321:role/OrganizationAccountAccessRole\",\"sessionDurationSeconds\":3600,\"sourceIPAddress\":\"203.0.113.88\",\"sourceIpOwner\":\"hosting provider ASN, first observation for this principal\"},\"severity\":\"high\",\"source\":\"aws_cloudtrail\",\"title\":\"Break-glass administrative role assumed\"}",
+      "severity": "high",
+      "severity_id": 4,
+      "source_connector_id": "c1",
+      "tenant_uid": "00000000-0000-0000-0000-0000000000de",
+      "time": "2026-10-07T00:00:00Z"
+    },
+    "connector_type": "aws_cloudtrail"
+  }
+}

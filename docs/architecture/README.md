@@ -246,7 +246,7 @@ flowchart LR
         agt["services/agents<br/>Python · :8084"]
         web["apps/web<br/>Next.js · :3000"]
         llm["litellm<br/>LLM gateway · :4000"]
-        oll["ollama<br/>llama3.2:3b · :11434"]
+        oll["ollama<br/>qwen3:4b · :11434"]
         ti["services/threatintel<br/>Python · :8005"]
         qd[("Qdrant<br/>IOC + actor vectors")]
         conn["services/connectors<br/>Python · :8003"]
@@ -509,7 +509,7 @@ services moved into CORE to make that last clause true:
 * **`litellm`** — the gateway. Every `prahari-<role>` alias resolves here and
   nowhere else, so a CORE deployment *with* a provider key could not use it.
 * **`ollama` (+ a one-shot `ollama-pull`)** — the model behind the gateway,
-  pinned at `llama3.2:3b-instruct-q4_K_M` (~2 GB, CPU-only). Promoted from the
+  pinned at `qwen3:4b-instruct-2507-q4_K_M` (~2.5 GB, CPU-only). Promoted from the
   air-gapped overlay, where this pairing was already proven end to end. Without
   it the gateway in CORE could route a key nobody had.
 * **`threatintel` + `qdrant`** — the CISA Known Exploited Vulnerabilities feed,

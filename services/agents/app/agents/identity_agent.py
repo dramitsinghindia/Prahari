@@ -21,7 +21,8 @@ from app.llm import safe_ainvoke
 from app.llm.factory import make_chat_model
 from app.llm.prompt_registry import prompt_text
 from app.models.state import AgentStatus, InvestigationState
-from app.prompt_serialization import format_extra_fields_for_llm, summarize_structure_for_llm
+from app.prompt_serialization import summarize_structure_for_llm
+from app.prompting.evidence import render_evidence
 
 logger = structlog.get_logger()
 
@@ -78,25 +79,21 @@ def _build_identity_context(state: InvestigationState) -> str:
             "Previous login:\n" + summarize_structure_for_llm(raw["previous_login"], label="previous_login", max_lines=16, max_depth=2)
         )
 
-    extra_keys = {
-        k
-        for k in raw
-        if k
-        not in {
-            "severity",
-            "risk_score",
-            *identity_fields,
-            "login_attempts",
-            "failed_count",
-            *geo_fields,
-            *priv_fields,
-            "timestamp",
-            "previous_login",
-        }
+    rendered = {
+        "severity",
+        "risk_score",
+        *identity_fields,
+        "login_attempts",
+        "failed_count",
+        *geo_fields,
+        *priv_fields,
+        "timestamp",
+        "previous_login",
+        "title",
     }
-    if extra_keys:
-        extras = {k: raw[k] for k in sorted(extra_keys)[:8]}
-        parts.append("Additional fields:\n" + format_extra_fields_for_llm(extras, max_keys=8))
+    evidence = render_evidence(raw, exclude=rendered)
+    if evidence:
+        parts.append("Evidence (fields from the source event):\n" + evidence)
 
     return wrap_untrusted("\n".join(parts), label="identity_telemetry")
 

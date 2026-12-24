@@ -97,7 +97,7 @@ After changing a model override, [recreate the gateway with the active
 deployment's Compose files](#apply-and-verify-gateway-changes). To roll back,
 clear the override and repeat those steps.
 
-Both tiers default to `ollama_chat/llama3.2:3b-instruct-q4_K_M`.
+Both tiers default to `ollama_chat/qwen3:4b-instruct-2507-q4_K_M`.
 A normal `make up` starts the gateway and bundled Ollama without provider keys.
 Once the weights are available, the model can answer; if inference is
 unavailable, Prahari uses its deterministic fallback. Gateway liveness alone

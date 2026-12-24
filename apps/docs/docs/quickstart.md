@@ -277,7 +277,7 @@ not wait for health the way `make up-full` does.
 **What this gives you about AI.** CORE contains both halves: the `litellm`
 gateway, which is the only thing that resolves Prahari's task aliases
 (`prahari-triage`, `prahari-investigation`, …), and `ollama` running a pinned
-~2 GB `llama3.2:3b-instruct-q4_K_M` behind it. Neither was there to begin with,
+~2.5 GB `qwen3:4b-instruct-2507-q4_K_M` behind it. Neither was there to begin with,
 and moving only the first was only half the fix: a gateway with no model still
 left the default install routing a key nobody had
 ([ADR-0006](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0006-llm-gateway-in-core.md)).

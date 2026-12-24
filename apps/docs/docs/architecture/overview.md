@@ -110,7 +110,7 @@ so this table cannot drift from the compose file without failing CI.
 | `realtime` | Node.js · `ws` | 4000 | 8086 | core | Per-channel WebSocket fan-out, VAPID Web Push |
 | `threatintel` | Python | 8005 | 8005 | core | CISA KEV polling with no credentials; MISP, OTX and TAXII feeds register only when an operator supplies a URL and credentials. Threat-actor attribution |
 | `litellm` | — (image) | 4000 | 4000 | core | LLM gateway; every `prahari-<role>` alias resolves here and nowhere else |
-| `ollama` | — (image) | 11434 | 11434 | core | The local model behind the gateway, pinned at `llama3.2:3b-instruct-q4_K_M` |
+| `ollama` | — (image) | 11434 | 11434 | core | The local model behind the gateway, pinned at `qwen3:4b-instruct-2507-q4_K_M` |
 | `actions` | Python | 8085 | 8002 | core | Governed capability execution and post-action verification |
 | `connectors` | Python | 8003 | 8088 | core | Scheduled vendor polling, credential vault, federated query translators |
 | `enrichment` | Go | 8082 | 8080 | full | IOC enrichment fan-out (VT, AbuseIPDB, GreyNoise) |

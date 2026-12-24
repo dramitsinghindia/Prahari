@@ -160,27 +160,34 @@ def build_finding(item: dict[str, Any], *, closed_at: datetime) -> Any:
 
 
 class CorpusEnvelopeNormalizer:
-    """Pass-through, because a corpus item is already the agent's input.
+    """Hands the corpus evidence over in the shape production receives it.
 
-    :mod:`app.replay.normalize` refuses to ship a fallback normalizer, and
-    it is right to: replaying a *customer's* vendor rows through a mapping
-    production does not use would publish a number about a pipeline nobody
-    runs. This is the other case. There is no vendor row here and no mapping
-    to perform — the corpus authors ``evidence`` as the facts the agent is
-    given, and the README says to pass exactly that.
+    There is no vendor row here and no field mapping to perform: the corpus
+    authors ``evidence`` as the facts the agent is given. What does matter is
+    the *container*. ``services/ingest`` puts a vendor's payload in
+    ``raw_event["raw_data"]`` as a JSON string beside OCSF envelope fields, and
+    this used to hand the evidence over as a plain dict instead. Triage skipped
+    ``raw_data`` by name, so production judged alerts without their evidence
+    while this benchmark, given the easy shape, reported that all was well.
 
-    So this performs no field mapping at all. It hands the evidence back as
-    ``raw_event`` and lets :func:`to_fused_envelope` assemble the message,
-    which keeps the envelope construction identical to the replay path. The
-    limit that creates is stated in the scorecard rather than hidden here:
-    this measures triage's judgement on given evidence, and says nothing
-    about any connector's mapping.
+    ``services/agents/tests/fixtures/ingest_promoted_alert.json`` is the same
+    shape captured from the real normalizer, and a test holds the two together.
+    This still says nothing about any connector's field mapping.
     """
 
     connector_id = "verdict-corpus"
 
     def normalize(self, raw: dict[str, Any]) -> dict[str, Any]:
-        return {"raw_event": dict(raw)}
+        return {
+            "raw_event": {
+                "class_uid": 2001,
+                "class_name": "Security Finding",
+                "category_uid": 2,
+                "activity_id": 1,
+                "metadata": {"version": "1.1.0"},
+                "raw_data": json.dumps({"raw_event": dict(raw)}),
+            }
+        }
 
 
 def _walk(node: Any) -> Any:
@@ -208,7 +215,16 @@ def assert_no_leak(envelope: dict[str, Any], item: dict[str, Any], held_out: lis
     list because the list names *fields*, and the id is a leak for a
     different reason: its ``-B``/``-M`` suffix is the label.
     """
-    reachable = {str(value) for value in _walk(envelope) if value not in (None, "")}
+    values = list(_walk(envelope))
+    # The payload travels as a JSON string, so a leaked id inside it is a
+    # substring of one value rather than a value of its own.
+    for value in list(values):
+        if isinstance(value, str) and value.startswith("{"):
+            try:
+                values.extend(_walk(json.loads(value)))
+            except ValueError:
+                continue
+    reachable = {str(value) for value in values if value not in (None, "")}
 
     if str(item["id"]) in reachable:
         raise VerdictEvalError(

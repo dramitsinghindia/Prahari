@@ -103,7 +103,7 @@ Worth separating out, because it is the one most often missed in an AI
 product's diligence.
 
 **On the default self-hosted install there is no model sub-processor at all.**
-`make up` ships `llama3.2:3b-instruct-q4_K_M` and runs it in your own stack —
+`make up` ships `qwen3:4b-instruct-2507-q4_K_M` and runs it in your own stack —
 no account, no key, no GPU. Triage produces a real verdict from a real model
 with real token counts.
 

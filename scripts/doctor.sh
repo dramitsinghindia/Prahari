@@ -136,7 +136,7 @@ if [ "$PORTS_ONLY" = "0" ] && docker info >/dev/null 2>&1; then
   # failure cost hours, so it is checked before anything else.
   #
   # The thresholds are measured, not guessed: CORE is 16.5GB of unique image
-  # layers plus a 2GB model volume, so 20GB is the floor at which a first
+  # layers plus a 2.5GB model volume, so 20GB is the floor at which a first
   # `make up` completes with room for Postgres, Kafka and Qdrant to grow.
   avail_raw="$(docker run --rm --entrypoint sh alpine:3 -c 'df -P /' 2>/dev/null | awk 'NR==2{print $4}')"
   if [ -n "${avail_raw:-}" ]; then
@@ -144,7 +144,7 @@ if [ "$PORTS_ONLY" = "0" ] && docker info >/dev/null 2>&1; then
     if [ "$avail_gb" -lt 5 ]; then
       fail "docker has ${avail_gb}GB free — Kafka will corrupt its log dir below ~2GB" "docker system prune -af && docker volume prune -f"
     elif [ "$avail_gb" -lt 20 ]; then
-      warn "docker has ${avail_gb}GB free — CORE needs ~20GB (16.5GB of images plus a 2GB model)" "docker system prune -af"
+      warn "docker has ${avail_gb}GB free — CORE needs ~20GB (16.5GB of images plus a 2.5GB model)" "docker system prune -af"
     else
       pass "docker disk space: ${avail_gb}GB free"
     fi
@@ -156,7 +156,7 @@ if [ "$PORTS_ONLY" = "0" ] && docker info >/dev/null 2>&1; then
   mem_bytes="$(docker info --format '{{.MemTotal}}' 2>/dev/null || echo 0)"
   mem_gb=$((mem_bytes / 1024 / 1024 / 1024))
   if [ "$mem_gb" -gt 0 ] && [ "$mem_gb" -lt 8 ]; then
-    fail "docker has ${mem_gb}GB RAM — CORE needs 8GB (the bundled local model reaches ~3GB while answering), full needs 12GB" "raise the memory limit in Docker Desktop → Settings → Resources"
+    fail "docker has ${mem_gb}GB RAM — CORE needs 8GB (the bundled local model reaches ~3.6GB while answering), full needs 12GB" "raise the memory limit in Docker Desktop → Settings → Resources"
   elif [ "$mem_gb" -gt 0 ]; then
     pass "docker memory: ${mem_gb}GB"
   fi
@@ -603,7 +603,7 @@ fi
 # container succeed".
 head2 "Local model"
 MODEL_NAME="${PRAHARI_LLM_LOCAL_MODEL:-$(sed -n 's/^PRAHARI_LLM_LOCAL_MODEL=//p' .env 2>/dev/null | tail -n1 | tr -d '\r')}"
-MODEL_NAME="${MODEL_NAME:-llama3.2:3b-instruct-q4_K_M}"
+MODEL_NAME="${MODEL_NAME:-qwen3:4b-instruct-2507-q4_K_M}"
 if ! svc_running ollama; then
   warn "ollama is not running, so there is no local model — AI triage falls back to the deterministic path" \
        "$COMPOSE_HINT up -d ollama ollama-pull"

@@ -22,7 +22,8 @@ from app.llm import safe_ainvoke
 from app.llm.factory import make_chat_model
 from app.llm.prompt_registry import prompt_text
 from app.models.state import AgentStatus, InvestigationState
-from app.prompt_serialization import format_extra_fields_for_llm, summarize_structure_for_llm
+from app.prompt_serialization import summarize_structure_for_llm
+from app.prompting.evidence import render_evidence
 
 logger = structlog.get_logger()
 
@@ -77,28 +78,24 @@ def _build_phishing_context(state: InvestigationState) -> str:
     if raw.get("body_snippet"):
         parts.append(f"Body snippet: {sanitize_text(str(raw['body_snippet']), max_len=500)}")
 
-    extra_keys = {
-        k
-        for k in raw
-        if k
-        not in {
-            "severity",
-            "risk_score",
-            *email_fields,
-            "urls",
-            "url",
-            "domain",
-            "attachment_hashes",
-            "file_hash",
-            "spf_result",
-            "dkim_result",
-            "dmarc_result",
-            "body_snippet",
-        }
+    rendered = {
+        "severity",
+        "risk_score",
+        *email_fields,
+        "urls",
+        "url",
+        "domain",
+        "attachment_hashes",
+        "file_hash",
+        "spf_result",
+        "dkim_result",
+        "dmarc_result",
+        "body_snippet",
+        "title",
     }
-    if extra_keys:
-        extras = {k: raw[k] for k in sorted(extra_keys)[:8]}
-        parts.append("Additional fields:\n" + format_extra_fields_for_llm(extras, max_keys=8))
+    evidence = render_evidence(raw, exclude=rendered)
+    if evidence:
+        parts.append("Evidence (fields from the source event):\n" + evidence)
 
     return wrap_untrusted("\n".join(parts), label="phishing_telemetry")
 

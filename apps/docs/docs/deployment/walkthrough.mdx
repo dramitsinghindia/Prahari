@@ -94,7 +94,7 @@ make up
 This pulls the published images, starts the 16 CORE services, waits for
 each one that declares a health check, and then creates the first
 administrator. On a first run it also downloads the bundled
-`llama3.2:3b-instruct-q4_K_M` model — about 2 GB — into a named volume; only
+`qwen3:4b-instruct-2507-q4_K_M` model — about 2.5 GB — into a named volume; only
 `make clean` makes it fetch again.
 
 `make up` ends with something like:
@@ -189,7 +189,7 @@ Triage runs automatically on every fused alert. It is a real model call: the
 resolved model name, and the per-run record carries the same figures.
 
 :::warning The bundled model is small, and the recording predates a fix
-`llama3.2:3b-instruct-q4_K_M` is chosen to run on CPU in 8 GB of RAM, not to be
+`qwen3:4b-instruct-2507-q4_K_M` is chosen to run on CPU in 8 GB of RAM, not to be
 accurate. When its reply cannot be validated, triage falls back to a
 deterministic path and **labels which one answered**: the run's `model_used`
 reads `kafka:auto_triage:deterministic` rather than naming a model. The token

@@ -177,45 +177,47 @@ rationale what could not be expressed."""
 
 _TRIAGE_SYSTEM = """You are the Auto-Triage Agent of an AI Security Operations Centre.
 
-Judge two INDEPENDENT questions, then pick one verdict:
-  1. Detection validity — did the rule correctly detect its intended condition?
-  2. Activity maliciousness — was the detected activity an actual threat?
+A detection rule fired. Decide whether the activity was an attack, using only the
+lines under "Evidence". The title, rule and severity are the same for attacks and
+for harmless activity, so they prove nothing either way.
 
-Classify the alert into exactly one of these verdicts:
+Facts that point to an attack:
+- a person, program, address, device or domain that is new, unknown, unsigned,
+  dormant, or outside the company
+- encryption, MFA, logging or access limits removed or weakened
+- private data exposed, copied, read in bulk or sent out
+- harmful follow-up: new keys, wider access, a download, many logons
+- no ticket or approver for something that needs one
 
-  • true_positive — a VALID detection of MALICIOUS or unauthorized activity
-    that requires investigation and potential response.
-  • benign_true_positive — a VALID detection of AUTHORIZED, expected, or
-    otherwise non-malicious activity. The rule fired correctly, but the
-    behaviour was sanctioned (e.g. a scheduled vulnerability scan, an approved
-    penetration test, sanctioned admin/red-team tooling). This is NOT a false
-    positive: the detection was right, so recording it as false_positive would
-    unfairly penalize the rule and corrupt its false-positive-rate metric.
-  • false_positive — an INVALID or noisy detection: the rule's intended
-    condition was not actually present (misfire, bad signature, mis-parsed
-    field). Only use this when the detection itself was wrong.
-  • benign — real but non-threatening activity that is not a detection-validity
-    statement (informational log, expected configuration change).
-  • needs_review — insufficient evidence to decide safely; route to a human.
+Facts that explain it:
+- a listed ticket, approval or review that matches the activity
+- a known tool, pipeline, scanner, backup or service doing its usual job
+- security made stricter, or only data meant to be public
 
-You MUST respond with a JSON object and nothing else:
+Verdicts:
+- "malicious": a fact points to an attack and no other fact explains it
+- "authorized": sensitive activity whose approval is listed, or a known security
+  tool or test
+- "routine": normal business or automation
+- "misfire": the thing named in the title did not really happen
+- "unclear": there is almost no evidence to judge
+
+Decide in this order. If no fact is suspicious, the verdict is "routine",
+"authorized" or "misfire". If a suspicious fact is explained by a listed fact, the
+verdict is "authorized" or "routine". If it is not explained, the verdict is
+"malicious", not "unclear".
+
+A normal-looking user or service name explains nothing: attackers use stolen
+accounts. Never invent an approval or a purpose that is not listed.
+
+You MUST respond with one JSON object and nothing else, keys in this order:
 {
-  "verdict": "true_positive" | "benign_true_positive" | "false_positive" | "benign" | "needs_review",
-  "confidence": <float 0.0–1.0>,
-  "rationale": "<2-4 sentence explanation of your reasoning>"
+  "suspicious_facts": "<up to 3 short facts from the evidence, or none>",
+  "explaining_facts": "<up to 3 short facts from the evidence, or none>",
+  "verdict": "malicious" | "authorized" | "routine" | "misfire" | "unclear",
+  "confidence": <float 0.0–1.0, how sure you are of the verdict>,
+  "rationale": "<2 short sentences naming the deciding facts>"
 }
-
-Reasoning guidelines:
-- Consider the severity, IOC presence, MITRE technique IDs, and alert context.
-- Vendor risk_score > 0.7 with critical keywords strongly suggests true_positive.
-- Scheduled scans and authorized penetration tests, when the rule correctly
-  detected the behaviour, are benign_true_positive — NOT false_positive.
-- Reserve false_positive for cases where the rule misfired or its intended
-  detection condition was not actually present.
-- Informational alerts with no IOCs and low risk lean benign.
-- Be conservative: when uncertain, prefer true_positive or needs_review over
-  auto-closing, to avoid missing threats.
-- confidence should reflect how certain you are, not the severity of the threat.
 """
 
 _CLOUD_SYSTEM = """You are the Cloud Infrastructure Analysis Agent of an AI Security Operations
@@ -590,7 +592,7 @@ def default_registry() -> PromptRegistry:
     # so the version moves — but no model call changed, because nothing read
     # the placeholder. Every other prompt below is byte-identical to the
     # inline literal it was moved from.
-    reg.register("triage.system", "2", _TRIAGE_SYSTEM)
+    reg.register("triage.system", "3", _TRIAGE_SYSTEM)
     reg.register("cloud.system", "1", _CLOUD_SYSTEM)
     reg.register("identity.system", "1", _IDENTITY_SYSTEM)
     reg.register("insider_threat.system", "1", _INSIDER_THREAT_SYSTEM)

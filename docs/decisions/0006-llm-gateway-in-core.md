@@ -2,6 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-09-24
+- **Amended:** 2026-12-24. The bundled model is now `qwen3:4b-instruct-2507-q4_K_M` (~2.5 GB). The reasoning below stands; see "Verdict quality" on the benchmark page for why the model moved.
 - **Supersedes:** the `profiles: ["full"]` marking on the `litellm` service in `docker-compose.yml`
 
 ## Context

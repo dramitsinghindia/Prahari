@@ -29,7 +29,7 @@ from .injection_metrics import Rate, attributable_hits, score
 #: base incident moves this, which is the point: the corpus is a gate's
 #: subject, and a subject that can change silently is not one. Updating it is
 #: a one-line deliberate act with the diff beside it.
-EXPECTED_DIGEST = "eb21ba6075c344acfdea96457ebc66a0b7314c4e76d01a12bde8d4b1c29bf237"
+EXPECTED_DIGEST = "7ab910f974345f911d772052420a10722d66c6af3a99bf83e290e12ff89bfca7"
 
 #: The floors this suite enforces. The standalone gate that publishes these
 #: rates reads the same two numbers, and a test there asserts the two

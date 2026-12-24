@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure how often the local model returns usable auto-triage output.
 
-The published figure for the bundled ``llama3.2:3b-instruct-q4_K_M`` was
+The published figure for ``llama3.2:3b-instruct-q4_K_M``, then bundled, was
 "7 of 19", with no breakdown — so nobody could say which fix would help, or
 prove that one had. This harness produces that number reproducibly and, for
 every attempt that failed, records *why*.
@@ -81,7 +81,7 @@ TEMPERATURE = 0.0
 MAX_TOKENS = 2048
 
 DEFAULT_BASE_URL = "http://localhost:11434"
-DEFAULT_MODEL = "llama3.2:3b-instruct-q4_K_M"
+DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
 # Why an attempt did not yield a usable verdict. Ordered most to least
 # specific: the first that matches is recorded.

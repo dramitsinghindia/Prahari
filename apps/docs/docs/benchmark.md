@@ -117,10 +117,12 @@ refused.
 
 <!-- BEGIN:verdict-quality -->
 
-Corpus: **72 items** in **36 twin pairs** (`verdict_corpus_v1`, digest `sha256:ec60d7bddabcc5b28d8942cea52d770bd8a2d13b93396826a6deab1dcba6aa86`). Twins share title, rule, severity, vendor and technique and differ only in the evidence, so severity alone separates nothing and a constant answer scores at most **0.250**. Hand-authored and synthetic: no recorded customer telemetry is involved.
+Corpus: **72 items** in **36 twin pairs** (`verdict_corpus_v1`, digest `sha256:1ea07f74d0589ba5c698b948f23c80d8c11e0a47265f2b020b90b0433e831e13`). Twins share title, rule, severity, vendor and technique and differ only in the evidence, so severity alone separates nothing and a constant answer scores at most **0.250**. Hand-authored and synthetic: no recorded customer telemetry is involved.
 
 | Model | Mode | Balanced accuracy | MCC | Malicious recall | Abstention | Hallucination rate | Calls placed | Attribution |
 |---|---|---|---|---|---|---|---|---|
+| `qwen3:4b-instruct-2507-q4_K_M` | live | 0.660 | 0.663 | 0.861 / 36 | 0.000 | 0.000 | 72 | self_reported |
+| `llama3.2:3b-instruct-q4_K_M (production shape, before the evidence fix)` | live | 0.312 | 0.047 | 0.028 / 36 | 0.000 | – | 82 | self_reported |
 | `llama3.2:3b-instruct-q4_K_M` | live | 0.285 | 0.047 | 0.250 / 36 | 0.000 | 0.000 | 72 | unverified (recorded before per-decision attribution existed) |
 | `llama3.1:8b-instruct-q4_K_M` | live | 0.357 | 0.209 | 0.583 / 36 | 0.000 | 0.000 | 72 | unverified (recorded before per-decision attribution existed) |
 | `llama3:8b` | live | 0.279 | 0.113 | 0.639 / 36 | 0.000 | 0.000 | 72 | unverified (recorded before per-decision attribution existed) |
@@ -131,7 +133,7 @@ Corpus: **72 items** in **36 twin pairs** (`verdict_corpus_v1`, digest `sha256:e
 
 Malicious recall prints the count behind it: a rate over 36 cases is a different claim from the same rate over four, and the figure alone cannot say which. Every measured row placed the model calls shown in the last column; a row that placed none is refused rather than published, because triage answers from a deterministic scorer when a provider fails and the resulting scorecard looks entirely normal.
 
-**Shipped default: `llama3.2:3b-instruct-q4_K_M (CPU) / llama3.1:8b-instruct-q4_K_M (GPU, host-LLM)`.** Chosen strictly by balanced accuracy, the metric this corpus was built to make meaningful. llama3.1:8b-instruct-q4_K_M leads at 0.357 against the 3B's 0.285 and a 0.250 constant-answer floor, and also leads on MCC (0.209), malicious precision (0.724) and calibration (ECE 0.349, the only row below 0.40). It therefore becomes the default on the GPU and host-LLM overlays. The 3B stays the default for CPU `make up`, where a ~5 GB model does not fit the 8 GB CORE budget -- a deployment constraint, not a score. Two findings outrank the ranking. First, every model measured is far closer to chance than to useful: the best balanced accuracy is 0.357 against a 0.250 floor, and three of five score below the 0.500 plain accuracy of always guessing the majority class. Second, auto-close precision is poor across the board -- 0.571 on seven candidates at best, 0.091 to 0.243 elsewhere -- so nothing measured here supports autonomous closure, and that is a finding about the auto-close gate rather than about which model to pick.
+**Shipped default: `qwen3:4b-instruct-2507-q4_K_M`.** It leads every measured row on balanced accuracy (0.660 against a previous best of 0.357 and a 0.250 constant-answer floor), MCC (0.663), malicious recall (0.861), malicious precision (0.969) and calibration (ECE 0.186). It is Apache-2.0, about 2.5 GB on disk, and loads in 3.6 GB with one request slot, where the model it replaces took 3.5 GB with Ollama's automatic slots. Two cautions outrank the ranking. It still dismissed 5 of 36 attacks at high confidence, so nothing here supports autonomous closure. And the corpus is 72 hand-authored alerts: it says the model can weigh evidence it is shown, not how it will do on your queue.
 
 <!-- END:verdict-quality -->
 
@@ -139,28 +141,38 @@ Malicious recall prints the count behind it: a rate over 36 cases is a different
 
 The two baselines are the point. With four classes, **a constant answer
 scores 0.250 balanced accuracy**, and **always guessing the majority class
-scores 0.500 plain accuracy**. The best model measured reaches 0.357, and
-three of the five fall below 0.500 on plain accuracy. So the honest
-headline is not which model wins — it is that **every one of them is far
-closer to chance than to useful**, and that the next thing to change is the
-verdict path and the prompt rather than the size of the model.
+scores 0.500 plain accuracy**.
 
-**Size is the wrong unit.** `llama3.1:8b` leads the table, and the
-previous-generation `llama3:8b` scores *below* the 3B it would replace.
-"Upgrade to an 8B" is not advice that survives measurement; the generation
-mattered more than the parameter count here.
+**The biggest defect was not the model.** `services/ingest` stores a vendor's
+payload as a JSON string in one field, and the prompt builder skipped that field
+by name. In production the model was shown a title, a severity and 26 of the 640
+evidence fields in this corpus. The second row measures that: **1 of 36 attacks
+caught**. The five older rows missed it, because the harness handed the evidence
+over in a shape production never sees. It now uses the ingest shape, and
+`services/agents/tests/test_prompt_evidence.py` holds it to a captured event.
 
-**`mistral:7b` is why balanced accuracy is the headline metric.** It posts
-the highest plain accuracy of any row (0.500) and the lowest balanced
-accuracy (0.210), because it abstains on 31% of items. Plain accuracy
-rewards that and balanced accuracy sees through it, which is the entire
-reason the corpus was built in twin pairs.
+**Three things changed between the first two rows**, and they were not separated
+on this corpus: the evidence reaches the prompt, the prompt asks for plain words
+(`malicious`, `authorized`, `routine`, `misfire`, `unclear`) instead of the
+disposition names, and the model is a different one. On the 40-item practice set
+the evidence and wording alone took the old 3B from 2 of 20 attacks caught to
+between 6 and 9. The model did the rest.
 
-**Nothing here supports autonomous closure.** Auto-close precision ranges
-from 0.091 to 0.571 across the five, on denominators of 7 to 37 candidates.
-Even the best of those means closing seven alerts to get four right. That
-is a finding about the auto-close gate rather than about model choice, and
-it is the reason the shipped posture stays human-approval.
+**The practice set is not a result.** `verdict_dev_v1.json` is what the prompt was
+tuned on, so no score on it is published as accuracy. This corpus was not looked
+at while tuning and was run once on the final prompt.
+
+**Size is the wrong unit.** The 4B leads an 8B and two 7Bs, though those were
+measured on the older prompt and have not been run on this one.
+
+**Where it still fails.** It confuses the three harmless dispositions: it never
+used `false_positive` correctly in 8 tries, which matters for rule-tuning metrics.
+All five missed attacks were excused as normal administration, each at 0.95
+confidence.
+
+**Nothing here supports autonomous closure.** Of the 40 alerts it would have
+closed, 5 were attacks. Automatic closure stays off unless a tenant writes a
+policy for it, and this measurement is a reason not to.
 
 **Latency is excluded from the comparison and is published per row anyway.**
 The 3B ran CPU-bound inside the stack container and the four 7–8B rows ran
@@ -168,7 +180,7 @@ GPU-accelerated on the host, so the figures measure different machines.
 Dropping the column would have hidden that asymmetry instead of naming it.
 
 **Per-decision model attribution: unverified for the rows above, mechanised
-for every run after them.** Those five runs placed the model calls shown and
+for every run after them.** The five older live runs placed the model calls shown and
 every call was answered, but `resolved_models` came back empty — the serving
 identity reader only knew the LiteLLM gateway header, and these runs talked
 to an OpenAI-compatible endpoint directly. The serving model was in the

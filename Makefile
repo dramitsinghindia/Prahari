@@ -280,20 +280,20 @@ up-host-llm: env _ports _refresh _schema_guard
 # out from a verdict that reads oddly a week later.
 #
 # Three distinguishable answers, because two of them are fine and only one is
-# a problem. Still downloading is the ordinary first run (the model is ~2 GB);
+# a problem. Still downloading is the ordinary first run (the model is ~2.5 GB);
 # present is the steady state and says nothing; absent is the one that needs
 # words. Reporting a download in progress as a missing model would be exactly
 # the wrong-subsystem diagnostic this work exists to remove.
 #
 # The match is on the full `name:tag`, not the family before the colon. A
-# deployment pinned to `llama3.2:3b-instruct-q4_K_M` that somehow has
+# deployment pinned to `qwen3:4b-instruct-2507-q4_K_M` that somehow has
 # `llama3.2:1b` instead does not have its model, and reporting that it does
 # would be the same shape of wrong answer as everything else here.
 #
 # Never fails. It is a report.
 _llm_note:
 	@model="$${PRAHARI_LLM_LOCAL_MODEL:-$$(sed -n 's/^PRAHARI_LLM_LOCAL_MODEL=//p' .env 2>/dev/null | tail -1)}"; \
-	model="$${model:-llama3.2:3b-instruct-q4_K_M}"; \
+	model="$${model:-qwen3:4b-instruct-2507-q4_K_M}"; \
 	state=$$($(COMPOSE) ps -a --format '{{.Service}}|{{.State}}' 2>/dev/null | awk -F'|' '$$1=="ollama-pull"{print $$2}'); \
 	if [ "$$state" = "running" ]; then \
 	  echo "  The local model ($$model) is still downloading in the background."; \

@@ -111,7 +111,7 @@ reserved. A natively-installed Ollama *does* use Metal:
 ```bash
 brew install ollama
 OLLAMA_HOST=0.0.0.0 ollama serve          # in its own terminal
-ollama pull llama3.2:3b-instruct-q4_K_M
+ollama pull qwen3:4b-instruct-2507-q4_K_M
 make up-host-llm
 ```
 

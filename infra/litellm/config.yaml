@@ -23,11 +23,11 @@
 # Every alias below takes its backend from the environment rather than naming
 # one inline, and docker-compose.yml supplies the defaults. Out of the box those
 # defaults point at the **Ollama service bundled in CORE**, running a pinned
-# ~2 GB llama3.2:3b-instruct-q4_K_M sized for CPU-only inference in 8 GB of RAM.
+# ~2.5 GB qwen3:4b-instruct-2507-q4_K_M sized for CPU-only inference in 8 GB of RAM.
 # That is why a default `make up` can do real AI triage with no API key and no
 # account: the local model is the floor, not a stub.
 #
-# It is a 3B quantized model. It is genuinely doing the work — real tokens, real
+# It is a 4B quantized model. It is genuinely doing the work — real tokens, real
 # cost accounting, real generated text — and it is not as good as a frontier
 # model. **To upgrade**, put a provider key in `.env` and set the two model
 # variables beside it:
@@ -122,25 +122,13 @@ model_list:
   #   a bigger local     PRAHARI_LLM_MODEL_DEEP=ollama_chat/llama3.1:8b
   #                      (pull it first: docker compose exec ollama ollama pull llama3.1:8b)
   #
-  # On "a bigger local": pick by measurement, and mind the generation. Graded
-  # on the 72-item balanced verdict corpus, five local models came out:
-  #
-  #   llama3.1:8b-instruct-q4_K_M   0.357 balanced  ECE 0.349   <- best
-  #   llama3.2:3b-instruct-q4_K_M   0.285 balanced  ECE 0.442   <- CPU default
-  #   llama3:8b                     0.279 balanced  ECE 0.421
-  #   qwen2.5:7b-instruct-q4_K_M    0.260 balanced  ECE 0.594
-  #   mistral:7b-instruct-v0.3      0.210 balanced  ECE 0.366
-  #
-  # So "8B" is not the useful unit: llama3.1:8b leads and the previous-
-  # generation llama3:8b scores below the 3B it would replace. The GPU and
-  # host-LLM overlays already default to the winner; this line is for anyone
-  # routing a single role by hand.
-  #
-  # Two caveats that outrank the ranking. A constant answer scores 0.250, so
-  # every row here is far closer to chance than to useful. And auto-close
-  # precision is poor across all five (0.091-0.571 on 7-37 candidates), so
-  # nothing measured supports autonomous closure on any of them. Re-grade
-  # with `scripts/run_verdict_eval.py` before moving a deployment.
+  # On "a bigger local": pick by measurement, not by size. On the 72-item
+  # balanced verdict corpus, where a constant answer scores 0.250, the shipped
+  # qwen3:4b-instruct-2507-q4_K_M scores 0.660. The 8B and 7B models measured
+  # before it scored 0.210 to 0.357, on an older prompt. Re-grade with
+  # `scripts/run_verdict_eval.py` before moving a deployment, and do not read
+  # any of these as support for closing alerts without a human: the best row
+  # still dismissed 5 of 36 attacks.
   #
   # Set a per-alias PRAHARI_LLM_MODEL_* value in .env to override only one backend.
   # The Compose launcher fills in tier values for unset or blank overrides.

@@ -22,7 +22,8 @@ from app.llm import safe_ainvoke
 from app.llm.factory import make_chat_model
 from app.llm.prompt_registry import prompt_text
 from app.models.state import AgentStatus, InvestigationState
-from app.prompt_serialization import format_extra_fields_for_llm, summarize_structure_for_llm
+from app.prompt_serialization import summarize_structure_for_llm
+from app.prompting.evidence import render_evidence
 
 logger = structlog.get_logger()
 
@@ -90,30 +91,26 @@ def _build_insider_context(state: InvestigationState) -> str:
     if raw.get("baseline_deviation"):
         parts.append(f"Baseline deviation: {raw['baseline_deviation']}")
 
-    extra_keys = {
-        k
-        for k in raw
-        if k
-        not in {
-            "severity",
-            "risk_score",
-            *user_fields,
-            *activity_fields,
-            "access_time",
-            "timestamp",
-            "normal_hours",
-            "data_volume_mb",
-            "bytes_transferred",
-            "destination_type",
-            "destination_domain",
-            "usb_events",
-            "recent_activity",
-            "baseline_deviation",
-        }
+    rendered = {
+        "severity",
+        "risk_score",
+        *user_fields,
+        *activity_fields,
+        "access_time",
+        "timestamp",
+        "normal_hours",
+        "data_volume_mb",
+        "bytes_transferred",
+        "destination_type",
+        "destination_domain",
+        "usb_events",
+        "recent_activity",
+        "baseline_deviation",
+        "title",
     }
-    if extra_keys:
-        extras = {k: raw[k] for k in sorted(extra_keys)[:8]}
-        parts.append("Additional fields:\n" + format_extra_fields_for_llm(extras, max_keys=8))
+    evidence = render_evidence(raw, exclude=rendered)
+    if evidence:
+        parts.append("Evidence (fields from the source event):\n" + evidence)
 
     return wrap_untrusted("\n".join(parts), label="insider_threat_telemetry")
 

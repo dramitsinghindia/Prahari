@@ -22,7 +22,7 @@
 #   capabilities: [[gpu]]
 #
 # `make up` is the documented first-run path and CORE ships
-# `llama3.2:3b-instruct-q4_K_M` to run CPU-only in 8 GB, so putting this in the
+# `qwen3:4b-instruct-2507-q4_K_M` to run CPU-only in 8 GB, so putting this in the
 # base file takes out first run for every Mac, every CPU-only Linux box and
 # every CI runner. It has to be opt-in, and `make up-gpu` runs
 # `scripts/check_gpu_runtime.py` first so the failure names a cause and a next
@@ -37,24 +37,20 @@
 #
 # Sizing
 # ------
-# The pinned model needs roughly 3 GB of VRAM. `count: 1` takes the first
+# The pinned model needs roughly 4 GB of VRAM. `count: 1` takes the first
 # visible device; set `PRAHARI_GPU_COUNT=all` to expose every device, or pin
 # specific ones with `device_ids` instead of `count` if you share the host.
 
 # Model
 # -----
-# This overlay moves the default off the 3B the CPU profile ships. That is a
-# measurement, not a preference: graded on the 72-item balanced verdict
-# corpus, `llama3.1:8b-instruct-q4_K_M` scores 0.357 balanced accuracy
-# against the 3B's 0.285 and a 0.250 constant-answer floor, and is the only
-# model measured whose calibration error falls below 0.40. The table and the
-# four rows it beat are published on the benchmark page under "Verdict
-# quality"; `scripts/run_verdict_eval.py` reproduces it.
+# This overlay ships the same model as the CPU profile, by measurement: on the
+# 72-item balanced verdict corpus `qwen3:4b-instruct-2507-q4_K_M` scores 0.660
+# balanced accuracy, where the 8B this used to default to scored 0.357. The table
+# is on the benchmark page under "Verdict quality"; `scripts/run_verdict_eval.py`
+# reproduces it.
 #
-# It needs roughly 6 GB of VRAM rather than the 3B's 3 GB. Override with
-# PRAHARI_LLM_LOCAL_MODEL plus the two routing variables if your card is
-# smaller -- all three have to move together, or the gateway routes to a
-# model nothing pulled.
+# Override with PRAHARI_LLM_LOCAL_MODEL plus the two routing variables. All
+# three have to move together, or the gateway routes to a model nothing pulled.
 
 services:
   ollama:
@@ -77,9 +73,9 @@ services:
               capabilities: [gpu]
 
   ollama-pull:
-    entrypoint: ["ollama", "pull", "${PRAHARI_LLM_LOCAL_MODEL:-llama3.1:8b-instruct-q4_K_M}"]
+    entrypoint: ["ollama", "pull", "${PRAHARI_LLM_LOCAL_MODEL:-qwen3:4b-instruct-2507-q4_K_M}"]
 
   litellm:
     environment:
-      PRAHARI_LLM_MODEL_FAST: ${PRAHARI_LLM_MODEL_FAST:-ollama_chat/llama3.1:8b-instruct-q4_K_M}
-      PRAHARI_LLM_MODEL_DEEP: ${PRAHARI_LLM_MODEL_DEEP:-ollama_chat/llama3.1:8b-instruct-q4_K_M}
+      PRAHARI_LLM_MODEL_FAST: ${PRAHARI_LLM_MODEL_FAST:-ollama_chat/qwen3:4b-instruct-2507-q4_K_M}
+      PRAHARI_LLM_MODEL_DEEP: ${PRAHARI_LLM_MODEL_DEEP:-ollama_chat/qwen3:4b-instruct-2507-q4_K_M}

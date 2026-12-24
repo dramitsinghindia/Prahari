@@ -97,10 +97,11 @@ eleven steps, five diagrams, every box linking to the code — and [mirrors to t
 
 CORE is the smallest deployment that takes a real event and produces a real alert, and **it needs no credentials to do either.**
 
-**The model ships with the gateway.** Ollama runs a pinned ~2 GB `llama3.2:3b-instruct-q4_K_M`
+**The model ships with the gateway.** Ollama runs a pinned ~2.5 GB `qwen3:4b-instruct-2507-q4_K_M`
 sized for CPU-only inference, so `make up` produces real triage verdicts with real token counts in the Investigation Ledger —
-not a stub. It is not a frontier model: over 50 alerts it gave triage usable output 44 times before the reply was constrained to
-JSON and 50 after ([method](scripts/measure_triage_reliability.py)), and the rail labels which path answered. Run it faster with
+not a stub. On a 72-alert synthetic benchmark it caught 31 of 36 attacks and raised 1 false alarm in 36 harmless alerts
+([measurement and limits](apps/docs/docs/benchmark.md)). It dismissed the other 5, so keep a human on every closure. A
+verdict takes about 35 seconds on 4 CPU cores, and the rail labels which path answered. Run it faster with
 `make up-gpu`, `make up-host-llm`, or your own provider from the console ([all
 four](apps/docs/docs/operations/where-the-model-runs.md)). **No hosted provider has ever been exercised here** — there is no
 funded key, so per-model rows read *not measured* rather than zero. ([ADR-0006](docs/decisions/0006-llm-gateway-in-core.md))

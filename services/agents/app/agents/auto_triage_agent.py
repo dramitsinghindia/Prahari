@@ -35,6 +35,7 @@ from app.agents.dispositions import (
     BENIGN_TRUE_POSITIVE,
     FALSE_POSITIVE,
     LLM_VERDICTS,
+    NEEDS_REVIEW,
     TRUE_POSITIVE,
     normalize_disposition,
 )
@@ -63,8 +64,8 @@ from app.llm.structured_output import extract_json_block
 from app.memory.precedent import Precedent
 from app.memory.precedent import render_for_prompt as render_precedent
 from app.models.state import AgentStatus, InvestigationState
-from app.prompt_serialization import format_extra_fields_for_llm
 from app.prompting.envelope import make_nonce, scan_evidence_fields, system_rule
+from app.prompting.evidence import evidence_fields, render_evidence
 from app.prompting.tool_results import unverified_tool_claims
 
 logger = structlog.get_logger()
@@ -197,6 +198,10 @@ def _scannable_fields(state: InvestigationState) -> list[tuple[str, Any]]:
         (str(k), v) for k, v in (state.raw_alert or {}).items() if isinstance(v, str | int | float | list | dict)
     ]
 
+    # The vendor payload travels as a JSON string, where a quote or a newline is
+    # an escape sequence. The prompt carries it decoded, so scan it decoded.
+    fields.extend((f"evidence.{name}", text) for name, text in evidence_fields(state.raw_alert)[0])
+
     for index, row in enumerate((state.knowledge_base or {}).get("runbooks") or []):
         if isinstance(row, dict):
             fields.append((f"knowledge_base.runbooks[{index}].content", row.get("content")))
@@ -289,7 +294,8 @@ def _build_alert_context(state: InvestigationState, *, nonce: str) -> str:
     parts = [
         f"Alert Summary: {sanitize_text(state.alert_summary)}",
         f"Severity (vendor): {sanitize_text(str(raw.get('severity', 'unknown')))}",
-        f"Risk Score (vendor): {sanitize_text(str(raw.get('risk_score', 'N/A')))}",
+        # An unset score arrives as 0.0 or null, and "0.0" reads as "no risk".
+        f"Risk Score (vendor): {sanitize_text(str(raw.get('risk_score') or 'not scored'))}",
     ]
 
     ioc_fields = {
@@ -303,17 +309,18 @@ def _build_alert_context(state: InvestigationState, *, nonce: str) -> str:
     present_iocs = {label: sanitize_text(str(raw[key])) for key, label in ioc_fields.items() if raw.get(key)}
     if present_iocs:
         parts.append("IOCs present: " + ", ".join(f"{k}={v}" for k, v in present_iocs.items()))
-    else:
-        parts.append("IOCs present: none")
 
     techniques = raw.get("mitre_techniques", [])
     if techniques:
         parts.append(f"MITRE Techniques: {', '.join(sanitize_text(str(t)) for t in techniques)}")
 
-    extra_keys = {k for k in raw if k not in {"severity", "risk_score", "mitre_techniques", *ioc_fields}}
-    if extra_keys:
-        extras = {k: raw[k] for k in sorted(extra_keys)[:10]}
-        parts.append("Additional fields (summary, not raw JSON):\n" + format_extra_fields_for_llm(extras))
+    # What fired and where it came from, kept apart from the evidence: listed
+    # among the facts, a rule id gets cited as a reason the activity is normal.
+    about = {"rule_id": "Rule that fired", "rule_name": "Rule name", "connector_type": "Reported by"}
+    parts.extend(f"{label}: {sanitize_text(str(raw[key]))}" for key, label in about.items() if raw.get(key))
+    # `title` is already the summary line above.
+    evidence = render_evidence(raw, exclude={"severity", "risk_score", "mitre_techniques", "title", *about, *ioc_fields})
+    parts.append("Evidence (fields from the source event):\n" + (evidence or "(the source sent no event fields)"))
 
     telemetry = wrap_untrusted("\n".join(parts), label="alert_telemetry")
 
@@ -569,6 +576,20 @@ def _coerce_confidence(value: Any) -> float:
     return _NEUTRAL_CONFIDENCE
 
 
+#: What the prompt asks for, and the disposition each answer means. The model is
+#: asked in plain words because small ones are unreliable in this vocabulary: a
+#: 3B model that had just listed the evidence of an attack would then label it
+#: ``false_positive``. The canonical names are still accepted.
+_PLAIN_VERDICTS: dict[str, str] = {
+    "malicious": TRUE_POSITIVE,
+    "authorized": BENIGN_TRUE_POSITIVE,
+    "authorised": BENIGN_TRUE_POSITIVE,
+    "routine": BENIGN,
+    "misfire": FALSE_POSITIVE,
+    "unclear": NEEDS_REVIEW,
+}
+
+
 def _parse_llm_response(text: str) -> dict[str, Any]:
     """Extract the JSON verdict from the LLM response, tolerating markdown fences.
 
@@ -597,7 +618,10 @@ def _parse_llm_response(text: str) -> dict[str, Any]:
     # Normalize to the canonical taxonomy (shared with the deterministic
     # fallback). ``benign_true_positive`` is a first-class outcome; an
     # unrecognised verdict fails safe to ``true_positive`` (never auto-closed).
-    verdict = normalize_disposition(data.get("verdict"), default=TRUE_POSITIVE)
+    answer = data.get("verdict")
+    if isinstance(answer, str):
+        answer = _PLAIN_VERDICTS.get(answer.strip().lower(), answer)
+    verdict = normalize_disposition(answer, default=TRUE_POSITIVE)
     if verdict not in LLM_VERDICTS:
         verdict = TRUE_POSITIVE
 

@@ -785,7 +785,7 @@ llmGateway:
     model_list:
       - model_name: prahari-triage
         litellm_params:
-          model: ollama/llama3.2:3b-instruct-q4_K_M
+          model: ollama/qwen3:4b-instruct-2507-q4_K_M
           api_base: os.environ/OLLAMA_BASE_URL
     router_settings:
       # An int, not a string. LiteLLM passes router_settings through
@@ -805,7 +805,7 @@ ollama:
     repository: ollama/ollama
     tag: 0.6.7
     pullPolicy: IfNotPresent
-  model: llama3.2:3b-instruct-q4_K_M
+  model: qwen3:4b-instruct-2507-q4_K_M
   env: {}
   # The first start pulls gigabytes. 90 x 10s is fifteen minutes, which
   # is a slow registry rather than a broken pod; a probe tuned for a

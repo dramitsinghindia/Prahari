@@ -373,7 +373,7 @@ Four properties, each enforced in code rather than asserted:
 
 ### What the default install actually does
 
-CORE ships a pinned `llama3.2:3b-instruct-q4_K_M` behind the gateway, so a
+CORE ships a pinned `qwen3:4b-instruct-2507-q4_K_M` behind the gateway, so a
 clone with no account produces a real verdict with real token counts. It is a
 3B quantized model, and the difference from a frontier model is measurable:
 over 50 alerts from the committed synthetic corpus, through the gateway exactly
@@ -500,7 +500,7 @@ none of which `make up-full` starts.
 
 Memory and disk are measured, not estimated: the model container reaches about
 3 GiB while answering, which is what moved the floor to 8 GB, and CORE is about
-16.5 GB of unique image layers plus a 2 GB model volume.
+16.5 GB of unique image layers plus a 2.5 GB model volume.
 
 ## Which store holds what, and what breaks without it
 
