@@ -28,8 +28,6 @@ on:
       - "services/api/app/core/connectors_auth.py"
       - "services/connectors/app/api/router.py"
       - ".github/workflows/agent-auth-live.yml"
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:

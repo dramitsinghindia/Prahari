@@ -1,19 +1,6 @@
 name: Sync Marketplace Index
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "marketplace/index.json"
-      - "marketplace/curated.json"
-      - "apps/web/public/marketplace/index.json"
-      - "apps/web/public/marketplace/curated.json"
-      - "scripts/build_marketplace.py"
-      - "scripts/curate_detections.py"
-      - "apps/docs/docs/detections/coverage.md"
-      - "detections/**"
-      - "playbooks/**"
-      - "plugins/**"
   pull_request:
     paths:
       - "marketplace/index.json"
@@ -26,6 +13,7 @@ on:
       - "detections/**"
       - "playbooks/**"
       - "plugins/**"
+  workflow_dispatch:
 
 jobs:
   sync:

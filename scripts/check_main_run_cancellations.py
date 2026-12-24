@@ -360,7 +360,8 @@ def self_test() -> int:
             "html_url": "https://example.invalid/run",
         }
 
-    excepted = next(iter(EXCEPTIONS))
+    # Fixed, not read from EXCEPTIONS: the proof must hold while that is empty.
+    excepted = "serialised.yml"
 
     unexcused, excused, in_window = classify(
         [
@@ -371,7 +372,7 @@ def self_test() -> int:
             run("ci.yml", "cancelled", day=1) | {"created_at": "2025-12-31T00:00:00Z"},
         ],
         since,
-        EXCEPTIONS,
+        {excepted: "recorded for this proof"},
     )
     if len(unexcused) != 1:
         failures.append(f"classifier found {len(unexcused)} unexcused cancellations, expected 1")

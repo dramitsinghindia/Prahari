@@ -20,10 +20,6 @@ name: Image availability
 # waiting for tomorrow.
 
 on:
-  schedule:
-    # 06:42 UTC daily. Off the hour because the runner pool is busiest on it,
-    # and a job that queues past its window is a job that did not run.
-    - cron: '42 6 * * *'
   workflow_dispatch:
   pull_request:
     branches: [main]

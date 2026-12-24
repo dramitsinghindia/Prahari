@@ -31,11 +31,6 @@
 name: Wet eval (weekly)
 
 on:
-  # Mondays at 07:00 UTC. Cron expression syntax:
-  #   minute hour day-of-month month day-of-week
-  #   0     7    *            *     1
-  schedule:
-    - cron: '0 7 * * 1'
   # Manual trigger for re-runs / forensic replays. Maintainers only —
   # the live-run gate inside `wet_eval_check.py` still applies.
   workflow_dispatch:

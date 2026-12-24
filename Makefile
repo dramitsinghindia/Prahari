@@ -80,7 +80,7 @@ CONSOLE_PORT = $(shell grep -m1 'web: 3000 was in use, published on' docker-comp
 console_url = $(if $(strip $(CONSOLE_URL)),$(strip $(CONSOLE_URL)),http://localhost:$(if $(strip $(CONSOLE_PORT)),$(strip $(CONSOLE_PORT)),3000))
 
 .PHONY: help install env up up-dev up-full up-gpu up-host-llm _gpu_preflight _llm_note pull down restart status doctor smoke _anonymous_write_is_refused demo logs clean \
-        bootstrap ingest-token api-token test test-unit test-integration test-e2e stats papers \
+        bootstrap ingest-token api-token check test test-unit test-integration test-e2e stats papers \
         papers-install demo-script replay-eval replay-eval-verify \
         upgrade llm-reload _schema_guard _wait_postgres _upgrade_backup _migrate
 
@@ -113,6 +113,7 @@ help:
 	@echo "    make demo           Load clearly-labelled synthetic data"
 	@echo ""
 	@echo "  Developing"
+	@echo "    make check          Lint, fast gates, and tests for what you changed"
 	@echo "    make test           Unit tests for every service"
 	@echo "    make test-e2e       The golden pipeline against a running stack"
 	@echo "    make stats          Recount the figures the README publishes"
@@ -708,6 +709,14 @@ clean:
 	@echo "Stack stopped and volumes deleted."
 
 # ── Tests ──────────────────────────────────────────────────────────────────
+
+# What push-checks.yml runs, on this machine: lint, the fast gates, and the
+# tests for whatever differs from origin/main. `make check BASE=<rev>` compares
+# with something else.
+BASE ?= origin/main
+check:
+	@bash scripts/ci/push_checks.sh static
+	@bash scripts/ci/push_checks.sh tests "$(BASE)"
 
 test: test-unit
 

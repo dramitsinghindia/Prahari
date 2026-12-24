@@ -24,8 +24,6 @@
 name: Live actions (governed)
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 

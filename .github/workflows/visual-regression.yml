@@ -36,12 +36,7 @@ on:
       - "apps/web/**"
       - "packages/ui/**"
       - ".github/workflows/visual-regression.yml"
-  push:
-    branches: [main]
-    paths:
-      - "apps/web/**"
-      - "packages/ui/**"
-      - ".github/workflows/visual-regression.yml"
+  workflow_dispatch:
 
 # Cancel earlier runs on the same ref so only the latest commit on a
 # PR keeps running — the visual suite is the slowest job in CI and

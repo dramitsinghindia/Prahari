@@ -12,18 +12,13 @@ name: Quarantine Tracker
 # touches the quarantine directory or the generator script, and fails if the
 # checked-in README is stale.
 on:
-  push:
-    branches: [main, develop]
-    paths:
-      - "detections/splunk-imports/_quarantine/**"
-      - "scripts/build_quarantine_index.py"
-      - ".github/workflows/quarantine-tracker.yml"
   pull_request:
     branches: [main, develop]
     paths:
       - "detections/splunk-imports/_quarantine/**"
       - "scripts/build_quarantine_index.py"
       - ".github/workflows/quarantine-tracker.yml"
+  workflow_dispatch:
 
 jobs:
   index-in-sync:

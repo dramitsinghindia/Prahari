@@ -23,8 +23,6 @@ name: Adoption snapshot
 # ledger's own history lives inside snapshot.json either way.
 
 on:
-  schedule:
-    - cron: '0 5 1 * *'
   workflow_dispatch:
 
 permissions:

@@ -166,6 +166,6 @@ See the full [Architecture](./architecture) page for the detailed service map an
 ### Quality & community
 
 - [Public eval harness](./benchmark) — alert reduction plus MITRE / completeness / response-quality gates
-- [Public weekly benchmark scoreboard](./benchmark-scoreboard) — community submission leaderboard refreshed weekly by CI
+- [Public benchmark scoreboard](./benchmark-scoreboard) — community submission leaderboard refreshed by a CI job started by hand
 - [Contributing](./contributing/dev-setup) — local dev setup
 - [Contribution guidelines](./contributing/guidelines) — branching, PR template, testing, plan files

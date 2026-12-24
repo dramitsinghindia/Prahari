@@ -27,19 +27,6 @@ on:
       - 'docs/perf/demo-timing.json'
       - 'apps/web/e2e/demo-stack/**'
       - '.github/workflows/demo-timing.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'infra/compose/docker-compose.demo.yml'
-      - 'scripts/prahari-demo.ts'
-      - 'scripts/check_demo_timing.py'
-      - 'docs/perf/demo-timing.json'
-      - 'apps/web/e2e/demo-stack/**'
-  schedule:
-    # Weekly. The demo stack pulls moving `:latest` tags, so it can regress
-    # without a commit here — which is precisely the drift a path-filtered
-    # workflow alone would never see.
-    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 concurrency:

@@ -18,11 +18,7 @@ on:
     paths:
       - "packages/prahari-ai-sdk/**"
       - ".github/workflows/ai-sdk.yml"
-  push:
-    branches: [main]
-    paths:
-      - "packages/prahari-ai-sdk/**"
-      - ".github/workflows/ai-sdk.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read

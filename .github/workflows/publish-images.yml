@@ -7,17 +7,6 @@ name: Publish Images
 # Tagged releases are handled by release.yml.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'services/**'
-      - 'apps/web/**'
-      - 'packages/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'turbo.json'
-      - '.github/workflows/publish-images.yml'
   workflow_dispatch:
 
 # Deliberately NOT cancel-in-progress.

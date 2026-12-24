@@ -41,11 +41,6 @@ name: Cross-tenant RBAC regression (nightly)
 #   shape of any single query.
 
 on:
-  schedule:
-    # 06:30 UTC — runs before compose-smoke-nightly (09:00 UTC) so any
-    # tenant boundary failure shows up as the *first* nightly signal,
-    # not buried under a downstream compose-smoke failure.
-    - cron: '30 6 * * *'
   workflow_dispatch:
     inputs:
       open_issue_on_failure:

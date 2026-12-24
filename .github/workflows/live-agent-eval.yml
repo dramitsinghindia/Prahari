@@ -51,8 +51,6 @@ on:
         # GitHub reports a timeout as `cancelled` rather than `failed`, so a
         # weekly run that measured nothing would not look like a failure.
         default: '10'
-  schedule:
-    - cron: '0 3 * * 2'
 
 permissions:
   # `write` so this job can do the thing the docs already promised and nothing
@@ -294,7 +292,7 @@ jobs:
       # like live-agent performance. The live half stays unpublished until
       # there is a funded provider key, which is an account action.
       - name: Append a substrate row to the public scoreboard
-        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           cd services/agents

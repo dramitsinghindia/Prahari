@@ -32,15 +32,6 @@ name: Devcontainer · cold-start KPI
 # A regression on either budget fails the workflow.
 
 on:
-  workflow_run:
-    workflows: ['Devcontainer · build & publish']
-    types: [completed]
-    branches: [main]
-  push:
-    branches: [main]
-    paths:
-      - '.devcontainer/**'
-      - '.github/workflows/devcontainer-coldstart.yml'
   # A PR that changes `.devcontainer/**` builds the image from *its own*
   # source and probes that, rather than the published `:latest`.
   #

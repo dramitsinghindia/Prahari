@@ -29,8 +29,7 @@ name: Migration numbering
 
 on:
   pull_request:
-  push:
-    branches: [main, develop]
+  workflow_dispatch:
 
 concurrency:
   # Supersede a pull request's own earlier runs; never supersede a push.

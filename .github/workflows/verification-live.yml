@@ -17,8 +17,6 @@ on:
       - "services/agents/app/playbook/verification.py"
       - "tests/isolation/test_verification_pause_live.py"
       - ".github/workflows/verification-live.yml"
-  push:
-    branches: [main]
   workflow_dispatch:
 
 # Per commit on a push and per pull request on a PR. Keying on `github.ref`
@@ -26,7 +24,7 @@ on:
 # repository left 0 of 22 required checks graded on all of the last 30
 # commits.
 concurrency:
-  group: verification-live-${{ github.event_name == 'push' && github.sha || github.event.pull_request.number }}
+  group: verification-live-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: false
 
 jobs:

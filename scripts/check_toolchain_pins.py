@@ -1217,6 +1217,13 @@ def scan(root: Path) -> Scan:
         result.files.append(rel)
         parse_shell(installer, rel, result)
 
+    # `make check` and push-checks.yml install the console through this.
+    push_checks = root / "scripts" / "ci" / "push_checks.sh"
+    if push_checks.exists():
+        rel = push_checks.relative_to(root).as_posix()
+        result.files.append(rel)
+        parse_shell(push_checks, rel, result)
+
     # The devcontainer's lifecycle hooks are install paths: `onCreateCommand`
     # runs `pnpm install` on every Codespace boot. `check_scan_coverage` is
     # what surfaced this file — it was declaring an install command from

@@ -91,17 +91,17 @@ def test_live_tree_is_clean():
 
 
 def test_pre_fix_shape_is_rejected(tmp_path: Path):
-    """The exact block ci.yml carried before the fix must fail the gate."""
+    """The block ci.yml carried before the fix must fail on a push workflow."""
     root = _tree_with_workflows(tmp_path)
-    ci = root / ".github/workflows/ci.yml"
-    text = ci.read_text(encoding="utf-8")
+    workflow = root / ".github/workflows/push-checks.yml"
+    text = workflow.read_text(encoding="utf-8")
     start = text.index("concurrency:")
     end = text.index("\njobs:", start)
-    ci.write_text(text[:start] + _PRE_FIX_BLOCK + text[end + 1 :], encoding="utf-8")
+    workflow.write_text(text[:start] + _PRE_FIX_BLOCK + text[end + 1 :], encoding="utf-8")
 
     result = _run(_CONCURRENCY, "--repo-root", str(root))
     assert result.returncode == 1, result.stdout + result.stderr
-    assert "ci.yml" in result.stdout
+    assert "push-checks.yml" in result.stdout
     assert "cancel-in-progress" in result.stdout
 
 
@@ -220,8 +220,8 @@ def test_runs_before_the_window_are_history_not_findings():
 
 def test_recorded_exception_is_counted_not_failed():
     since = datetime(2026, 1, 1, tzinfo=UTC)
-    name = next(iter(conc.EXCEPTIONS))
-    unexcused, excused, _ = cancels.classify([_run_record(name, "cancelled", "2026-01-02T00:00:00Z")], since, conc.EXCEPTIONS)
+    name = "serialised.yml"
+    unexcused, excused, _ = cancels.classify([_run_record(name, "cancelled", "2026-01-02T00:00:00Z")], since, {name: "recorded"})
     assert unexcused == []
     assert excused == {name: 1}
 

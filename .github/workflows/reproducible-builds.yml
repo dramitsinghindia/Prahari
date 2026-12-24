@@ -45,15 +45,8 @@ name: Reproducible builds
 #                    schedule cannot quietly cover less than it claims.
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
-  schedule:
-    # 03:17 UTC daily. Every service is therefore re-proved within 24 hours
-    # of any merge. Offset off the hour because the runner pool is busiest on
-    # it, and a job that queues past its window is a job that did not run.
-    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:

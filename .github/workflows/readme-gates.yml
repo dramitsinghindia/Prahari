@@ -33,24 +33,7 @@ on:
       - 'docs/detections/truth-table.md'
       - 'docs/audit/CLAIM_TO_GATE_MATRIX.md'
       - '.github/workflows/readme-gates.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'README.md'
-      - 'packages/prahari-sandbox/**'
-      - 'apps/web/public/demo/**'
-      - 'scripts/readme_gates.py'
-      - 'scripts/check_published_packages.py'
-      - 'tests/test_readme_figures_gate.py'
-      - 'docs/detections/truth-table.md'
-      - 'docs/audit/CLAIM_TO_GATE_MATRIX.md'
-      - '.github/workflows/readme-gates.yml'
   workflow_dispatch:
-  # The published-onramp job below checks the public registries, so it has to
-  # run on a clock as well as on diff — a package can break (or be yanked)
-  # without anyone touching this repo.
-  schedule:
-    - cron: '0 6 * * *'
 
 permissions:
   contents: read

@@ -133,16 +133,12 @@ Codespaces flow.
 
 ## When the image is rebuilt
 
-- **Every push to `main`** that touches `.devcontainer/**` or the build
-  workflow.
-- **Every Monday at 09:00 UTC** so security-relevant base-image updates
-  land on schedule even if the surface itself didn't change.
-- **On manual dispatch** from the Actions tab.
+- **On manual dispatch** from the Actions tab. Pull requests that touch
+  `.devcontainer/**` build the image without publishing it. Nothing rebuilds on
+  a schedule, so dispatch it to pick up base-image security updates.
 
 If you need to pin to a specific build (e.g. for a release branch),
-every push gets a `sha-<short_sha>` tag in addition to `latest`. The
-weekly cron job also tags `weekly` so an external dependency can pin to
-"the most recent base-image hygiene refresh" if it wants to.
+every published build gets a `sha-<short_sha>` tag in addition to `latest`.
 
 ## If something breaks
 

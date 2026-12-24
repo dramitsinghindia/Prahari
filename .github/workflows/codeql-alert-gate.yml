@@ -22,16 +22,6 @@ on:
   # What is proposed, before it lands.
   pull_request:
     branches: [main]
-  # Belt and braces for `main`: fires once CodeQL has actually finished, so a
-  # push whose analysis outran the wait window is still checked.
-  workflow_run:
-    workflows: [CodeQL]
-    types: [completed]
-    branches: [main]
-  # Daily, so a scan that quietly stops running is caught during a quiet week
-  # instead of at whatever push happens next. `main` can be stale-green.
-  schedule:
-    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -50,6 +40,9 @@ concurrency:
 jobs:
   zero-open-alerts:
     name: Zero open CodeQL alerts
+    # Code scanning is not available to a private repository on a free plan, so
+    # this could only fail. It switches itself on if the repository goes public.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

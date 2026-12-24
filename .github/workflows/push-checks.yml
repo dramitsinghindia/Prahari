@@ -1,0 +1,52 @@
+# The only workflow an ordinary push to `main` starts, besides CodeQL when the
+# repository is public.
+#
+# Actions minutes on a private repository are metered and each job is billed to
+# the next whole minute, so running the full set (over a hundred jobs) on every
+# push spends a month's allowance in a handful of pushes. Pull requests still
+# run all of it. To run one suite by hand:
+#
+#     gh workflow run golden-pipeline.yml
+#
+# The work is in scripts/ci/push_checks.sh so `make check` runs the same thing.
+name: Push checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # One group per commit: a landed commit is always graded, never superseded.
+  group: push-checks-${{ github.ref }}-${{ github.event_name }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Lint, fast gates, tests for what changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Lint and fast gates
+        run: bash scripts/ci/push_checks.sh static
+      - name: Tests for what this push changed
+        if: ${{ !cancelled() }}
+        env:
+          # Empty on a manual run, which therefore tests everything.
+          BASE: ${{ github.event.before }}
+        run: bash scripts/ci/push_checks.sh tests "$BASE"

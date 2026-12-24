@@ -36,10 +36,6 @@ on:
         description: 'Open a PR with the refreshed assets'
         type: boolean
         default: true
-  # Monthly, so the console tiles cannot silently drift a whole release behind
-  # the product they are advertising.
-  schedule:
-    - cron: '0 4 1 * *'
 
 permissions:
   contents: write

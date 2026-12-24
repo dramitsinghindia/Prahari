@@ -31,8 +31,6 @@
 name: Retro-hunt (live)
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 

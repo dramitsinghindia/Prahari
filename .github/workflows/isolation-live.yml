@@ -55,8 +55,6 @@ name: Tenant Isolation (live containers)
 # enumeration of one goes stale silently and the only symptom is a job that
 # stops grading.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 

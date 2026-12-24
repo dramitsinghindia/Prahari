@@ -24,8 +24,6 @@ on:
   # appends at PR-creation time: the only way to clear it was another push.
   pull_request:
     types: [opened, synchronize, reopened, edited]
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -81,7 +79,7 @@ jobs:
             --text-file /tmp/pr-body.md
 
       - name: Scan commits that landed on main
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}

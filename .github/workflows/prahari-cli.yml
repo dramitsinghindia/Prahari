@@ -11,11 +11,6 @@ on:
     paths:
       - 'packages/prahari-lite/**'
       - '.github/workflows/prahari-cli.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'packages/prahari-lite/**'
-      - '.github/workflows/prahari-cli.yml'
   workflow_dispatch:
 
 permissions:

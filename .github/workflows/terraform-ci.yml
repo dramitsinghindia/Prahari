@@ -6,11 +6,7 @@ on:
       - "infra/terraform/**"
       - "infra/helm/**"
       - ".github/workflows/terraform-ci.yml"
-  push:
-    branches: [main, develop]
-    paths:
-      - "infra/terraform/**"
-      - "infra/helm/**"
+  workflow_dispatch:
 
 concurrency:
   # Supersede a pull request's own earlier runs; never supersede a push.

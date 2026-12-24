@@ -36,7 +36,7 @@ This page covers (2). Tenant-data secrets are deliberately out of scope
 
 ## `WET_EVAL_OPENAI_KEY`
 
-The LLM provider key the weekly wet-eval CI job uses to dispatch the
+The LLM provider key the wet-eval CI job uses to dispatch the
 200-incident corpus through the live LangGraph agent.
 
 | Property            | Value                                                                                   |
@@ -56,7 +56,7 @@ The LLM provider key the weekly wet-eval CI job uses to dispatch the
    `Settings → Secrets and variables → Actions → New repository secret`.
 5. Name: `WET_EVAL_OPENAI_KEY`. Value: paste the key.
 
-If the secret is **not** set, the weekly workflow short-circuits via
+If the secret is **not** set, the workflow short-circuits via
 `scripts/wet_eval_check.py` and exits cleanly with a "skipping live
 run" notice. That's the expected state on forks and on first-run
 clones.
@@ -86,7 +86,7 @@ LLM credits — annoying, but bounded.
 ## `PRAHARI_BENCH_BOT_TOKEN`
 
 A fine-grained GitHub PAT belonging to the `prahari-bench-bot` machine
-account. The weekly workflow uses it to push the
+account. The workflow uses it to push the
 `bench/wet-eval-YYYY-MM-DD` branch and open the PR.
 
 | Property            | Value                                                                                                       |

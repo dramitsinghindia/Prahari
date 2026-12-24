@@ -35,25 +35,6 @@ on:
       - '**/Dockerfile'
       - 'scripts/check_comment_paths.py'
       - '.github/workflows/comment-paths.yml'
-  push:
-    branches: [main]
-    paths:
-      - '**/*.py'
-      - '**/*.go'
-      - '**/*.ts'
-      - '**/*.tsx'
-      - '**/*.js'
-      - '**/*.mjs'
-      - '**/*.cjs'
-      - '**/*.sh'
-      - '**/*.sql'
-      - '**/*.tf'
-      - '**/*.toml'
-      - '**/*.yaml'
-      - '**/*.yml'
-      - '**/Dockerfile'
-      - 'scripts/check_comment_paths.py'
-      - '.github/workflows/comment-paths.yml'
   workflow_dispatch:
 
 permissions:

@@ -52,8 +52,6 @@ name: Upgrade test
 # while reporting the same green tick.
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

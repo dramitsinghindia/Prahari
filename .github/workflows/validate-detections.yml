@@ -6,10 +6,9 @@ name: Validate Detection Rules
 # YAML loader. The validator stays fast (~30s for 6,900+ rules), so the cost of
 # running it always is negligible compared to that risk.
 on:
-  push:
-    branches: [main, develop]
   pull_request:
     branches: [main, develop]
+  workflow_dispatch:
 
 jobs:
   validate:

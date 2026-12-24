@@ -46,8 +46,6 @@ name: Integration
 # verdict under the same name whether or not it had work to do.
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -89,11 +87,11 @@ jobs:
     # both at once takes two edits, in two places, each of which fails that
     # gate.
     outputs:
-      spine: ${{ github.event_name == 'push' || steps.areas.outputs.spine }}
-      migrations: ${{ github.event_name == 'push' || steps.areas.outputs.migrations }}
-      backup: ${{ github.event_name == 'push' || steps.areas.outputs.backup }}
-      upgrade: ${{ github.event_name == 'push' || steps.areas.outputs.upgrade }}
-      replay: ${{ github.event_name == 'push' || steps.areas.outputs.replay }}
+      spine: ${{ github.event_name != 'pull_request' || steps.areas.outputs.spine }}
+      migrations: ${{ github.event_name != 'pull_request' || steps.areas.outputs.migrations }}
+      backup: ${{ github.event_name != 'pull_request' || steps.areas.outputs.backup }}
+      upgrade: ${{ github.event_name != 'pull_request' || steps.areas.outputs.upgrade }}
+      replay: ${{ github.event_name != 'pull_request' || steps.areas.outputs.replay }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

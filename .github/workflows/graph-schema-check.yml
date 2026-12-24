@@ -19,13 +19,7 @@ on:
       - "services/ingest/internal/graph/**"
       - "scripts/export_graph_schema.py"
       - ".github/workflows/graph-schema-check.yml"
-  push:
-    branches: [main, develop]
-    paths:
-      - "schemas/graph-schema.yaml"
-      - "services/ingest/internal/graph/**"
-      - "scripts/export_graph_schema.py"
-      - ".github/workflows/graph-schema-check.yml"
+  workflow_dispatch:
 
 concurrency:
   # Supersede a pull request's own earlier runs; never supersede a push.

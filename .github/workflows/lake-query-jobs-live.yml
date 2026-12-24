@@ -17,8 +17,6 @@
 name: Lake query jobs (live)
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 

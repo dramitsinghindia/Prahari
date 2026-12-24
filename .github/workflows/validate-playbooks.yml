@@ -5,10 +5,9 @@ name: Validate Playbook Pack
 # catches schema drift introduced by refactors that don't touch playbooks/**
 # directly (e.g. edits to services/agents/app/playbook/models.py).
 on:
-  push:
-    branches: [main, develop]
   pull_request:
     branches: [main, develop]
+  workflow_dispatch:
 
 jobs:
   validate:

@@ -27,8 +27,6 @@ name: Container egress
 #     dial out, so a green run means something.
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:

@@ -33,8 +33,6 @@
 name: Role-change authority (live)
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 

@@ -13,8 +13,6 @@ name: Golden pipeline
 # fails the build rather than a user's first evening.
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:

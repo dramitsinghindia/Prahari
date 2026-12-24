@@ -6,10 +6,7 @@ on:
       - "services/api/**"
       - "docs/openapi.yaml"
       - "scripts/export_openapi.py"
-  push:
-    branches: [main]
-    paths:
-      - "services/api/**"
+  workflow_dispatch:
 
 # Both jobs install the API service's dependency set AT THE LOCKED VERSIONS
 # (scripts/service_requirements.py api --locked), not a hand-mirrored range
@@ -50,7 +47,7 @@ jobs:
   openapi-export:
     name: Auto-export OpenAPI on merge to main
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: openapi-check
     # The default GITHUB_TOKEN is read-only under the repo's restrictive
     # token policy, so the commit/push step below 403s. Grant write scope so

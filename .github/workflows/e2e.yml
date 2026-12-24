@@ -25,13 +25,7 @@ on:
       - "packages/ui/**"
       - "packages/types/**"
       - ".github/workflows/e2e.yml"
-  push:
-    branches: [main]
-    paths:
-      - "apps/web/**"
-      - "packages/ui/**"
-      - "packages/types/**"
-      - ".github/workflows/e2e.yml"
+  workflow_dispatch:
 
 concurrency:
   # Supersede a pull request's own earlier runs; never supersede a push.

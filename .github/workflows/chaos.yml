@@ -25,9 +25,6 @@ name: Chaos
 # request gets disabled within a month.
 
 on:
-  schedule:
-    # Mondays 04:00 UTC, ahead of the week rather than after it.
-    - cron: "0 4 * * 1"
   workflow_dispatch:
     inputs:
       stores:

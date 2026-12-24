@@ -113,10 +113,15 @@ so run the checks locally before you merge. The
 checks are not decoration — most of them exist because something shipped broken
 in exactly the way they now prevent.
 
+A push to `main` runs only `push-checks.yml`: lint, the fast gates, and tests for
+the services it changed. The full set runs on pull requests, because Actions
+minutes are metered on a private repository. Nothing but the weekly security scan
+is scheduled; start any other workflow with `gh workflow run <file>`.
+
 Before you push:
 
 ```bash
-ruff check services/ scripts/ tests/ tools/ && ruff format --check .
+make check                              # what push-checks.yml runs
 python3 scripts/check_mypy_baseline.py
 ```
 

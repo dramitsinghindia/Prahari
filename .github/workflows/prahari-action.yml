@@ -14,11 +14,6 @@ on:
       - 'packages/report-card/**'
       - 'scripts/sync_vendored_verdict.py'
       - '.github/workflows/prahari-action.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'packages/prahari-action/**'
-      - '.github/workflows/prahari-action.yml'
   workflow_dispatch:
 
 permissions:

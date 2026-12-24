@@ -375,10 +375,10 @@ That covers four assertions:
 
 ## CI artefact location
 
-Every push to `main` or `develop` triggers
+Every pull request, and a manual run on `main`, triggers
 [`.github/workflows/ci.yml`](https://github.com/dramitsinghindia/Prahari/blob/main/.github/workflows/ci.yml),
 which runs `scripts/run_evals.py --ci --out report.json`. On success, the
-report is committed to the orphan
+report from a run on `main` is committed to the orphan
 [`eval-results`](https://github.com/beenuar/AiSOC/tree/eval-results) branch:
 
 ```text

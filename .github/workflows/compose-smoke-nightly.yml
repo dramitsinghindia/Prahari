@@ -16,10 +16,6 @@ name: Compose Smoke (nightly cold-cache)
 # force every Dockerfile layer to rebuild and every base image to refetch.
 
 on:
-  schedule:
-    # 09:00 UTC ≈ 02:00 PT — runs after upstream base image rebuilds usually
-    # land but before the workday so a nightly break is visible at standup.
-    - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
       open_issue_on_failure:

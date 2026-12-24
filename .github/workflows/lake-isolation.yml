@@ -57,15 +57,6 @@ name: Lake tenant isolation
 # its pins, so the people it interrupts are the ones who need to know.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'services/api/app/services/lake_sql.py'
-      - 'services/api/tests/test_lake_sql*.py'
-      - 'services/api/pyproject.toml'
-      - 'services/api/Dockerfile'
-      - 'scripts/check_sqlglot_pin.py'
-      - '.github/workflows/lake-isolation.yml'
   pull_request:
     paths:
       - 'services/api/app/services/lake_sql.py'

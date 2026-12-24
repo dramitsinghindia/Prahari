@@ -11,8 +11,6 @@ on:
     paths:
       - 'packages/prahari-action/**'
       - '.github/workflows/prahari-selfscan.yml'
-  schedule:
-    - cron: '17 13 * * 1' # Mondays 13:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -48,7 +46,7 @@ jobs:
       - name: Triage security signals
         uses: ./packages/prahari-action
         with:
-          mode: ${{ github.event_name == 'schedule' && 'digest' || 'pr-comment' }}
+          mode: ${{ github.event_name != 'pull_request' && 'digest' || 'pr-comment' }}
           min-severity: low
           # Non-blocking: this is informational triage, not a hard gate.
           fail-on: none

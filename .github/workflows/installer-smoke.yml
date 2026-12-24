@@ -41,21 +41,6 @@ on:
       - 'uninstall.ps1'
       - 'scripts/install/**'
       - '.github/workflows/installer-smoke.yml'
-  push:
-    branches:
-      - main
-      - 'release/**'
-      - 'hotfix/**'
-    paths:
-      - 'install.sh'
-      - 'install.ps1'
-      - 'uninstall.sh'
-      - 'uninstall.ps1'
-      - 'scripts/install/**'
-      - '.github/workflows/installer-smoke.yml'
-  schedule:
-    # Mondays 06:00 UTC — catches "it broke on its own" upstream changes.
-    - cron: '0 6 * * 1'
   workflow_dispatch: {}
 
 concurrency:

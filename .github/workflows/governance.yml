@@ -10,29 +10,6 @@ name: Governance + SLOs
 #                non-trivial, so it can't silently rot.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "services/**"
-      - "docs/operations/slos.yaml"
-      - "docs/operations/observability.md"
-      - "GOVERNANCE.md"
-      - "MAINTAINERS.md"
-      - "CONTRIBUTING.md"
-      - "SECURITY.md"
-      - "CODE_OF_CONDUCT.md"
-      - "TRADEMARK.md"
-      - "scripts/check_slos.py"
-      - "scripts/check_governance.py"
-      - "scripts/check_release_policy.py"
-      - "CHANGELOG.md"
-      - "VERSION"
-      # The console footer renders this file's version, and the release gate
-      # now holds the two in lockstep. Without it here, bumping only the
-      # package would not trigger the gate that exists to catch exactly that.
-      - "apps/web/package.json"
-      - "apps/docs/docs/operations/release-policy.md"
-      - ".github/workflows/governance.yml"
   pull_request:
     paths:
       - "services/**"

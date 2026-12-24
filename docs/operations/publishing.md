@@ -255,7 +255,7 @@ Nothing was wrong with the version. `VERSION` only changes on a release
 commit, so the stale images carried `22.0.0` exactly like the tree, and
 `check_published_images.py --require-fresh` reported that all 42 references
 matched. `--require-current` compares the commit instead, which is the
-question a moving tag actually raises, and the daily `image-availability.yml`
+question a moving tag actually raises, and `image-availability.yml`, started by hand,
 run is what asks it — a push-triggered check cannot notice a tag that stopped
 moving when nothing is being pushed.
 

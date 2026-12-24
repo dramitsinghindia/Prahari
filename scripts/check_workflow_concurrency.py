@@ -131,24 +131,9 @@ PER_COMMIT_KEYS = ("github.sha", "github.run_id", "github.run_number", "github.e
 #: workflow file -> why it is allowed to drop a push run. Shrink-only, and
 #: verified in both directions: an entry whose workflow no longer has the shape
 #: is a failure, not a harmless leftover.
-EXCEPTIONS: dict[str, str] = {
-    "deploy-docs.yml": (
-        "GitHub Pages accepts one deployment at a time and the newest build is "
-        "the only one anyone wants served. Publishing an older docs build over "
-        "a newer one is the failure here, so a shared 'pages' group that drops "
-        "superseded deploys is the correct behaviour, not a lost grade."
-    ),
-    "publish-images.yml": (
-        "Deliberate, and the cost is recorded rather than hidden. A per-commit "
-        "group would publish every commit's immutable sha- tag, but it would "
-        "also let two multi-architecture runs (15 images x 2 architectures) "
-        "race for the moving ':latest' and ':main' tags, and the older run "
-        "could win. Serialising keeps the newest commit on the moving tags, at "
-        "the cost of intermediate commits not getting a sha- tag. "
-        "check_published_images.py, run daily by image-availability.yml, is "
-        "what catches a moving tag that fell behind."
-    ),
-}
+#: Empty: both former entries (deploy-docs, publish-images) are now started by
+#: hand, so neither has a push run to lose.
+EXCEPTIONS: dict[str, str] = {}
 
 
 class GateError(RuntimeError):

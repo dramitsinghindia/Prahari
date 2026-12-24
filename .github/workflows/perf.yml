@@ -14,20 +14,6 @@ name: Performance + cost
 #                the number ADR-0005 cites can never silently drift.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'services/fusion/app/services/promoter.py'
-      - 'services/fusion/app/models/**'
-      - 'services/demo-producer/**'
-      - 'scripts/perf/**'
-      - 'scripts/check_perf_results.py'
-      - 'docs/perf/results/**'
-      - 'apps/docs/docs/operations/performance.md'
-      - 'scripts/storage_cost_model.py'
-      - 'docs/decisions/storage-cost-model.json'
-      - 'services/api/app/data/scale_report.json'
-      - '.github/workflows/perf.yml'
   pull_request:
     paths:
       - 'services/fusion/app/services/promoter.py'
@@ -41,10 +27,6 @@ on:
       - 'docs/decisions/storage-cost-model.json'
       - 'services/api/app/data/scale_report.json'
       - '.github/workflows/perf.yml'
-  schedule:
-    # 04:20 UTC daily. The end-to-end job below builds and boots the whole
-    # spine, which is too slow to sit on every pull request.
-    - cron: '20 4 * * *'
   workflow_dispatch:
 
 concurrency:

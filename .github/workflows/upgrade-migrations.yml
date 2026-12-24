@@ -1,22 +1,6 @@
 name: Upgrade migration consistency
 
 on:
-  push:
-    branches: [main, develop]
-    paths:
-      - 'Makefile'
-      - 'scripts/upgrade_migrations.py'
-      - 'scripts/pending_migrations.py'
-      - 'scripts/gate_toolkit.py'
-      - 'services/api/Dockerfile'
-      - 'services/api/pyproject.toml'
-      - 'services/api/poetry.lock'
-      - 'services/api/app/core/config.py'
-      - 'services/api/app/scripts/run_migrations.py'
-      - 'services/api/app/services/schema_skew.py'
-      - 'tests/test_upgrade_image_consistency.py'
-      - 'tests/test_upgrade_path.py'
-      - '.github/workflows/upgrade-migrations.yml'
   pull_request:
     branches: [main, develop]
     paths:

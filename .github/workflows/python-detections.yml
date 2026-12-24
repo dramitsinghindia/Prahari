@@ -9,11 +9,7 @@ on:
     paths:
       - "packages/prahari-detections/**"
       - ".github/workflows/python-detections.yml"
-  push:
-    branches: [main]
-    paths:
-      - "packages/prahari-detections/**"
-      - ".github/workflows/python-detections.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read

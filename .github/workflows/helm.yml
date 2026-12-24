@@ -11,15 +11,11 @@ name: Helm
 # objects, and installs into a real cluster.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'infra/helm/**'
-      - '.github/workflows/helm.yml'
   pull_request:
     paths:
       - 'infra/helm/**'
       - '.github/workflows/helm.yml'
+  workflow_dispatch:
 
 concurrency:
   # Supersede a pull request's own earlier runs; never supersede a push.
