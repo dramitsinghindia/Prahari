@@ -1,0 +1,38 @@
+# CODEOWNERS — GitHub auto-requests reviews from these users/teams
+
+# Global fallback
+*                                   @dramitsinghindia
+
+# Governance & docs
+/SECURITY.md                        @dramitsinghindia
+/CODE_OF_CONDUCT.md                 @dramitsinghindia
+/CHANGELOG.md                       @dramitsinghindia
+/ROADMAP.md                         @dramitsinghindia
+/CONTRIBUTING.md                    @dramitsinghindia
+/README.md                          @dramitsinghindia
+/docs/                              @dramitsinghindia
+
+# Web application
+/apps/web/                          @dramitsinghindia
+
+# Python backend services
+/services/api/                      @dramitsinghindia
+/services/actions/                  @dramitsinghindia
+/services/fusion/                   @dramitsinghindia
+/services/agents/                   @dramitsinghindia
+/services/realtime/                 @dramitsinghindia
+
+# Go services
+/services/enrichment/               @dramitsinghindia
+/services/ingest/                   @dramitsinghindia
+/services/demo-producer/            @dramitsinghindia
+
+# Infra / DevOps
+/infra/                             @dramitsinghindia
+/.github/                           @dramitsinghindia
+
+# Plugin SDKs
+/packages/                          @dramitsinghindia
+
+# Detections (requires extra review)
+/detections/                        @dramitsinghindia

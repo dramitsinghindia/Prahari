@@ -1,0 +1,113 @@
+{
+  "name": "prahari-extension",
+  "displayName": "Prahari",
+  "description": "Run triage, replay decisions, and explain agent reasoning from inside your IDE.",
+  "version": "0.1.0",
+  "publisher": "prahari",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dramitsinghindia/Prahari.git",
+    "directory": "services/mcp/cursor-extension"
+  },
+  "bugs": {
+    "url": "https://github.com/dramitsinghindia/Prahari/issues"
+  },
+  "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/mcp/cursor-extension",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "prahari",
+    "mcp",
+    "security",
+    "soc",
+    "incident-response",
+    "siem"
+  ],
+  "activationEvents": [
+    "onCommand:prahari.runTriage",
+    "onCommand:prahari.replayDecision",
+    "onCommand:prahari.explainStep",
+    "onCommand:prahari.queryDetections",
+    "onCommand:prahari.setApiKey",
+    "onCommand:prahari.clearApiKey"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "prahari.runTriage",
+        "title": "Prahari: Run Triage on Case\u2026",
+        "category": "Prahari"
+      },
+      {
+        "command": "prahari.replayDecision",
+        "title": "Prahari: Replay Investigation Step\u2026",
+        "category": "Prahari"
+      },
+      {
+        "command": "prahari.explainStep",
+        "title": "Prahari: Explain Why the Agent Did This",
+        "category": "Prahari"
+      },
+      {
+        "command": "prahari.queryDetections",
+        "title": "Prahari: Find Detections for This Technique",
+        "category": "Prahari"
+      },
+      {
+        "command": "prahari.setApiKey",
+        "title": "Prahari: Set API Key\u2026",
+        "category": "Prahari"
+      },
+      {
+        "command": "prahari.clearApiKey",
+        "title": "Prahari: Clear Stored API Key",
+        "category": "Prahari"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Prahari",
+      "properties": {
+        "prahari.mcpEndpoint": {
+          "type": "string",
+          "default": "http://localhost:8765/mcp",
+          "description": "URL of the Prahari MCP HTTP gateway. The extension posts JSON-RPC `tools/call` requests to this endpoint."
+        },
+        "prahari.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "**Do not paste your API key here.** This setting exists for transparency only \u2014 the active key is stored in your IDE's secret storage and managed via the `Prahari: Set API Key\u2026` command. Leave this empty.",
+          "scope": "machine"
+        },
+        "prahari.requestTimeoutMs": {
+          "type": "number",
+          "default": 30000,
+          "description": "Per-request timeout when calling the MCP endpoint, in milliseconds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "vite": ">=8.3.7 <9"
+  }
+}

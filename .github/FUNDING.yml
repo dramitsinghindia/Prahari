@@ -1,0 +1,29 @@
+# Funding model — see also https://github.com/dramitsinghindia/Prahari/blob/main/SUPPORT.md
+#
+# Prahari is a modified fork of AiSOC, whose development is funded and supported
+# by Cyble (https://cyble.com). Cyble does not fund Prahari. That is recorded in .github/CREDITS.md, not here, and
+# deliberately: a `custom:` entry below would render a "Sponsor this project"
+# button, which tells a reader they can fund Prahari at that link. They cannot.
+# The project does not collect money, and a button saying otherwise would be a
+# small lie in a prominent place.
+#
+# Prahari is AGPL-3.0-licensed and accepts no funding from the people running it. We
+# do not use GitHub Sponsors or Open Collective. If that changes, this file is
+# the canonical place where the link will appear, and keeping the stub here
+# unlocks the "Sponsor" tab once there is a real destination.
+#
+# Reference: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+
+# github: []
+# open_collective: prahari
+# patreon:
+# tidelift:
+# community_bridge:
+# liberapay:
+# issuehunt:
+# otechie:
+# custom: []
+#
+# Whatever goes in `custom:` must return HTTP 200 before it is uncommented.
+# The example that used to sit on that line pointed at a path that 404s, and
+# a Sponsor button is the most visible link a repository has.
