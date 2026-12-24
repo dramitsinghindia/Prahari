@@ -157,6 +157,7 @@ async def test_the_certificate_is_verified_against_the_hostname(
     """Connecting by address must not turn into verifying by address, or not at all."""
     pem = _certificate(certified, tmp_path)
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
     context.load_cert_chain(pem)
     server.socket = context.wrap_socket(server.socket, server_side=True)
     monkeypatch.setenv("SSL_CERT_FILE", pem)

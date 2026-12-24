@@ -501,13 +501,11 @@ async def run_forever(*, stop_event: asyncio.Event | None = None) -> None:
     deterministically without raising ``CancelledError``.
     """
     interval = max(5, settings.OAUTH_REFRESH_INTERVAL_SECONDS)
-    lead_seconds = settings.OAUTH_REFRESH_LEAD_TIME_SECONDS
-    alarm_after = settings.OAUTH_REFRESH_ALARM_THRESHOLD
     logger.info(
         "oauth_refresh.started interval=%ds lead=%ds threshold=%d",
         interval,
-        lead_seconds,
-        alarm_after,
+        settings.OAUTH_REFRESH_LEAD_TIME_SECONDS,
+        settings.OAUTH_REFRESH_ALARM_THRESHOLD,
     )
     try:
         while True:
