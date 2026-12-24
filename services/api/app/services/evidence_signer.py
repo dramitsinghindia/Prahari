@@ -120,7 +120,9 @@ def signer_pin(key_uid: str, public_key: str) -> SignerPin:
 class EvidenceSigner(Protocol):
     """Signs a statement with a key the caller never holds."""
 
-    async def sign(self, message: bytes) -> SignerResult: ...
+    async def sign(self, message: bytes) -> SignerResult:
+        """The signature over ``message`` and the identity of the key that made it."""
+        raise NotImplementedError
 
 
 def _decode(value: Any, *, what: str) -> bytes:

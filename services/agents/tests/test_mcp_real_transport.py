@@ -130,20 +130,13 @@ def _config(url: str, *, allowlist: tuple[str, ...], cap: int = 64_000):
 
 @pytest.fixture(autouse=True)
 def _permit_the_loopback_test_server(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The SSRF guard refuses loopback unconditionally, and should.
+    """The SSRF guard refuses loopback, and a test server has nowhere else to bind.
 
-    Measured: `validate_outbound_url` rejects `127.0.0.1` with and without
-    `PRAHARI_SSRF_ALLOW_PRIVATE`, and rejects an RFC1918 address unless that
-    variable is set. A test server has nowhere else to bind.
-
-    This is **not** the boundary under test. The defect this file reproduces
-    is in `_CappedStream` and `httpx`, two layers below the guard, and the
-    guard's own behaviour is asserted in `test_mcp_client.py`. Neutralising it
-    here buys access to the transport and nothing else.
+    Admitted through the setting an operator would use, not by patching the
+    guard out. The guard now judges the address twice, before the session and
+    again as it connects, and the setting is what both read.
     """
-    from app.mcp import client as client_mod
-
-    monkeypatch.setattr(client_mod, "validate_outbound_url", lambda url, **kw: url)
+    monkeypatch.setenv("PRAHARI_SSRF_ALLOW_HOSTS", "127.0.0.1")
 
 
 class TestTheTransportCarriesARealResponse:

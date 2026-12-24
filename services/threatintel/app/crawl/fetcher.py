@@ -57,7 +57,7 @@ import httpx
 import structlog
 
 from app.airgap import AirgapViolation, enforce_airgap_for_url
-from app.security.ssrf_guard import SSRFError, validate_outbound_url
+from app.security.ssrf_guard import SSRFError, pinned_transport, validate_outbound_url
 
 logger = structlog.get_logger(__name__)
 
@@ -272,7 +272,7 @@ class IntelFetcher:
             # the chain itself and re-guards every hop.
             follow_redirects=False,
             headers={"User-Agent": USER_AGENT, "Accept": "*/*"},
-            transport=self._transport,
+            transport=self._transport or pinned_transport(),
         )
 
     async def _get_following_redirects(self, url: str) -> FetchResult:

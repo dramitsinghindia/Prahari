@@ -50,7 +50,6 @@ async def owner():
     try:
         async with engine.connect() as conn:
             await conn.execute(text("SELECT 1"))
-            bypass = (await conn.execute(text("SELECT rolbypassrls FROM pg_roles WHERE rolname = current_user"))).scalar()
     except Exception as exc:
         await engine.dispose()
         if REQUIRED:
@@ -63,7 +62,6 @@ async def owner():
     if runtime_bypass:
         # A runtime role that bypasses RLS proves nothing about the policy.
         pytest.fail("DATABASE_URL connects as a role that bypasses RLS; point it at the runtime role")
-    del bypass
     tenant = uuid.uuid4()
     async with engine.begin() as conn:
         await conn.execute(

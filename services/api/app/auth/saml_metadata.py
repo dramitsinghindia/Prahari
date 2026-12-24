@@ -52,7 +52,7 @@ import httpx
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app._vendor.ssrf_guard import SSRFError, validate_outbound_url
+from app._vendor.ssrf_guard import SSRFError, pinned_transport, validate_outbound_url
 
 logger = logging.getLogger(__name__)
 
@@ -124,7 +124,7 @@ async def fetch_idp_metadata(url: str) -> str:
         raise SamlTrustError(f"the connection's metadata_url is not allowed: {exc}") from exc
 
     try:
-        async with httpx.AsyncClient(timeout=10, follow_redirects=False) as client:
+        async with httpx.AsyncClient(timeout=10, follow_redirects=False, transport=pinned_transport()) as client:
             response = await client.get(url, headers={"Accept": "application/samlmetadata+xml, application/xml"})
             response.raise_for_status()
             if len(response.content) > _MAX_METADATA_BYTES:

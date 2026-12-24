@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **Outbound requests connect to the address the SSRF guard approved.** The
+  guard resolved a hostname and the HTTP client then resolved it again, so a
+  domain whose DNS answer changed in between could point the request at an
+  internal address. Playbook `http` steps, threat-report fetches, MCP servers,
+  SAML metadata, model discovery, outbound webhooks and the intel crawler now
+  resolve once and connect to that answer, with TLS still verified against the
+  hostname.
+- **`prahari up --ref` cannot leave the repository.** A ref containing `..`
+  selected a compose file from any GitHub repository, which was then started.
+- **A per-action parameter cannot switch off certificate checking** for a
+  stored PAN-OS or FortiGate connection, matching Splunk and QRadar.
+
+### Security
+
 - **domutils `getFeed()` (GHSA-67qx-9g9r-35qr).** A second domutils advisory
   published on 2026-12-22, patched only in 4.1.0 like the first. The same
   docs-build consumers pin below it and nothing in this tree parses feeds, so

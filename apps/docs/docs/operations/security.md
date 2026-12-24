@@ -623,6 +623,7 @@ What the guard enforces:
 - The hostname is resolved through `socket.getaddrinfo`; every resolved IP must be a global-unicast address. Loopback (`127.0.0.0/8`, `::1`), RFC1918 ranges, link-local, multicast, and the IETF reserved blocks are blocked.
 - Cloud metadata endpoints — `169.254.169.254`, `fd00:ec2::254`, `metadata.google.internal`, `metadata.azure.com`, `metadata`, `metadata.aws` — are blocked **unconditionally**: no relax knob admits them.
 - Operators can extend the deny list with `PRAHARI_SSRF_EXTRA_BLOCKED_HOSTS=internal-only.example.com,10.0.0.5`.
+- Playbook `http` steps, threat-report fetches, MCP servers, SAML metadata, model discovery, outbound webhooks and the intel crawler also connect to the exact address that was approved, so a hostname whose DNS answer changes after the check gains nothing. This does not apply when an outbound proxy is configured, because the proxy resolves the name; restrict destinations at the proxy in that case. Connector polling and response actions are checked before the request but are not pinned.
 
 Two relax knobs exist for legitimate private infrastructure, and compose
 delivers both to all three guard-running services from one `.env` value so

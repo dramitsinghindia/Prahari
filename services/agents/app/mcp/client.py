@@ -48,7 +48,7 @@ from mcp.client.streamable_http import streamablehttp_client
 
 from app.mcp.config import McpServerConfig
 from app.mcp.policy import vet_server
-from app.playbook.ssrf_guard import SSRFError, validate_outbound_url
+from app.playbook.ssrf_guard import SSRFError, pinned_transport, validate_outbound_url
 
 __all__ = ["McpCallError", "McpClient", "McpTransportRefused", "ResponseTooLarge"]
 
@@ -207,7 +207,7 @@ def _client_factory(limit: int, marker: CapMarker):
         timeout: httpx.Timeout | None = None,
         auth: httpx.Auth | None = None,
     ) -> httpx.AsyncClient:
-        kwargs: dict[str, Any] = {"transport": _CappedTransport(httpx.AsyncHTTPTransport(), limit, marker)}
+        kwargs: dict[str, Any] = {"transport": _CappedTransport(pinned_transport() or httpx.AsyncHTTPTransport(), limit, marker)}
         if timeout is not None:
             kwargs["timeout"] = timeout
         if headers is not None:

@@ -739,6 +739,8 @@ class CostTracker:
                 try:
                     _current_tracker.reset(self._token)
                 except (LookupError, ValueError):
+                    # Closed from a different context than the one that opened
+                    # it, so there is no binding here to undo.
                     pass
                 self._token = None
 

@@ -32,6 +32,18 @@ function run(cmd: string, args: string[], cwd: string): Promise<number> {
   });
 }
 
+/**
+ * Whether *ref* can only select a branch, tag or commit of the pinned repo.
+ *
+ * The characters alone are not enough: `../../someone/repo/main` uses only
+ * allowed ones, and `fetch` collapses the dots into another repository's path.
+ * The file is handed to `docker compose up`, so that is somebody else's code.
+ * Git forbids `..` in a ref name, so refusing it costs nothing.
+ */
+export function isSafeRef(ref: string): boolean {
+  return /^[A-Za-z0-9._/-]+$/.test(ref) && !ref.includes("..") && !ref.split("/").includes(".") && !ref.startsWith("/");
+}
+
 async function haveDocker(): Promise<boolean> {
   return (await run("docker", ["--version"], process.cwd())) === 0;
 }
@@ -44,10 +56,7 @@ export async function runUp(flags: UpFlags, log: (s: string) => void = console.l
   }
 
   const ref = flags.ref || PINNED_REF;
-  // Constrain --ref to valid git ref characters so it can only ever select a
-  // branch/tag/SHA within the pinned repo's raw path — it can't rewrite the URL
-  // to fetch the compose bundle from an arbitrary host.
-  if (!/^[A-Za-z0-9._/-]+$/.test(ref)) {
+  if (!isSafeRef(ref)) {
     log(pc.red(`Invalid --ref ${JSON.stringify(ref)}. Expected a branch, tag, or commit SHA.`));
     return 1;
   }

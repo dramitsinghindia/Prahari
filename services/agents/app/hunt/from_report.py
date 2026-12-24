@@ -47,7 +47,7 @@ from typing import Any
 
 import httpx
 
-from app.playbook.ssrf_guard import SSRFError, validate_outbound_url
+from app.playbook.ssrf_guard import SSRFError, pinned_transport, validate_outbound_url
 from app.prompting.envelope import EvidenceEnvelope
 
 #: Hard ceiling on a fetched report. A vendor write-up is prose; anything
@@ -151,7 +151,7 @@ async def fetch_report(
         raise ReportFetchError(f"refusing to fetch that URL: {exc}") from exc
 
     owns_client = client is None
-    client = client or httpx.AsyncClient(timeout=timeout, follow_redirects=False)
+    client = client or httpx.AsyncClient(timeout=timeout, follow_redirects=False, transport=pinned_transport())
     try:
         chunks: list[bytes] = []
         total = 0

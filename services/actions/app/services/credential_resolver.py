@@ -90,11 +90,13 @@ VENDOR_CREDENTIAL_MAP: dict[str, dict[str, str]] = {
         "host": "panos_host",
         "api_key": "panos_api_key",
         "tag": "panos_tag",
+        "verify_tls": "panos_verify_tls",
     },
     "fortigate": {
         "host": "fgt_host",
         "api_token": "fgt_api_token",
         "address_group": "fgt_address_group",
+        "verify_tls": "fgt_verify_tls",
     },
     "cloudflare": {
         "api_token": "cf_api_token",
@@ -196,6 +198,7 @@ CONNECTION_OR_CREDENTIAL_FIELDS: frozenset[str] = frozenset(
         "admin_email",
         # transport trust
         "ssl_verify",
+        "verify_tls",
         # scope locators: which tenant/subscription/zone the credential acts on
         "tenant_id",
         "subscription_id",

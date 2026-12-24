@@ -216,6 +216,10 @@ def test_the_protected_set_covers_every_vendors_endpoint_and_secret() -> None:
         ("crowdstrike", {"cs_base_url", "cs_client_id", "cs_client_secret"}),
         ("splunk", {"splunk_url", "splunk_token", "splunk_username", "splunk_password", "splunk_verify_ssl"}),
         ("okta", {"okta_domain", "okta_api_token"}),
+        # Certificate checking included: a caller who can switch it off can read
+        # the stored key off the wire.
+        ("panos", {"panos_host", "panos_api_key", "panos_verify_tls"}),
+        ("fortigate", {"fgt_host", "fgt_api_token", "fgt_verify_tls"}),
         ("servicenow", {"snow_instance_url", "snow_username", "snow_password"}),
         ("pagerduty", {"pd_routing_key"}),
     ):

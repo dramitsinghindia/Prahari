@@ -45,17 +45,25 @@ Operators can:
   **blocklist always wins**: listing a metadata literal here changes
   nothing, because the blocklist is consulted first.
 
+:func:`pinned_transport` closes the gap between that check and the connection,
+which would otherwise resolve the hostname a second time.
+
 Failures raise :class:`SSRFError`, which propagates up to the engine and
 marks the step as failed via the normal exception path.
 """
 
 from __future__ import annotations
 
+import asyncio
 import ipaddress
 import os
 import socket
-from typing import TypeAlias
+import urllib.request
+from typing import TYPE_CHECKING, TypeAlias
 from urllib.parse import urlsplit
+
+if TYPE_CHECKING:
+    import httpx
 
 #: What ``ipaddress.ip_address`` returns. Named rather than spelled as the
 #: private ``ipaddress._BaseAddress``, which declares none of the ``is_*``
@@ -251,6 +259,49 @@ def _resolve_host_addresses(host: str) -> list[IPAddress]:
     return addrs
 
 
+def _approved_addresses(host: str, *, allow_private: bool | None) -> list[IPAddress]:
+    """The addresses *host* may be reached at, or :class:`SSRFError`.
+
+    Empty means the operator named this exact host in
+    ``PRAHARI_SSRF_ALLOW_HOSTS``, so it is reached by name and not judged.
+    """
+    # Explicit blocklist takes precedence over IP / DNS checks — and over the
+    # operator allowlist below, so a metadata literal cannot be re-admitted.
+    blocked = _blocked_hosts()
+    if host in blocked:
+        raise SSRFError(f"hostname {host!r} is on the SSRF blocklist (cloud metadata or operator-blocked)")
+
+    # An operator-named exact host (PRAHARI_SSRF_ALLOW_HOSTS) skips IP
+    # classification: the escape for a vendor appliance that is only
+    # reachable through a local tunnel, where the destination genuinely is
+    # loopback and PRAHARI_SSRF_ALLOW_PRIVATE deliberately does not help.
+    if host in _allowed_hosts():
+        return []
+
+    if allow_private is None:
+        allow_private = _allow_private_by_default()
+
+    # If host is an IP literal, validate it directly.
+    literal_ip = _coerce_ip(host) or _coerce_legacy_ipv4(host)
+    if literal_ip is not None:
+        if str(literal_ip) in blocked:
+            raise SSRFError(f"host {host!r} is on the SSRF blocklist (cloud metadata or operator-blocked)")
+        blocked_flag, reason = _is_disallowed_address(literal_ip, allow_private=allow_private)
+        if blocked_flag:
+            raise SSRFError(f"host {host!r} is blocked: {reason}.{_remedy(reason, allow_private=allow_private)}")
+        return [literal_ip]
+
+    # Otherwise, resolve the hostname and validate every returned address.
+    addresses = _resolve_host_addresses(host)
+    for ip in addresses:
+        blocked_flag, reason = _is_disallowed_address(ip, allow_private=allow_private)
+        if blocked_flag:
+            raise SSRFError(
+                f"hostname {host!r} resolves to a blocked address {ip} ({reason}).{_remedy(reason, allow_private=allow_private)}"
+            )
+    return addresses
+
+
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -299,42 +350,71 @@ def validate_outbound_url(url: str, *, allow_private: bool | None = None) -> str
     if not host:
         raise SSRFError("URL has no hostname")
 
-    # Explicit blocklist takes precedence over IP / DNS checks — and over the
-    # operator allowlist below, so a metadata literal cannot be re-admitted.
-    blocked = _blocked_hosts()
-    if host in blocked:
-        raise SSRFError(f"hostname {host!r} is on the SSRF blocklist (cloud metadata or operator-blocked)")
-
-    # An operator-named exact host (PRAHARI_SSRF_ALLOW_HOSTS) skips IP
-    # classification: the escape for a vendor appliance that is only
-    # reachable through a local tunnel, where the destination genuinely is
-    # loopback and PRAHARI_SSRF_ALLOW_PRIVATE deliberately does not help.
-    if host in _allowed_hosts():
-        return url
-
-    if allow_private is None:
-        allow_private = _allow_private_by_default()
-
-    # If host is an IP literal, validate it directly.
-    literal_ip = _coerce_ip(host) or _coerce_legacy_ipv4(host)
-    if literal_ip is not None:
-        if str(literal_ip) in blocked:
-            raise SSRFError(f"host {host!r} is on the SSRF blocklist (cloud metadata or operator-blocked)")
-        blocked_flag, reason = _is_disallowed_address(literal_ip, allow_private=allow_private)
-        if blocked_flag:
-            raise SSRFError(f"host {host!r} is blocked: {reason}.{_remedy(reason, allow_private=allow_private)}")
-        return url
-
-    # Otherwise, resolve the hostname and validate every returned address.
-    addresses = _resolve_host_addresses(host)
-    for ip in addresses:
-        blocked_flag, reason = _is_disallowed_address(ip, allow_private=allow_private)
-        if blocked_flag:
-            raise SSRFError(
-                f"hostname {host!r} resolves to a blocked address {ip} ({reason}).{_remedy(reason, allow_private=allow_private)}"
-            )
-
+    _approved_addresses(host, allow_private=allow_private)
     return url
 
 
-__all__ = ["SSRFError", "validate_outbound_url"]
+def pinned_transport(*, allow_private: bool | None = None) -> httpx.AsyncBaseTransport | None:
+    """An ``httpx`` transport that connects only to an address it has just approved.
+
+    :func:`validate_outbound_url` resolves a hostname and judges the answer, and
+    then the HTTP client resolves it *again* to connect. Whoever runs that
+    domain's DNS can answer the first lookup with a public address and the
+    second with ``169.254.169.254``. Here there is one lookup per request: its
+    addresses are checked and the connection goes to one of them, while the
+    ``Host`` header, the TLS server name and certificate verification keep using
+    the hostname.
+
+    Call :func:`validate_outbound_url` as well. It checks the scheme and userinfo
+    and gives the caller a refusal to show; a refusal here surfaces as
+    ``httpx.ConnectError``.
+
+    ``None`` when the process is configured with an outbound proxy. The proxy
+    resolves the name then, so there is nothing here to pin, and handing
+    ``httpx`` a transport would silently bypass the proxy.
+    """
+    if urllib.request.getproxies().keys() & {"http", "https", "all"}:
+        return None
+
+    import httpx
+
+    class Pinned(httpx.AsyncBaseTransport):
+        def __init__(self) -> None:
+            # Connections are pooled by address, so two hostnames sharing one
+            # would share a TLS session verified for only the first. No reuse.
+            self._inner = httpx.AsyncHTTPTransport(limits=httpx.Limits(max_keepalive_connections=0))
+
+        async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+            # The wire form: `.host` is decoded from IDNA, which DNS and SNI are not.
+            host = request.url.raw_host.decode("ascii")
+            try:
+                # `getaddrinfo` blocks, so it does not run on the event loop.
+                addresses = await asyncio.to_thread(_approved_addresses, host.lower(), allow_private=allow_private)
+            except SSRFError as exc:
+                raise httpx.ConnectError(f"destination refused: {exc}", request=request) from exc
+            if not addresses:
+                return await self._inner.handle_async_request(request)
+
+            for index, address in enumerate(addresses):
+                pinned = httpx.Request(
+                    request.method,
+                    request.url.copy_with(host=str(address)),
+                    headers=request.headers,
+                    stream=request.stream,
+                    extensions={**request.extensions, "sni_hostname": host},
+                )
+                try:
+                    return await self._inner.handle_async_request(pinned)
+                except (httpx.ConnectError, httpx.ConnectTimeout):
+                    # Nothing was sent, so the next approved address is safe to try.
+                    if index == len(addresses) - 1:
+                        raise
+            raise AssertionError("unreachable")  # pragma: no cover
+
+        async def aclose(self) -> None:
+            await self._inner.aclose()
+
+    return Pinned()
+
+
+__all__ = ["SSRFError", "pinned_transport", "validate_outbound_url"]

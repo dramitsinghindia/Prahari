@@ -97,7 +97,7 @@ from typing import Any, Literal
 import httpx
 import structlog
 
-from app._vendor.ssrf_guard import SSRFError, validate_outbound_url
+from app._vendor.ssrf_guard import SSRFError, pinned_transport, validate_outbound_url
 from app.core.airgap import AirgapViolation, enforce_airgap_for_url
 from app.services.model_aliases import completions_url_for_base
 
@@ -419,7 +419,7 @@ async def discover_chat_models(
             async with httpx.AsyncClient(
                 timeout=DISCOVERY_TIMEOUT_SECONDS,
                 follow_redirects=False,
-                transport=transport,
+                transport=transport or pinned_transport(allow_private=True),
             ) as client:
                 raw = await _read_bounded(client, url, headers)
     except _DiscoveryError as exc:

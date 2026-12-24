@@ -32,8 +32,7 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           queries: security-and-quality
-          # `plans/cyble-aisoc/` is a historical-spec mirror of the (private)
-          # PRAHARI-Cyble repository, kept for open-source provenance. Its
+          # `plans/cyble-aisoc/` is a historical-spec mirror kept for open-source provenance. Its
           # `platform/` Python prototype was superseded by the canonical
           # implementation under `services/` and is not a deployed artifact;
           # CodeQL findings there would be noise, not actionable security

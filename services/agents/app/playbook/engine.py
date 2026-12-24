@@ -40,7 +40,7 @@ from .bounds import (
 )
 from .errors import PermanentStepFailure
 from .models import Playbook, PlaybookStep, StepCondition, StepType
-from .ssrf_guard import SSRFError, validate_outbound_url
+from .ssrf_guard import SSRFError, pinned_transport, validate_outbound_url
 
 logger = logging.getLogger("prahari.playbook.engine")
 
@@ -594,6 +594,19 @@ async def _handle_http(step: PlaybookStep, context: dict[str, Any], http: httpx.
     }
 
 
+async def _handle_http_outbound(step: PlaybookStep, context: dict[str, Any], http: httpx.AsyncClient | None) -> dict:
+    """:func:`_handle_http` over a client that connects only where the guard approved.
+
+    A client of its own, because the engine's also calls this deployment's
+    internal services, which is exactly where a playbook's URL may not go.
+    """
+    transport = pinned_transport() if _http_execute_enabled() else None
+    if transport is None:
+        return await _handle_http(step, context, http)
+    async with httpx.AsyncClient(transport=transport) as outbound:
+        return await _handle_http(step, context, outbound)
+
+
 # ---------------------------------------------------------------------------
 # Response steps — the bridge to governed dispatch
 # ---------------------------------------------------------------------------
@@ -802,7 +815,7 @@ _PARAM_ADAPTERS.update(
 _HANDLERS = {
     StepType.ENRICH: _handle_enrich,
     StepType.INVESTIGATE: _handle_investigate,
-    StepType.HTTP: _handle_http,
+    StepType.HTTP: _handle_http_outbound,
     StepType.CLOSE_CASE: _handle_close_case,
     **{step_type: _make_response_handler(step_type) for step_type in sorted(RESPONSE_STEP_TYPES, key=lambda s: s.value)},
 }

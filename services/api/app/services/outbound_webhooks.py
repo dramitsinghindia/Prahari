@@ -52,7 +52,7 @@ import structlog
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app._vendor.ssrf_guard import SSRFError, validate_outbound_url
+from app._vendor.ssrf_guard import SSRFError, pinned_transport, validate_outbound_url
 from app.models.outbound_webhook import OutboundDelivery, OutboundWebhook
 from app.security.credential_vault import CredentialVaultError, get_vault
 
@@ -232,7 +232,7 @@ async def attempt_delivery(
             return delivery
 
     owns_client = client is None
-    client = client or httpx.AsyncClient(timeout=_TIMEOUT_SECONDS)
+    client = client or httpx.AsyncClient(timeout=_TIMEOUT_SECONDS, transport=pinned_transport())
     try:
         response = await client.post(webhook.url, content=body, headers=headers)
     except httpx.HTTPError as exc:
