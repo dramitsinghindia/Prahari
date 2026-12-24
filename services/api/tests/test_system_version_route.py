@@ -46,10 +46,17 @@ def _principal(role: str) -> CurrentUser:
     )
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def client():
+    """One boot for the whole file. With no database a boot spends its full
+    connect-retry budget, about 100 seconds, before the app answers."""
     with TestClient(app) as test_client:
         yield test_client
+
+
+@pytest.fixture(autouse=True)
+def _no_principal_left_behind():
+    yield
     app.dependency_overrides.pop(get_current_user, None)
 
 
