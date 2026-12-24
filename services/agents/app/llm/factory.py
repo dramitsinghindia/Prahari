@@ -24,11 +24,13 @@ concrete pinned model (which the gateway would not define), and an explicit
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import contextvars
 import os
 import re
 from collections.abc import Iterator
+from http.cookiejar import DefaultCookiePolicy
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -165,6 +167,45 @@ def _needs_legacy_max_tokens(base_url: str | None) -> bool:
     return not is_openai_api(base_url)
 
 
+#: One HTTP client per event loop, for as long as the loop runs.
+_async_clients: dict[asyncio.AbstractEventLoop, Any] = {}
+
+
+def _on_shared_connection(params: dict[str, Any]) -> ChatOpenAI:
+    """Build the model on the running loop's HTTP client rather than its own.
+
+    Models are built per call and thrown away. One that owns its client takes
+    an idle socket with it when it is collected, and the client's late close
+    then acts on that socket's descriptor number, which a new connection may
+    already hold. That connection completes and is never reported: a triage
+    call that waits for ever. A client that outlives the models has no such end.
+
+    The first model's client is the one kept, so the library's own transport
+    settings (TCP keep-alive, environment proxies) still apply. It holds
+    connections only: the endpoint, key and timeout belong to each model, and
+    cookies are refused because tenants share it.
+    """
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        return ChatOpenAI(**params)
+    if "http_async_client" in params or params.get("openai_proxy") or os.environ.get("OPENAI_PROXY"):
+        return ChatOpenAI(**params)
+
+    for finished in [known for known in list(_async_clients) if known.is_closed()]:
+        _async_clients.pop(finished, None)
+    client = _async_clients.get(loop)
+    if client is not None and not client.is_closed:
+        return ChatOpenAI(**params, http_async_client=client)
+
+    model = ChatOpenAI(**params)
+    client = getattr(getattr(model, "root_async_client", None), "_client", None)
+    if client is not None:
+        client.cookies.jar.set_policy(DefaultCookiePolicy(allowed_domains=[]))
+        _async_clients[loop] = client
+    return model
+
+
 def make_chat_model(
     role: str,
     *,
@@ -280,7 +321,7 @@ def make_chat_model(
             reasoning={"effort": "low"},
             extra_body={"access_programs": {"cyber": DAYBREAK_BLUE}},
         )
-    return ChatOpenAI(**params)
+    return _on_shared_connection(params)
 
 
 def preflight_llm(roles: tuple[str, ...] = ("triage", "recon", "investigation", "report", "summary", "copilot", "nl")) -> list[str]:

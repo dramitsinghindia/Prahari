@@ -463,6 +463,7 @@ async def embed_techniques_into_qdrant(
             logger.warning("Batch embedding error", batch_start=i, error=str(exc))
 
     logger.info("ATT&CK embedding complete", total_embedded=embedded)
+    await oai.close()
     await qdrant.close()
 
 
@@ -521,6 +522,9 @@ async def semantic_technique_search(
         logger.warning("Semantic ATT&CK search failed", error=str(exc))
         return []
     finally:
+        # Closed here, not left to the garbage collector: see
+        # ``app.llm.factory._on_shared_connection``.
+        await oai.close()
         await qdrant.close()
 
 

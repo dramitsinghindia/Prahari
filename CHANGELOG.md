@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **A triage call could wait for ever under load.** Each model call built and
+  discarded its own HTTP client, and the discarded client's late close could
+  stop the event loop watching a connection another call had just opened.
+  Model calls on one event loop now share a client.
+
 ### Security
 
 - **Outbound requests connect to the address the SSRF guard approved.** The
