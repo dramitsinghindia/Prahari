@@ -30,6 +30,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
+import { Logo } from '../Logo';
 import { GithubMark } from './icons';
 import { docs } from '@/lib/docs';
 import { cn } from '@/lib/utils';
@@ -97,9 +98,9 @@ export function StickyNav() {
         >
           <span
             aria-hidden="true"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-velvet-emerald-cta text-xs font-bold text-velvet-content-primary shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] motion-safe:shadow-glow-emerald-sm"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#0b2a22] text-velvet-content-primary shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] motion-safe:shadow-glow-emerald-sm"
           >
-            Ai
+            <Logo size={20} />
           </span>
           <span className="font-velvet-display text-base font-normal tracking-tight text-velvet-content-primary">
             Prahari

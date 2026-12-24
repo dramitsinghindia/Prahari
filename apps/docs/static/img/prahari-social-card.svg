@@ -23,7 +23,7 @@
   </defs>
 
   <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect x="0" y="0" width="10" height="630" fill="#2563eb"/>
+  <rect x="0" y="0" width="10" height="630" fill="#34d399"/>
 
   <!-- wordmark -->
   <text x="88" y="214" font-family="Helvetica, Arial, sans-serif" font-size="104"
@@ -31,7 +31,7 @@
 
   <!-- what it is -->
   <text x="92" y="286" font-family="Helvetica, Arial, sans-serif" font-size="40"
-        fill="#93b4f5">Open-source AI Security Operations Center</text>
+        fill="#6ee7b7">Open-source AI Security Operations Center</text>
 
   <!-- what it does -->
   <text x="92" y="366" font-family="Helvetica, Arial, sans-serif" font-size="29"

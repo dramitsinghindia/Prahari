@@ -341,7 +341,7 @@ function HeroVisual() {
         className="absolute -bottom-6 -right-4 w-72 rounded-xl border border-white/10 bg-surface-card/95 p-4 shadow-2xl backdrop-blur sm:-right-8 sm:w-80"
       >
         <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-gray-400">
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-brand-500 text-[11px] font-bold text-white">A</span>
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-brand-500 text-[11px] font-bold text-white">P</span>
           Prahari Agent
           <span className="ml-auto text-[10px] font-medium uppercase tracking-wider text-emerald-300">streaming</span>
         </div>

@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <rect width="100" height="100" rx="15" fill="#2563eb"/>
-  <text x="50" y="68" font-size="60" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">A</text>
+  <title>Prahari</title>
+  <rect width="100" height="100" rx="20" fill="#0b2a22"/>
+  <g transform="translate(13.2 11.475) scale(1.15)">
+    <!-- A "P" hung from a Devanagari headline, with a watching eye in the bowl -->
+    <path d="M7 10H57M19 10V57M19 41H33.5A15.5 15.5 0 0 0 33.5 10" fill="none" stroke="#f0fdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33.5" cy="25.5" r="5.5" fill="#34d399"/>
+  </g>
 </svg>

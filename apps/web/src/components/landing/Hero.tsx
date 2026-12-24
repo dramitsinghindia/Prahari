@@ -169,7 +169,7 @@ function HeroVisual() {
       >
         <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-gray-400">
           <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-velvet-emerald text-[11px] font-bold text-velvet-content-primary">
-            A
+            P
           </span>
           Prahari Copilot
           <span className="ml-auto text-[10px] font-medium uppercase tracking-wider text-emerald-300">

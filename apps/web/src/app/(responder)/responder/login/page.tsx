@@ -12,6 +12,7 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
+import { Logo } from '@/components/landing/Logo';
 import { passkeyApi } from '@/lib/api';
 import {
   saveSession,
@@ -105,20 +106,8 @@ function ResponderLoginInner() {
       <div className="flex-1 flex flex-col justify-center px-6 max-w-md mx-auto w-full">
         {/* Brand mark */}
         <div className="flex flex-col items-center text-center mb-12">
-          <div className="w-16 h-16 rounded-2xl bg-indigo-600 flex items-center justify-center mb-5">
-            <svg
-              className="w-9 h-9 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.75}
-                d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
-              />
-            </svg>
+          <div className="w-16 h-16 rounded-2xl bg-[#0b2a22] text-[#f0fdf8] flex items-center justify-center mb-5">
+            <Logo size={38} />
           </div>
           <h1 className="text-2xl font-semibold tracking-tight">
             Prahari Responder

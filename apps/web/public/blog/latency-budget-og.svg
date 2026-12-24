@@ -26,12 +26,12 @@
   <rect width="1200" height="630" fill="url(#glow)"/>
 
   <g transform="translate(80,80)">
-    <text class="brand">Prahari · ENGINEERING BLOG</text>
+    <text class="brand">Prahari Â· ENGINEERING BLOG</text>
     <line x1="0" y1="20" x2="80" y2="20" stroke="#3b82f6" stroke-width="2"/>
   </g>
 
   <g transform="translate(80,170)">
-    <text class="pill">Architecture · Latency · Agents</text>
+    <text class="pill">Architecture Â· Latency Â· Agents</text>
   </g>
 
   <g transform="translate(80,220)">
@@ -41,11 +41,11 @@
   </g>
 
   <g transform="translate(80,470)">
-    <text class="sub">5s context · 5s parallel · 10s LLM · 10s buffer.</text>
+    <text class="sub">5s context Â· 5s parallel Â· 10s LLM Â· 10s buffer.</text>
   </g>
 
   <g transform="translate(80,540)">
-    <text class="author">Prince Sinha · Senior Director, Innovations at Cyble</text>
+    <text class="author">Prince Sinha Â· Senior Director, Innovations at Cyble</text>
   </g>
 
   <g transform="translate(660,160)">
@@ -83,7 +83,7 @@
 
     <g transform="translate(0,275)">
       <line x1="0" y1="6" x2="14" y2="6" stroke="#3b82f6" stroke-width="3"/>
-      <text x="22" y="11" class="target">north star: p50 sub-minute · p95 sub-2-min</text>
+      <text x="22" y="11" class="target">north star: p50 sub-minute Â· p95 sub-2-min</text>
     </g>
   </g>
 </svg>

@@ -8,6 +8,7 @@ import { LiveQueueBadge } from './LiveQueueBadge';
 import { useBrandLogo, useBranding } from '@/hooks/useBranding';
 import { useConsoleVersion } from '@/hooks/useConsoleVersion';
 import { authApi } from '@/lib/api';
+import { Logo } from '@/components/landing/Logo';
 
 interface NavItem {
   label: string;
@@ -464,8 +465,10 @@ export function Sidebar() {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logoSrc} alt="" className="w-full h-full object-contain" />
           ) : (
-            <span className="text-brand-400">
-              <ShieldIcon />
+            // A white-labelled console without a logo gets the neutral shield:
+            // it must not show this project's mark as the customer's own.
+            <span className={branding.is_white_labelled ? 'text-brand-400' : 'text-fg-primary'}>
+              {branding.is_white_labelled ? <ShieldIcon /> : <Logo size={20} />}
             </span>
           )}
         </div>

@@ -24,6 +24,7 @@ import {
   type MfaChallenge,
   type MfaEnrollment,
 } from '@/lib/api';
+import { Logo } from '@/components/landing/Logo';
 import { isDemoMode } from '@/lib/demoMode';
 
 type Phase = 'idle' | 'pending' | 'success' | 'error';
@@ -221,22 +222,10 @@ async function landingRoute(requested: string): Promise<string> {
           <div className="flex flex-col items-center text-center mb-10">
             <Link
               href="/"
-              className="w-14 h-14 rounded-2xl bg-indigo-600 flex items-center justify-center mb-5 hover:bg-indigo-500 transition"
+              className="w-14 h-14 rounded-2xl bg-[#0b2a22] flex items-center justify-center mb-5 text-[#f0fdf8] hover:brightness-125 transition"
               aria-label="Back to Prahari home"
             >
-              <svg
-                className="w-8 h-8 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.75}
-                  d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
-                />
-              </svg>
+              <Logo size={34} />
             </Link>
             <h1 className="text-2xl font-semibold tracking-tight">
               Sign in to Prahari
