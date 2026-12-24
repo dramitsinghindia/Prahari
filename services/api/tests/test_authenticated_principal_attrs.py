@@ -81,7 +81,7 @@ def test_no_handler_reads_an_attribute_the_principal_lacks() -> None:
 
     offenders: list[str] = []
     for path in sorted(ENDPOINTS.glob("*.py")):
-        tree = ast.parse(path.read_text(), filename=str(path))
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         for fn in ast.walk(tree):
             if not isinstance(fn, ast.FunctionDef | ast.AsyncFunctionDef):
                 continue
@@ -133,7 +133,7 @@ def test_no_handler_stringifies_the_principal() -> None:
     """
     offenders: list[str] = []
     for path in sorted(ENDPOINTS.glob("*.py")):
-        tree = ast.parse(path.read_text(), filename=str(path))
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         for fn in ast.walk(tree):
             if not isinstance(fn, ast.FunctionDef | ast.AsyncFunctionDef):
                 continue

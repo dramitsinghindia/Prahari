@@ -110,7 +110,7 @@ class TestManagedRuleGeneration:
             from app.services.insider_watchlist import *;
             print(managed_rules_yaml([...]), end='')" > .../managed_rules_golden.yaml
         """
-        assert GOLDEN.read_text() == svc.managed_rules_yaml(_entries())
+        assert GOLDEN.read_text(encoding="utf-8") == svc.managed_rules_yaml(_entries())
 
 
 class TestValidation:

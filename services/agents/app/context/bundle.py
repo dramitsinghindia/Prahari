@@ -40,6 +40,7 @@ import httpx
 import structlog
 from pydantic import BaseModel, Field
 
+from app.core.internal_http import internal_tls
 from app.security import peer_tokens
 
 logger = structlog.get_logger()
@@ -870,7 +871,7 @@ class ContextBundleBuilder:
         headers = _ueba_headers(tenant_id)
         out: dict[str, UEBABaseline] = {}
 
-        async with httpx.AsyncClient(timeout=self.per_source_timeout) as client:
+        async with httpx.AsyncClient(timeout=self.per_source_timeout, verify=internal_tls()) as client:
 
             async def _one(entity: EntityRef) -> tuple[str, UEBABaseline] | None:
                 ueba_type = _UEBA_ENTITY_TYPES[entity.type]
@@ -951,7 +952,7 @@ class ContextBundleBuilder:
         # nothing left to get backwards; raising when nothing is configured
         # keeps "no credential" from reading as "no business context".
         headers = peer_tokens.api_bearer_headers(tenant_id)
-        async with httpx.AsyncClient(timeout=self.per_source_timeout) as client:
+        async with httpx.AsyncClient(timeout=self.per_source_timeout, verify=internal_tls()) as client:
             response = await client.get(
                 f"{api_url}/api/v1/graph/incident-context/{alert_id}",
                 headers=headers,

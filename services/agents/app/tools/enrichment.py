@@ -12,6 +12,8 @@ import os
 import httpx
 import structlog
 
+from app.core.internal_http import internal_tls
+
 logger = structlog.get_logger()
 
 _ENRICHMENT_URL = os.getenv("ENRICHMENT_SERVICE_URL", "http://enrichment:8082")
@@ -38,7 +40,7 @@ def service_headers(tenant_id: str = "") -> dict[str, str]:
 async def enrich_ioc(ioc_value: str, ioc_type: str, *, tenant_id: str = "") -> dict:
     """Call the enrichment service to get threat intel for an IOC."""
     try:
-        async with httpx.AsyncClient(timeout=15.0) as client:
+        async with httpx.AsyncClient(timeout=15.0, verify=internal_tls()) as client:
             resp = await client.post(
                 f"{_ENRICHMENT_URL}/enrich",
                 json={"value": ioc_value, "ioc_type": ioc_type, "tenant_id": tenant_id},
@@ -54,7 +56,7 @@ async def enrich_ioc(ioc_value: str, ioc_type: str, *, tenant_id: str = "") -> d
 async def bulk_enrich_iocs(items: list[dict], *, tenant_id: str = "") -> list[dict]:
     """Bulk enrich up to 100 IOCs for one tenant."""
     try:
-        async with httpx.AsyncClient(timeout=30.0) as client:
+        async with httpx.AsyncClient(timeout=30.0, verify=internal_tls()) as client:
             resp = await client.post(
                 f"{_ENRICHMENT_URL}/enrich/bulk",
                 json={"items": items},

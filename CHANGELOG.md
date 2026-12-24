@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Enriching an alert no longer reloads the CA bundle for every internal
+  call.** The read is synchronous and held up every other triage meanwhile.
+- **A Windows checkout keeps LF line endings.** The CRLF default changed every
+  plugin file, so marketplace digests did not match an image built from one.
+
 - **A triage call could wait for ever under load.** Each model call built and
   discarded its own HTTP client, and the discarded client's late close could
   stop the event loop watching a connection another call had just opened.

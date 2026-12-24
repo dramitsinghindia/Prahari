@@ -1,3 +1,7 @@
+# LF everywhere, on Windows too. The marketplace index records a SHA-256 per
+# plugin file, and Git for Windows' default CRLF checkout changes every one, so
+# an image built from such a checkout reports digests that do not match.
+* text=auto eol=lf
 # Shell scripts run inside Linux containers. A CRLF checkout (Git for Windows
 # defaults to core.autocrlf=true) makes postgres initdb fail with
 # "env: can't execute 'bash\r'" and exit 127.

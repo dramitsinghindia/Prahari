@@ -143,7 +143,7 @@ class TestIdentityTimelineIsTenantScoped:
         appears nowhere else in the repository. The block that queried it
         swallowed its own failure at DEBUG, so it read as a second source of
         evidence while returning nothing on every deployment."""
-        source = Path(it_module.__file__).read_text()
+        source = Path(it_module.__file__).read_text(encoding="utf-8")
         query_lines = [ln for ln in source.splitlines() if "FROM prahari_events" in ln]
         assert query_lines == []
 
@@ -170,7 +170,7 @@ class TestPlaybookRoutesRequirePermission:
     def test_no_route_is_left_ungated(self) -> None:
         """Counts decorated routes against the expected map so a new route
         added without auth fails here rather than shipping open."""
-        source = Path(pb_module.__file__).read_text()
+        source = Path(pb_module.__file__).read_text(encoding="utf-8")
         decorated = re.findall(r"@router\.(?:get|post|put|patch|delete)\(", source)
         assert len(decorated) == len(self.EXPECTED)
 
@@ -187,13 +187,13 @@ class TestPlaybookRoutesRequirePermission:
             assert permission in granted, f"{name} demands {permission}, which no role grants"
 
     def test_module_declares_the_dependency(self) -> None:
-        source = Path(pb_module.__file__).read_text()
+        source = Path(pb_module.__file__).read_text(encoding="utf-8")
         assert "require_permission" in source
 
 
 class TestCaseTimelineAlertHydrationIsScoped:
     def test_linked_alert_lookup_binds_a_tenant(self) -> None:
-        source = Path(cases_module.__file__).read_text()
+        source = Path(cases_module.__file__).read_text(encoding="utf-8")
         matches = [ln for ln in source.splitlines() if "FROM alerts WHERE id" in ln]
         assert matches, "the linked-alert hydration query moved; re-point this test"
         for line in matches:
@@ -212,7 +212,7 @@ class TestNoUnscopedAlertReadsRemain:
     def test_every_raw_alerts_select_mentions_tenant_id(self) -> None:
         offenders: list[str] = []
         for path in _ENDPOINTS.glob("*.py"):
-            text = path.read_text()
+            text = path.read_text(encoding="utf-8")
             for match in re.finditer(r"FROM\s+prahari_alerts\b(.{0,400}?)(?:\"\"\"|\)\s*$)", text, re.S | re.I):
                 if "tenant_id" not in match.group(1):
                     offenders.append(f"{path.name}: {match.group(0)[:120].strip()}")

@@ -24,6 +24,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -112,3 +114,16 @@ class TestInstallDoesNotNeedTheContentTrees:
         monkeypatch.setattr(marketplace, "_resolve_item_path", _no_file)
         with pytest.raises(HTTPException):
             marketplace._content_sha256({"id": "ghost", "path": "detections/nope.yaml"})
+
+
+def test_a_windows_checkout_keeps_the_bytes_the_digests_describe() -> None:
+    """Git for Windows converts to CRLF unless told not to, and every digest moves."""
+    if shutil.which("git") is None or not (REPO_ROOT / ".git").exists():
+        pytest.skip("not a git checkout")
+    index = json.loads((REPO_ROOT / "marketplace" / "index.json").read_text(encoding="utf-8"))
+    paths = "\n".join(item["path"] for item in index["items"] if item.get("sha256"))
+    answer = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "check-attr", "eol", "--stdin"], input=paths, capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    assert answer
+    assert [line for line in answer if not line.endswith("eol: lf")] == []

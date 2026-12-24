@@ -39,7 +39,7 @@ def _make_up_sets_production() -> bool:
     because the question is what a reader following the README gets, not
     what the test runner happens to be configured as.
     """
-    compose = (REPO / "docker-compose.yml").read_text()
+    compose = (REPO / "docker-compose.yml").read_text(encoding="utf-8")
     # `ENVIRONMENT: ${ENVIRONMENT:-production}`, not a bare literal. It was
     # a bare literal once, which meant `.env` was ignored and setting
     # production did nothing; the default form is what the tree ships.
@@ -67,7 +67,7 @@ TOOL_OUTPUT = (
 
 def test_the_readme_advertises_only_what_the_documented_path_serves() -> None:
     app = create_application()
-    text = README.read_text()
+    text = README.read_text(encoding="utf-8")
     advertised = set(re.findall(r"http://localhost:8000(/[\w/.-]*)", text))
 
     # `make up` starts a production-class stack. What this test is really
@@ -108,7 +108,7 @@ def test_nothing_the_tooling_prints_points_at_a_url_the_app_does_not_serve() -> 
         path = REPO / relative
         if not path.exists():
             continue
-        for advertised in sorted(set(doc_url.findall(path.read_text()))):
+        for advertised in sorted(set(doc_url.findall(path.read_text(encoding="utf-8")))):
             if advertised not in served:
                 offenders.append(f"{relative}: http://localhost:8000{advertised}")
 
