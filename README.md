@@ -4,7 +4,6 @@
 
 **An open-source, self-hostable AI Security Operations Center.** It ingests your security telemetry, detects and correlates threats, investigates them with AI agents whose reasoning is fully auditable, and proposes responses a human approves.
 
-Prahari (Hindi for *sentinel*) is a modified fork of [AiSOC](https://github.com/beenuar/AiSOC), and is not affiliated with or endorsed by it.
 </div>
 
 ---
