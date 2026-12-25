@@ -88,7 +88,11 @@ This file mirrors what used to live in the "What's new" section of [`README.md`]
 
 ## What's new
 
-`VERSION` is `24.5.0`. The **v24.5.0** release (2026-12-19) is the
+`VERSION` is `24.6.0`. The **v24.6.0** release (2026-12-25) is the first under
+the name Prahari. Its notes are at the top of this page and, in full, in
+[`CHANGELOG.md`](CHANGELOG.md).
+
+`VERSION` was `24.5.0`. The **v24.5.0** release (2026-12-19) was the
 queue-drain minor: 112 pull requests in eleven days, ending with zero open
 PRs, zero issues needing action and zero open security alerts. The pipeline
 got a throughput program (fusion consumes in batches with partitions

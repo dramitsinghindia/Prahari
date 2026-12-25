@@ -149,27 +149,14 @@ _MANIFEST_TYPES = (
 #: history no longer shows is a finding, because it means either the history
 #: was rewritten or this list describes a different tree.
 #:
-#: Neither can be repaired. They are recorded so the gate reports what is new
-#: rather than re-reporting what is known, and so the next reader learns what
-#: the gate exists to prevent.
-KNOWN_COLLISIONS: dict[str, tuple[tuple[str, ...], str]] = {
-    "5.2.0": (
-        ("v7.2.0", "v11.0.0"),
-        "Declared unchanged across thirteen releases from v7.2.0 to v11.0.0, "
-        "with values.yaml differing along the way. Nothing was overwritten: "
-        "chart publishing did not exist yet and the registry's oldest tag is "
-        "5.6.0, pushed by v12.0.0. The appVersion was 5.2.0 throughout, a tag "
-        "no image ever carried, which is the defect check_published_images.py "
-        "was written for.",
-    ),
-    "5.9.2": (
-        ("v12.3.2", "v13.0.0"),
-        "The incident this gate exists for. v12.3.2 published 5.9.2 with "
-        "appVersion v12.3.2; v13.0.0 republished the same version with "
-        "appVersion v13.0.0 and GHCR reads v13.0.0 today. The bytes v12.3.2 "
-        "published are gone and cannot be restored.",
-    ),
-}
+#: Empty, because Prahari's history starts at 24.5.0. The two that were here
+#: belong to releases of the project it was forked from, which are not in this
+#: repository. The gate's reason for existing is one of them: see the docstring.
+KNOWN_COLLISIONS: dict[str, tuple[tuple[str, ...], str]] = {}
+
+#: What the self-test runs against, so an empty list above does not leave the
+#: comparison unproven.
+_SAMPLE_COLLISIONS: dict[str, tuple[tuple[str, ...], str]] = {"5.9.2": (("v12.3.2", "v13.0.0"), "sample")}
 
 
 class ChartError(Exception):
@@ -378,11 +365,15 @@ def baseline_findings(report: Report) -> list[Finding]:
     return findings
 
 
-def collision_findings(observed: dict[str, tuple[str, ...]]) -> list[Finding]:
+def collision_findings(
+    observed: dict[str, tuple[str, ...]],
+    known: dict[str, tuple[tuple[str, ...], str]] | None = None,
+) -> list[Finding]:
     """Reuse across release tags, against the recorded list, in both directions."""
+    known = KNOWN_COLLISIONS if known is None else known
     findings: list[Finding] = []
     for version, tags in sorted(observed.items()):
-        if version in KNOWN_COLLISIONS:
+        if version in known:
             continue
         findings.append(
             Finding(
@@ -391,7 +382,7 @@ def collision_findings(observed: dict[str, tuple[str, ...]]) -> list[Finding]:
                 "Whichever release published last overwrote the other.",
             )
         )
-    for version, (tags, _reason) in sorted(KNOWN_COLLISIONS.items()):
+    for version, (tags, _reason) in sorted(known.items()):
         if version not in observed:
             findings.append(
                 Finding(
@@ -673,12 +664,13 @@ def _self_test() -> int:
         ),
         (
             "an unrecorded reuse across releases is reported",
-            {f.code for f in collision_findings({**_recorded(), "7.1.0": ("v14.0.0", "v14.1.0")})} == {"reused-across-releases"},
+            {f.code for f in collision_findings({**_recorded(), "7.1.0": ("v14.0.0", "v14.1.0")}, _SAMPLE_COLLISIONS)}
+            == {"reused-across-releases"},
         ),
-        ("a recorded reuse is not re-reported", collision_findings(_recorded()) == []),
+        ("a recorded reuse is not re-reported", collision_findings(_recorded(), _SAMPLE_COLLISIONS) == []),
         (
             "a recorded reuse the history no longer shows is reported",
-            {f.code for f in collision_findings({})} == {"recorded-collision-not-found"},
+            {f.code for f in collision_findings({}, _SAMPLE_COLLISIONS)} == {"recorded-collision-not-found"},
         ),
         ("a non-semver chart version is refused rather than ordered", _refuses_semver("6.0")),
         ("file order does not change a comparison", content_differences(resorted, dict(reversed(list(resorted.items())))) == []),
@@ -687,8 +679,8 @@ def _self_test() -> int:
 
 
 def _recorded() -> dict[str, tuple[str, ...]]:
-    """``KNOWN_COLLISIONS`` shaped the way an observation of it would look."""
-    return {version: tags for version, (tags, _reason) in KNOWN_COLLISIONS.items()}
+    """``_SAMPLE_COLLISIONS`` shaped the way an observation of it would look."""
+    return {version: tags for version, (tags, _reason) in _SAMPLE_COLLISIONS.items()}
 
 
 def _refuses_semver(version: str) -> bool:

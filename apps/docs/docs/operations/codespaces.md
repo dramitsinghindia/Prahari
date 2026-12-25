@@ -1,18 +1,14 @@
 # Codespaces & devcontainers
 
-Prahari ships a prebuilt devcontainer image so a fresh Codespace boots from
-clone-link to **a usable dev shell in about 30 seconds**, down from
-roughly 5 minutes when the same image was assembled from `features:` on
-every cold start. (Booting the full demo stack still takes a few
-minutes — that's a docker-pull problem, not a devcontainer-assembly
-problem — but you can start typing, running tests, and editing code
-within ~30 s of the Codespace opening.)
+Prahari includes a devcontainer, so a Codespace opens with every tool the
+repository needs. No prebuilt image has been published yet, so the first start
+builds it from source and takes several minutes. Later starts reuse the result.
 
-## What's prebuilt
+## What it contains
 
-The image is published at
-[`ghcr.io/dramitsinghindia/prahari-devcontainer:latest`](https://github.com/dramitsinghindia/Prahari/blob/main/.devcontainer/Dockerfile)
-on every push to `main`. It carries:
+The image is built from
+[`.devcontainer/Dockerfile`](https://github.com/dramitsinghindia/Prahari/blob/main/.devcontainer/Dockerfile).
+It carries:
 
 - Node 22 + `pnpm@8.15.1` via `corepack`
 - Python 3.11 + [`uv`](https://github.com/astral-sh/uv) + `ruff`
@@ -28,7 +24,7 @@ on every push to `main`. It carries:
 
 The source lives at
 [`.devcontainer/Dockerfile`](https://github.com/dramitsinghindia/Prahari/blob/main/.devcontainer/Dockerfile);
-the publisher at
+the workflow that would publish it is
 [`.github/workflows/devcontainer-build.yml`](https://github.com/dramitsinghindia/Prahari/blob/main/.github/workflows/devcontainer-build.yml).
 
 ## Why the Docker daemon needs runtime options
@@ -71,7 +67,7 @@ daemon, and it is idempotent because that hook fires on every start.
 
 ## Cold-start budget
 
-The KPI we hold ourselves to is _time-to-first-keystroke in a Codespace_,
+These budgets are for the prebuilt image, once one is published. The KPI we hold ourselves to is _time-to-first-keystroke in a Codespace_,
 not _time-to-running-demo-stack_. The full demo stack still needs to
 pull multi-GB service images and start a Postgres / Redis / Kafka /
 service ladder — that is measured separately by the WS-A buyer
