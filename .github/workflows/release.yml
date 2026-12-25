@@ -506,6 +506,7 @@ jobs:
         with:
           images: ${{ matrix.image }}
           labels: |
+            org.opencontainers.image.description=Prahari - Self-hosted AI Security Operations Center
             org.opencontainers.image.revision=${{ steps.source.outputs.sha }}
             org.opencontainers.image.version=${{ inputs.tag || github.ref_name }}
 
