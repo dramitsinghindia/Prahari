@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **hono, axios and postcss-selector-parser move to patched releases.** Only
+  hono ships, in the MCP service. The other two are test and docs tooling.
+
 ## [24.6.0] - 2026-12-25
 
 The first release under the name Prahari. Entries from 24.5.0 down describe
