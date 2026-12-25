@@ -17,7 +17,7 @@ import { CONNECTOR_COUNT } from '@/data/connectorCount';
 export const metadata: Metadata = {
   title: 'About — Prahari',
   description:
-    'Prahari is an AGPL-3.0-licensed self-hosted AI Security Operations Center. Self-host the full stack or join the managed waitlist.',
+    'Prahari is an AGPL-3.0-licensed self-hosted AI Security Operations Center. Self-host the full stack.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About Prahari — self-hosted AI SOC',
@@ -84,16 +84,7 @@ export default function AboutPage() {
             lags behind.
           </p>
           <p className="mt-5 text-base leading-relaxed text-gray-400">
-            What we sell is the managed tier: someone else runs the
-            cluster, rotates the keys, watches the metrics, and
-            absorbs the support pager. The waitlist for that lives at{' '}
-            <Link
-              href="/waitlist"
-              className="text-brand-300 underline decoration-brand-500/40 underline-offset-2"
-            >
-              the managed waitlist
-            </Link>
-            . Sovereign and air-gapped deployments are quoted
+            Sovereign and air-gapped deployments are quoted
             individually —{' '}
             <a
               href="https://github.com/dramitsinghindia/Prahari/discussions"

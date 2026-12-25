@@ -20,14 +20,14 @@
 # Prereqs:
 #   - flyctl installed and authed   (https://fly.io/docs/hands-on/install-flyctl/)
 #   - FLY_ORG env var set, or override with --org=
-#   - DNS for tryaisoc.com (and api., ws.) pointed at the Fly apps via CNAME.
+#   - DNS for prahari.example.com (and api., ws.) pointed at the Fly apps via CNAME.
 #     The deploy script issues certs but DNS must be live for them to validate.
 #
 # Architecture:
 #
-#   tryaisoc.com       prahari-demo-web      (Next.js UI)
-#   api.tryaisoc.com   prahari-demo-api      (FastAPI; /health, /docs, /api/v1/*)
-#   ws.tryaisoc.com    prahari-demo-realtime (WebSocket fanout)
+#   prahari.example.com       prahari-demo-web      (Next.js UI)
+#   api.prahari.example.com   prahari-demo-api      (FastAPI; /health, /docs, /api/v1/*)
+#   ws.prahari.example.com    prahari-demo-realtime (WebSocket fanout)
 #
 #   web  api, agents, realtime (over Fly's *.internal 6PN DNS)
 #   api  agents, realtime, Postgres, Redis
@@ -35,12 +35,15 @@
 #   Postgres = Fly managed (prahari-demo-postgres)
 #   Redis    = Upstash via Fly (prahari-demo-redis)
 #
-# Time-to-first-investigation budget: <60s from the tryaisoc.com click.
+# Time-to-first-investigation budget: <60s from the prahari.example.com click.
 # The seed job pre-warms a running investigation so the deeplink lands
 # inside its TTFI budget regardless of cold-start.
 # 
 
 set -euo pipefail
+
+# Replace prahari.example.com in infra/fly/*/fly.toml with the same domain.
+DOMAIN="${DOMAIN:?set DOMAIN to a domain you own, such as soc.example.com}"
 
 PROVISION=false
 SKIP_SEED=false
@@ -149,7 +152,7 @@ fi
 #   1. api       others depend on it via .internal DNS
 #   2. agents    api caller
 #   3. realtime  web caller
-#   4. web       last; serves traffic at tryaisoc.com
+#   4. web       last; serves traffic at prahari.example.com
 #
 # The seeder is *not* a separate app  it ships inside the api image as
 # `python -m app.scripts.seed_demo`, runs automatically on every deploy via
@@ -273,15 +276,15 @@ deploy_app   prahari-demo-realtime  realtime  services/realtime
 ensure_app   prahari-demo-web
 deploy_app   prahari-demo-web       web       .
 
-# 4b. attach tryaisoc.com certs across the three public hostnames.
+# 4b. attach prahari.example.com certs across the three public hostnames.
 #
-# Why three certs instead of routing everything through tryaisoc.com:
+# Why three certs instead of routing everything through prahari.example.com:
 #   - The realtime service speaks raw WebSocket. Next.js rewrites can't
-#     proxy WS in production, so the browser opens wss://ws.tryaisoc.com
+#     proxy WS in production, so the browser opens wss://ws.prahari.example.com
 #     directly.
 #   - Sending /api/v1/* through Next rewrites would force every API call
 #     through the web app's machine, doubling latency and limiting horizontal
-#     scaling. api.tryaisoc.com goes straight to the FastAPI app.
+#     scaling. api.prahari.example.com goes straight to the FastAPI app.
 #
 # `flyctl certs add` is idempotent: a duplicate add returns non-zero, so we
 # swallow it. Cert *issuance* still requires the matching CNAME to be live 
@@ -293,9 +296,9 @@ ensure_cert() {
   flyctl certs add "$hostname" --app "$app" 2>/dev/null \
     || log "  (cert already requested for $hostname)"
 }
-ensure_cert tryaisoc.com     prahari-demo-web
-ensure_cert api.tryaisoc.com prahari-demo-api
-ensure_cert ws.tryaisoc.com  prahari-demo-realtime
+ensure_cert ${DOMAIN}     prahari-demo-web
+ensure_cert api.${DOMAIN} prahari-demo-api
+ensure_cert ws.${DOMAIN}  prahari-demo-realtime
 
 # 5. seed (in-process on the api app)
 #
@@ -347,9 +350,9 @@ fi
 
 log "deploy complete."
 log ""
-log "  Public UI:    https://tryaisoc.com           (CNAME  prahari-demo-web.fly.dev)"
-log "  Public API:   https://api.tryaisoc.com       (CNAME  prahari-demo-api.fly.dev)"
-log "  Public WS:    wss://ws.tryaisoc.com          (CNAME  prahari-demo-realtime.fly.dev)"
+log "  Public UI:    https://${DOMAIN}           (CNAME  prahari-demo-web.fly.dev)"
+log "  Public API:   https://api.${DOMAIN}       (CNAME  prahari-demo-api.fly.dev)"
+log "  Public WS:    wss://ws.${DOMAIN}          (CNAME  prahari-demo-realtime.fly.dev)"
 log ""
 log "  Direct (Fly):"
 log "    Web:        https://prahari-demo-web.fly.dev"
@@ -357,21 +360,21 @@ log "    API:        https://prahari-demo-api.fly.dev/docs"
 log "    Realtime:   wss://prahari-demo-realtime.fly.dev"
 log ""
 log "DNS setup (add these CNAMEs at your DNS provider before certs validate):"
-log "  tryaisoc.com.       CNAME  prahari-demo-web.fly.dev."
-log "  api.tryaisoc.com.   CNAME  prahari-demo-api.fly.dev."
-log "  ws.tryaisoc.com.    CNAME  prahari-demo-realtime.fly.dev."
+log "  ${DOMAIN}.       CNAME  prahari-demo-web.fly.dev."
+log "  api.${DOMAIN}.   CNAME  prahari-demo-api.fly.dev."
+log "  ws.${DOMAIN}.    CNAME  prahari-demo-realtime.fly.dev."
 log ""
-log "  Note: tryaisoc.com is an apex/root record. If your provider doesn't"
+log "  Note: ${DOMAIN} is an apex/root record. If your provider doesn't"
 log "  support CNAME at apex, use ALIAS/ANAME, or follow Fly's instructions"
-log "  from \`flyctl certs show tryaisoc.com --app prahari-demo-web\` (returns"
+log "  from \`flyctl certs show ${DOMAIN} --app prahari-demo-web\` (returns"
 log "  the A/AAAA records to use instead)."
 log ""
 log "Smoke test:"
 log "  curl -sf https://prahari-demo-api.fly.dev/health"
-log "  curl -sf https://api.tryaisoc.com/health     # after DNS propagates"
-log "  open https://tryaisoc.com/cases/INC-RT-001?tab=ledger"
+log "  curl -sf https://api.${DOMAIN}/health     # after DNS propagates"
+log "  open https://${DOMAIN}/cases/INC-RT-001?tab=ledger"
 log ""
 log "Cert status (run after DNS is live):"
-log "  flyctl certs show tryaisoc.com     --app prahari-demo-web"
-log "  flyctl certs show api.tryaisoc.com --app prahari-demo-api"
-log "  flyctl certs show ws.tryaisoc.com  --app prahari-demo-realtime"
+log "  flyctl certs show ${DOMAIN}     --app prahari-demo-web"
+log "  flyctl certs show api.${DOMAIN} --app prahari-demo-api"
+log "  flyctl certs show ws.${DOMAIN}  --app prahari-demo-realtime"

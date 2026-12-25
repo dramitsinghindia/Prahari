@@ -8,7 +8,7 @@
 #
 # App URL when it exists:  https://prahari-demo-realtime.fly.dev
 # Internal name:  prahari-demo-realtime.internal:4000
-# Public WS:      wss://ws.tryaisoc.com  (CNAME → prahari-demo-realtime.fly.dev)
+# Public WS:      wss://ws.prahari.example.com  (CNAME → prahari-demo-realtime.fly.dev)
 #
 # The web frontend connects directly over wss:// using NEXT_PUBLIC_WS_URL.
 # In demo mode the realtime service multiplexes Redis pub/sub for "alert
@@ -32,11 +32,11 @@ kill_timeout   = "5s"
   PRAHARI_DEMO_MODE  = "true"
   PRAHARI_DISABLE_KAFKA = "true"
   # WebSocket origin allowlist: anything the browser can plausibly load the
-  # UI from. tryaisoc.com is the canonical public origin; the .fly.dev host
+  # UI from. prahari.example.com is the canonical public origin; the .fly.dev host
   # stays on the list as a fallback (direct app access for debugging) and
-  # ws.tryaisoc.com is harmless because origin checks compare the loading
+  # ws.prahari.example.com is harmless because origin checks compare the loading
   # page's origin, not the WS hostname.
-  ALLOWED_ORIGINS  = "https://tryaisoc.com,https://prahari-demo-web.fly.dev"
+  ALLOWED_ORIGINS  = "https://prahari.example.com,https://prahari-demo-web.fly.dev"
 
 [http_service]
   internal_port       = 4000

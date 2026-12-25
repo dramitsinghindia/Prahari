@@ -4,21 +4,20 @@ import type { Metadata } from 'next';
  * `/privacy` — privacy policy.
  *
  * Split into two halves: the self-hosted distribution (where we
- * collect nothing because we never see the bytes) and the managed waitlist
- * + marketing site at tryaisoc.com (where we do collect identity and
- * traffic data and need to say so). Last-updated date is checked into the
+ * collect nothing because we never see the bytes) and a public copy
+ * of these pages (where a web server keeps ordinary access logs). Last-updated date is checked into the
  * page so a reader can match it against a specific commit.
  */
 
 export const metadata: Metadata = {
   title: 'Privacy — Prahari',
   description:
-    'What we collect, why we collect it, and how to delete it — split between the self-hosted distribution (nothing) and the managed waitlist + marketing site (identity, traffic, and waitlist data).',
+    'What we collect, why we collect it, and how to delete it — split between the self-hosted distribution (nothing) and a public copy of these pages (ordinary web-server access logs).',
   alternates: { canonical: '/privacy' },
   openGraph: {
     title: 'Prahari privacy policy',
     description:
-      'Self-hosted: we never see your data. Managed waitlist: identity + traffic + waitlist data. No third-party ad networks.',
+      'Self-hosted: we never see your data. No third-party ad networks.',
     type: 'article',
   },
 };
@@ -34,16 +33,9 @@ const SECTIONS: Array<{ heading: string; body: string[] }> = [
     ],
   },
   {
-    heading: 'Marketing site (tryaisoc.com)',
+    heading: 'Public web pages',
     body: [
       'Like every static site, our hosting provider records standard HTTP access logs (IP, user-agent, requested path, referrer, timestamp). We retain these for up to 30 days for abuse mitigation and then discard them. We do not run third-party ad networks, do not embed cross-site trackers, and do not sell or share access logs.',
-      'When you sign the managed waitlist we collect the fields you submit (work email, name, company, optional notes) and store them for the explicit purpose of contacting you about onboarding. We do not enrich, resell, or share that data. To delete your waitlist record, open a thread in GitHub Discussions (github.com/dramitsinghindia/Prahari/discussions) mentioning the address you signed up with — without pasting it publicly — and a maintainer will confirm removal within 14 days.',
-    ],
-  },
-  {
-    heading: 'Managed tier (when live)',
-    body: [
-      'The managed tier is on waitlist; once it ships, this section will spell out exactly what data we host on your behalf, the region you can pin it to, the encryption-at-rest configuration, the backup retention window, and the data-deletion SLA. Until then there is no managed customer data in our possession.',
     ],
   },
   {

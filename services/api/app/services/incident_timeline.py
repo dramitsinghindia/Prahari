@@ -51,7 +51,7 @@ logger = logging.getLogger("prahari.incident_timeline")
 #: identity is derived with this namespace, so a reader that wants to find
 #: the row for an ingest id must derive it the same way. Pinned by a test
 #: that recomputes the namespace rather than trusting this constant.
-_EVENT_ID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://aisoc.dev/fusion/lake/event-id")
+_EVENT_ID_NAMESPACE = uuid.UUID("486b9f65-e186-5f91-96f1-0ee1f82de1ae")
 
 #: The ceiling ``AlertSink`` applies to ``source_event_ids``. An alert
 #: holding exactly this many ids is the one case where the list is known to

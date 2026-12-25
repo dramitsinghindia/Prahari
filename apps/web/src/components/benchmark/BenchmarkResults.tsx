@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import report from '@/data/evalReport.json';
 
 /**
  * `legacy` exists because one suite is neither a measurement of this product
@@ -42,124 +43,19 @@ export interface EvalReport {
     path?: string;
   };
   all_passed: boolean;
-  /** Source URL we actually fetched, for the "verify yourself" link. */
-  _source?: string;
-  /** Set when the live fetch failed and we fell back to the snapshot below. */
-  _stale?: boolean;
 }
 
 /**
- * Snapshot fallback used when the live fetch from the `eval-results` branch
- * fails (e.g. the branch hasn't been initialized yet, or the build runs
- * offline). Numbers are hand-copied from a `scripts/run_evals.py` run on
- * `main`, and `generated_at` below is that run's date, not this file's — the
- * page renders it alongside a "Snapshot fallback" badge so a reader can see
- * how old it is. The pass/fail gates in `services/agents/tests/test_*.py`
- * are the source of truth — if they pass, the headline "≥ target" claim
- * still holds even if these exact percentages lag a commit or two.
+ * The last run of `scripts/run_evals.py` on this tree, committed so the page
+ * shows Prahari's own numbers and fetches nothing. It used to read the project
+ * this one was forked from. To refresh it:
  *
- * `alert_reduction` here is the *legacy* four-tier suite, the only one
- * `run_evals.py` emits under that key. It is rendered with a `legacy` badge
- * rather than a measurement one; see the `Kind` docblock above.
- */
-const SNAPSHOT_REPORT: EvalReport = {
-  generated_at: '2026-05-06T04:32:09.258436+00:00',
-  dataset: 'synthetic_incidents.json (200 cases, deterministic)',
-  all_passed: true,
-  suites: {
-    mitre_accuracy: {
-      metric: 'accuracy',
-      value: 0.97,
-      target: 0.8,
-      passed: true,
-      details: { incidents: 200, correct: 194, f1: 0.7712 },
-      per_template: {
-        metric: 'macro_accuracy',
-        value: 0.9636,
-        target: 0.8,
-        passed: true,
-        template_count: 55,
-        failing_templates: ['outlook-auto-forward-rule', 'compromised-ci-runner'],
-      },
-    },
-    alert_reduction: {
-      metric: 'reduction_ratio',
-      value: 0.753,
-      target: 0.7,
-      passed: true,
-      details: {
-        alerts_in: 1000,
-        incidents_out: 247,
-        storm_incidents: 16,
-      },
-    },
-    investigation_completeness: {
-      metric: 'mean_keyword_coverage',
-      value: 0.9425,
-      target: 0.85,
-      passed: true,
-      details: { incidents: 200, fully_covered: 134, fully_covered_pct: 0.67 },
-      per_template: {
-        metric: 'macro_completeness',
-        value: 0.9429,
-        target: 0.8,
-        passed: true,
-        template_count: 55,
-        failing_templates: [],
-      },
-    },
-    response_quality: {
-      metric: 'mean_rubric_score',
-      value: 1.0,
-      target: 0.8,
-      passed: true,
-      details: { incidents: 200 },
-      per_template: {
-        metric: 'macro_score',
-        value: 1.0,
-        target: 0.75,
-        passed: true,
-        template_count: 55,
-        failing_templates: [],
-      },
-    },
-  },
-  telemetry: {
-    present: true,
-    events: 361,
-    incidents_with_telemetry: 200,
-    path: 'services/agents/tests/eval_data/synthetic_telemetry.jsonl',
-  },
-};
-
-const LATEST_URL =
-  'https://raw.githubusercontent.com/beenuar/AiSOC/eval-results/eval/results/latest.json';
-
-/**
- * Server-side fetch of the most recent `eval_report.json` published by the
- * `p1-eval` job in `.github/workflows/ci.yml`. The job writes
- * `eval/results/<sha>.json` and `eval/results/latest.json` on the
- * `eval-results` branch on every successful main-branch run.
+ *     python3 scripts/run_evals.py --json --out report.json
  *
- * We use Next.js fetch revalidation so the page stays fresh between pushes
- * without rebuilding the site. On failure we transparently fall back to the
- * hand-copied `SNAPSHOT_REPORT` and flag the response as stale.
+ * then copy the parts below. The tests in `services/agents/tests/` are what
+ * enforce the targets; this only reports.
  */
-export async function fetchLatestEvalReport(): Promise<EvalReport> {
-  try {
-    const res = await fetch(LATEST_URL, {
-      // Re-fetch every 5 minutes; CI publishes on every main-branch push.
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) {
-      throw new Error(`status ${res.status}`);
-    }
-    const data = (await res.json()) as EvalReport;
-    return { ...data, _source: LATEST_URL };
-  } catch {
-    return { ...SNAPSHOT_REPORT, _source: LATEST_URL, _stale: true };
-  }
-}
+export const EVAL_REPORT: EvalReport = report;
 
 interface SuiteCard {
   id: string;

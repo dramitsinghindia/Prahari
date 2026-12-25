@@ -5,8 +5,7 @@ import Link from 'next/link';
  * `/contact` — channel directory.
  *
  * We deliberately do NOT ship a form. A buyer-side request to talk to us
- * almost always falls into one of four categories (managed waitlist,
- * sovereign / air-gap quote, security disclosure, community help) and
+ * almost always falls into one of three categories (sovereign / air-gap quote, security disclosure, community help) and
  * each routes to a different channel. A single contact form would funnel
  * them all into the same inbox and slow every reply down.
  */
@@ -14,12 +13,12 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Contact — Prahari',
   description:
-    'How to reach Prahari: managed waitlist, sovereign / air-gap deployment quotes, security disclosures, and community support — each via the channel that gets the fastest reply.',
+    'How to reach Prahari: sovereign / air-gap deployment quotes, security disclosures, and community support — each via the channel that gets the fastest reply.',
   alternates: { canonical: '/contact' },
   openGraph: {
     title: 'Contact Prahari',
     description:
-      'Managed waitlist · sovereign deploy · security disclosures · community.',
+      'Sovereign deploy · security disclosures · community.',
     type: 'article',
   },
 };
@@ -31,12 +30,6 @@ interface ContactChannel {
 }
 
 const CHANNELS: ContactChannel[] = [
-  {
-    heading: 'Managed waitlist',
-    body:
-      "You'd rather we host Prahari than run it yourself. We open new managed-tier seats in waves; the waitlist tells you where you are in the queue.",
-    cta: { label: 'Join the waitlist', href: '/waitlist' },
-  },
   {
     heading: 'Sovereign or air-gap deployment',
     body:
@@ -95,7 +88,7 @@ export default function ContactPage() {
           </h1>
           <p className="mt-5 text-base leading-relaxed text-gray-400">
             Different conversations live on different rails — we keep
-            the security disclosure inbox quiet, the waitlist inbox
+            the security disclosure inbox quiet
             high-volume, and the press inbox shallow on purpose.
           </p>
         </div>

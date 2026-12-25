@@ -8,7 +8,7 @@ import { StickyNav } from '@/components/landing/sections/StickyNav';
 import { Footer } from '@/components/landing/sections/Footer';
 import {
   BenchmarkResults,
-  fetchLatestEvalReport,
+  EVAL_REPORT,
 } from '@/components/benchmark/BenchmarkResults';
 import { ComparisonTable } from '@/components/benchmark/ComparisonTable';
 import { KpiBar } from '@/components/benchmark/KpiBar';
@@ -51,8 +51,8 @@ function generatedAtLabel(iso: string | undefined): string {
   }
 }
 
-export default async function BenchmarkPage() {
-  const report = await fetchLatestEvalReport();
+export default function BenchmarkPage() {
+  const report = EVAL_REPORT;
   const ar = report.suites.alert_reduction;
   const mt = report.suites.mitre_accuracy;
   const ic = report.suites.investigation_completeness;
@@ -68,7 +68,7 @@ export default async function BenchmarkPage() {
   ${report.all_passed ? 'ALL GATES PASSED' : 'ONE OR MORE GATES FAILED'}`;
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-surface-base text-white">
+    <main data-theme="dark" className="relative min-h-screen overflow-x-hidden bg-surface-base text-fg-primary">
       <StickyNav />
 
       <section className="relative px-6 pt-32 pb-20">
@@ -78,19 +78,12 @@ export default async function BenchmarkPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Reproducible
             </span>
-            {report._stale ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                Snapshot fallback
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-xs font-medium text-brand-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-                Live from main
-              </span>
-            )}
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-xs font-medium text-brand-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
+              Measured on this tree
+            </span>
             <span className="text-xs text-gray-500">
-              Last run {generatedAtLabel(report.generated_at)} · refreshes every push
+              Last run {generatedAtLabel(report.generated_at)}
             </span>
           </div>
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
@@ -106,10 +99,7 @@ export default async function BenchmarkPage() {
             product), the report and response
             templates, and the offline judges that grade them. The dataset,
             the harness, and the CI gate are in the repo. The numbers on this
-            page are pulled from{' '}
-            <code className="text-gray-300">eval/results/latest.json</code> on
-            the <code className="text-gray-300">eval-results</code> branch
-            and refresh on every push to <code className="text-gray-300">main</code>.
+            page come from the run dated above, on Prahari&rsquo;s own code.
           </p>
 
           <div className="mt-5 max-w-3xl rounded-lg border border-amber-500/20 bg-amber-500/[0.04] p-4 text-sm text-amber-100/80">
@@ -172,7 +162,7 @@ export default async function BenchmarkPage() {
             </a>
           </div>
           <p className="mt-4 text-xs text-gray-500">
-            This page is the live snapshot of the latest CI run. For the
+            This page shows one run, committed with the code. For the
             append-only weekly history (substrate and wet-eval rows side-by-side
             with a MITRE-accuracy trend chart), see the{' '}
             <a
@@ -202,9 +192,8 @@ export default async function BenchmarkPage() {
             build. Each card shows the per-case mean and, where applicable, the
             per-template macro &mdash; an equal-weight average across 55
             distinct incident templates that surfaces a single weak template
-            the per-case mean would mask. Numbers come from{' '}
-            <code className="text-gray-300">latest.json</code> on the most
-            recent successful run on <code className="text-gray-300">main</code>.
+            the per-case mean would mask. Numbers come from the
+            run dated at the top of this page.
           </p>
           <div className="mt-8">
             <BenchmarkResults report={report} />

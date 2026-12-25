@@ -6,12 +6,12 @@
 > describes what happens between **"customer signs"** and **"customer's
 > on-call team can log in"**.
 
-Prahari ships in three deployment shapes today:
+The deployment tooling supports three shapes:
 
 | Shape       | Where the workload runs                                       | Who owns the bits                |
 |-------------|----------------------------------------------------------------|----------------------------------|
-| Demo        | `tryaisoc.com` (single shared Fly stack)                       | Prahari team                       |
-| **Managed** | Per-customer Fly stack auto-provisioned from `infra/fly/managed/tenants/{slug}.yaml` | Prahari team |
+| Demo        | A single shared Fly stack on a domain of yours. None is running today | You                                |
+| **Managed** | Per-customer Fly stack auto-provisioned from `infra/fly/managed/tenants/{slug}.yaml` | You, for your customer |
 | Sovereign   | Customer cloud account (`infra/terraform/{aws,azure,gcp,byoc}/`) | Customer                       |
 
 This document covers managed mode.

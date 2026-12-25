@@ -12,7 +12,7 @@ import { isDemoMode } from '@/lib/demoMode';
  * Before this page landed, Next.js shipped its default `not-found.tsx`
  * which is a bare white `404 | This page could not be found.` with no
  * navigation, no Prahari branding, and no link home. On a dark-themed
- * marketing site it reads as "you have left tryaisoc.com" — exactly the
+ * marketing site it reads as "you have left the site" — exactly the
  * wrong signal for someone who landed on a stale `/signup` link or
  * mistyped a route.
  *
@@ -80,7 +80,7 @@ function destinations(demo: boolean): ReadonlyArray<Destination> {
     {
       label: 'See pricing',
       href: '/pricing',
-      blurb: 'Free to self-host. Pay only when we host.',
+      blurb: 'Free to self-host.',
     },
     {
       label: 'Read the docs',

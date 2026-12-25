@@ -92,10 +92,10 @@ def is_parallel_topology_enabled() -> bool:
 # ---------------------------------------------------------------------------
 
 # Stable namespace for hashing opaque caller-supplied strings (case ids /
-# tenant slugs) into UUIDs. Living under ``tryaisoc.com/router`` keeps the
+# tenant slugs) into UUIDs. Never change it: a fixed value keeps the
 # derived ids reproducible across processes — the realtime stream and the
 # ledger row land on the same UUID for the same input string.
-_PRAHARI_ROUTER_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "tryaisoc.com/router")
+_PRAHARI_ROUTER_NAMESPACE = uuid.UUID("e1c132ee-97ef-553d-8330-99518f0ca6b6")
 
 
 def _coerce_uuid(value: str | uuid.UUID) -> uuid.UUID:

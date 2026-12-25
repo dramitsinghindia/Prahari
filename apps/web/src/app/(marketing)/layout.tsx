@@ -11,7 +11,7 @@ import { Footer } from '@/components/landing/sections/Footer';
  * Scopes the velvet jewel-tone fonts (DM Serif Display / Poppins /
  * Source Code Pro) and the `.velvet-root` CSS-variable boundary to
  * the marketing surfaces (`/sovereign`, `/customers`, `/blog`,
- * `/waitlist`, …) so they share the look of the root landing at `/`.
+ * `/contact`, …) so they share the look of the root landing at `/`.
  *
  * Why nav + footer live here (and no longer in every page.tsx)
  * -----------------------------------------------------------

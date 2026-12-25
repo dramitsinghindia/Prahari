@@ -8,12 +8,12 @@
 # first.
 #
 # App URL when it exists:  https://prahari-demo-web.fly.dev
-# Public domain:  https://tryaisoc.com  (CNAME → prahari-demo-web.fly.dev)
+# Public domain:  https://prahari.example.com  (CNAME → prahari-demo-web.fly.dev)
 #
 # Three public hostnames front this stack:
-#   tryaisoc.com      → prahari-demo-web      (this app, Next.js UI)
-#   api.tryaisoc.com  → prahari-demo-api      (FastAPI, /health, /docs, /api/v1/*)
-#   ws.tryaisoc.com   → prahari-demo-realtime (WebSocket fanout, wss://)
+#   prahari.example.com      → prahari-demo-web      (this app, Next.js UI)
+#   api.prahari.example.com  → prahari-demo-api      (FastAPI, /health, /docs, /api/v1/*)
+#   ws.prahari.example.com   → prahari-demo-realtime (WebSocket fanout, wss://)
 #
 # Why three subdomains instead of routing everything through the web app's
 # Next.js rewrites: the realtime service speaks raw WebSocket, which Next's
@@ -47,8 +47,8 @@ kill_timeout   = "5s"
   dockerfile = "../../../apps/web/Dockerfile"
 
   [build.args]
-    NEXT_PUBLIC_API_URL = "https://api.tryaisoc.com"
-    NEXT_PUBLIC_WS_URL  = "wss://ws.tryaisoc.com"
+    NEXT_PUBLIC_API_URL = "https://api.prahari.example.com"
+    NEXT_PUBLIC_WS_URL  = "wss://ws.prahari.example.com"
     # Demo flags must be baked into the client bundle at build time, not just
     # set via [env]. Next.js inlines NEXT_PUBLIC_* values during `next build`,
     # so the runtime [env] overrides never reach the browser unless they were
@@ -67,7 +67,7 @@ kill_timeout   = "5s"
     # the build the Dockerfile defaults (http://api:8000 etc., for the local
     # docker-compose stack) bleed through and `next start` proxies to a host
     # that doesn't exist in Fly's 6PN DNS — the browser sees `Internal Server
-    # Error` from the same-origin /api/v1/* routes even though api.tryaisoc.com
+    # Error` from the same-origin /api/v1/* routes even though api.prahari.example.com
     # is healthy.
     API_URL      = "http://prahari-demo-api.internal:8000"
     AGENTS_URL   = "http://prahari-demo-agents.internal:8084"
@@ -79,8 +79,8 @@ kill_timeout   = "5s"
   NEXT_PUBLIC_DEMO_MODE  = "true"
   # Public URLs the browser uses to reach api / realtime. Kept in sync with
   # [build.args] above so SSR and client agree on the same backend hostnames.
-  NEXT_PUBLIC_API_URL    = "https://api.tryaisoc.com"
-  NEXT_PUBLIC_WS_URL     = "wss://ws.tryaisoc.com"
+  NEXT_PUBLIC_API_URL    = "https://api.prahari.example.com"
+  NEXT_PUBLIC_WS_URL     = "wss://ws.prahari.example.com"
   NEXT_PUBLIC_DEMO_RESET = "daily-utc-0000"
   NEXT_PUBLIC_DEMO_BANNER = "Demo data resets daily at 00:00 UTC. All write actions are disabled."
   # Default landing in demo mode: the in-flight LockBit 3.0 ransomware
@@ -101,12 +101,12 @@ kill_timeout   = "5s"
   # through the Next proxy:
   #   /api/v1/contextual/*  → agents (apps/web/src/lib/api.ts uses an empty
   #                          AGENTS_BASE, so contextual calls land same-origin
-  #                          on tryaisoc.com and Next rewrites them to agents
-  #                          internal — public api.tryaisoc.com would 404)
+  #                          on prahari.example.com and Next rewrites them to agents
+  #                          internal — public api.prahari.example.com would 404)
   #   /ws/*, /sse           → realtime (rarely hit; the browser opens
-  #                          wss://ws.tryaisoc.com directly when NEXT_PUBLIC_WS_URL
+  #                          wss://ws.prahari.example.com directly when NEXT_PUBLIC_WS_URL
   #                          is set, but the rewrite is a safety net)
-  #   /api/v1/* catch-all   → api (mostly unused; browser goes to api.tryaisoc.com
+  #   /api/v1/* catch-all   → api (mostly unused; browser goes to api.prahari.example.com
   #                          via NEXT_PUBLIC_API_URL)
   # Without these set, the Dockerfile defaults (`http://agents:8084` etc.) leak
   # through and the Next process tries to resolve them in Fly's DNS, which

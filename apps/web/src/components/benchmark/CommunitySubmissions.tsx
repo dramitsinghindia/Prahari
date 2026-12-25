@@ -7,9 +7,7 @@
  * rendered here.
  *
  * Server component — no live fetch yet (the leaderboard starts empty and
- * fills up as submissions are accepted). Future work: a JSON manifest at
- * `eval/community/index.json` on the `eval-results` branch, fetched the
- * same way the latest report is.
+ * fills up as submissions are accepted).
  */
 const SUBMISSION_URL =
   'https://github.com/dramitsinghindia/Prahari/issues/new?template=benchmark_submission.yml';

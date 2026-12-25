@@ -18,8 +18,6 @@ description: Two alert-reduction numbers, why both are published, and which one 
 > describe this product**. See [Why there are two
 > numbers](#why-there-are-two-numbers) before quoting either.
 
-[![Alert Reduction](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbeenuar%2FAiSOC%2Feval-results%2Feval%2Fresults%2Fbadge-reduction.json)](#latest-results)
-
 :::warning Read this first
 Both numbers are **synthetic**. The 1,000-alert stream is generated with a
 fixed RNG seed and is not a capture from a real SIEM.
@@ -141,11 +139,9 @@ This row carries no floor. A deduplication rate is a property of how noisy
 the connected vendors are, not of how good the product is, so a target would
 be measuring the customer's estate rather than Prahari.
 
-The legacy snapshot lives at
-[`eval-results/eval/results/latest.json`](https://github.com/beenuar/AiSOC/blob/eval-results/eval/results/latest.json)
-under `suites.alert_reduction`. Every successful build on `main` / `develop`
-appends a new commit-keyed entry alongside it (see
-[CI artefact location](#ci-artefact-location)).
+The legacy snapshot is in
+[`apps/web/src/data/evalReport.json`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/web/src/data/evalReport.json)
+under `suites.alert_reduction`.
 
 ## What this measures
 
@@ -378,20 +374,20 @@ That covers four assertions:
 Every pull request, and a manual run on `main`, triggers
 [`.github/workflows/ci.yml`](https://github.com/dramitsinghindia/Prahari/blob/main/.github/workflows/ci.yml),
 which runs `scripts/run_evals.py --ci --out report.json`. On success, the
-report from a run on `main` is committed to the orphan
-[`eval-results`](https://github.com/beenuar/AiSOC/tree/eval-results) branch:
+report from a run on `main` is committed to an
+`eval-results` branch. Prahari has not run that job on `main` yet, so the branch
+does not exist until you do:
 
 ```text
 eval/results/<commit_sha>.json   # one snapshot per commit
 eval/results/latest.json         # most recent passing build on main
-eval/results/badge-reduction.json # shields.io endpoint backing the badge above
+eval/results/badge-reduction.json # shields.io endpoint
 ```
 
-Reading the latest snapshot from CI:
+Reading the committed run:
 
 ```bash
-curl -s https://raw.githubusercontent.com/beenuar/AiSOC/eval-results/eval/results/latest.json \
-  | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d['suites']['alert_reduction'], indent=2))"
+python3 -c "import json; d=json.load(open('apps/web/src/data/evalReport.json')); print(json.dumps(d['suites']['alert_reduction'], indent=2))"
 ```
 
 Drop that into a dashboard, a Slack notifier, or a tenant-facing report — it's
@@ -417,10 +413,8 @@ In the spirit of being painfully honest about synthetic vs. real:
   Real-customer evaluation is on the v1.5 roadmap and will be opt-in /
   federated; see [`apps/docs/docs/benchmark.md`](../benchmark.md#what-this-is-not).
 - **It does not compute per-rule false-positive rates.** That is the next
-  stage of this benchmark, tracked under
-  [issue #5 — per-rule cross-fire FP eval gate](https://github.com/beenuar/AiSOC/issues/5)
-  ([PR #89](https://github.com/beenuar/AiSOC/pull/89), in flight). Once that
-  ships, this page will gain a "per-rule FP rate" section that surfaces which
+  stage of this benchmark, not built. Once it
+  is, this page will gain a "per-rule FP rate" section that surfaces which
   rules contribute most to the noise floor and how their merge rate trends
   over time.
 - **It does not score "alerts an analyst would have wanted."** That requires
@@ -432,9 +426,7 @@ In the spirit of being painfully honest about synthetic vs. real:
 
 The pieces that turn this from a substrate gate into a buyer-grade benchmark:
 
-- **Per-rule FP rate breakdown** — depends on
-  [issue #5](https://github.com/beenuar/AiSOC/issues/5) /
-  [PR #89](https://github.com/beenuar/AiSOC/pull/89). Will surface per-rule
+- **Per-rule FP rate breakdown**. Will surface per-rule
   contribution to the noise floor and gate net-new noisy detections in CI.
 - **Per-tenant fusion config replay** — let an operator paste their fusion
   knobs (window sizes, noise threshold, severity overrides) and replay the

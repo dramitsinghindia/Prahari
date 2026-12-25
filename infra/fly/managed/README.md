@@ -15,7 +15,7 @@
 > not just at the application's row-level-security boundary.
 
 This directory is parallel to `infra/fly/`, which held the public demo at
-`tryaisoc.com` before the apps were reclaimed. The managed-mode pattern uses
+`prahari.example.com` before the apps were reclaimed. The managed-mode pattern uses
 the **same images and the same fly.toml shape** as that demo — the difference
 is that every Fly app name and hostname is parameterised on a per-customer
 slug, so N customers can run in the same Fly org without colliding.

@@ -30,28 +30,15 @@ live investigation session.
 
 ## Installation
 
-### 1 — Download the binary
+### 1 — Build the binary
 
-Pre-built binaries are published to GitHub Releases for every tag matching
-`ext-v*`.  Binaries are signed with [cosign](https://docs.sigstore.dev/)
-keyless signing; signatures and certificates are released alongside each
-binary.
+Prahari publishes no pre-built extension yet, so build it from the source tree.
+You need the Go version named in `go.mod`:
 
 ```bash
-# Example: Linux amd64
-VERSION=ext-v1.0.0
-curl -fsSL -o /opt/prahari/prahari-extension \
-  "https://github.com/beenuar/AiSOC/releases/download/${VERSION}/prahari-extension-linux-amd64"
-
-# Verify the signature (optional but recommended)
-cosign verify-blob \
-  --certificate    "prahari-extension-linux-amd64.pem" \
-  --signature      "prahari-extension-linux-amd64.sig" \
-  --certificate-identity-regexp "https://github.com/dramitsinghindia/Prahari" \
-  --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
-  "prahari-extension-linux-amd64"
-
-chmod +x /opt/prahari/prahari-extension
+cd services/osquery-extensions
+go build -o prahari-extension .
+sudo install -D -m 0755 prahari-extension /opt/prahari/prahari-extension
 ```
 
 ### 2 — Configure environment variables

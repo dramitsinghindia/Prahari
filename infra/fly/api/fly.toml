@@ -7,7 +7,7 @@
 # infra/fly/README.md records the status and what must be true first.
 #
 # App URL when it exists:  https://prahari-demo-api.fly.dev
-# Public domain:  https://api.tryaisoc.com  (CNAME → prahari-demo-api.fly.dev)
+# Public domain:  https://api.prahari.example.com  (CNAME → prahari-demo-api.fly.dev)
 # Internal name:  prahari-demo-api.internal:8000
 #
 # Reads:  Postgres (Fly managed), Redis (Upstash via Fly), demo tenant
@@ -15,7 +15,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 app = "prahari-demo-api"
-primary_region = "iad"          # us-east, lowest latency to tryaisoc.com
+primary_region = "iad"          # us-east, lowest latency to prahari.example.com
 kill_signal    = "SIGINT"
 kill_timeout   = "5s"
 
@@ -87,18 +87,18 @@ kill_timeout   = "5s"
   # 6PN DNS (.internal:port).
   CORE_API_URL    = "http://localhost:8000"
   AGENTS_API_URL  = "http://prahari-demo-agents.internal:8084"
-  # Cross-origin allowlist for the browser. The Next.js app at tryaisoc.com
-  # calls api.tryaisoc.com directly (see infra/fly/web/fly.toml's build args),
+  # Cross-origin allowlist for the browser. The Next.js app at prahari.example.com
+  # calls api.prahari.example.com directly (see infra/fly/web/fly.toml's build args),
   # and we keep the .fly.dev hosts whitelisted as a fallback for direct
   # debugging without DNS. Comma-separated; parsed by Settings.parse_cors.
-  CORS_ORIGINS    = "https://tryaisoc.com,https://api.tryaisoc.com,https://prahari-demo-web.fly.dev,https://prahari-demo-api.fly.dev"
+  CORS_ORIGINS    = "https://prahari.example.com,https://api.prahari.example.com,https://prahari-demo-web.fly.dev,https://prahari-demo-api.fly.dev"
   # Realtime base used by the API for /api/v1/push/* fan-out. Internal-only.
   REALTIME_BASE_URL = "http://prahari-demo-realtime.internal:4000"
   # WebAuthn / passkey config. RP_ID is the eTLD+1 of the user-facing UI;
   # RP_ORIGINS must be the exact scheme+host the browser presents.
-  PASSKEY_RP_ID      = "tryaisoc.com"
+  PASSKEY_RP_ID      = "prahari.example.com"
   PASSKEY_RP_NAME    = "Prahari"
-  PASSKEY_RP_ORIGINS = "https://tryaisoc.com"
+  PASSKEY_RP_ORIGINS = "https://prahari.example.com"
 
 [http_service]
   internal_port       = 8000
@@ -106,7 +106,7 @@ kill_timeout   = "5s"
   # Never auto-stop: the web app proxies /api/v1/* over 6PN
   # (prahari-demo-api.internal:8000), and 6PN connections do NOT trigger Fly's
   # auto-start. A stopped machine therefore 500s the dashboard's metrics calls
-  # even though the public api.tryaisoc.com edge would auto-start it. Keeping
+  # even though the public api.prahari.example.com edge would auto-start it. Keeping
   # the single demo machine warm 24/7 makes the internal proxy reliable.
   auto_stop_machines  = "off"
   auto_start_machines = true

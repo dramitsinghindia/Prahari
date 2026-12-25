@@ -28,8 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // route we redirect away), but we 308 `/signup` → `/dashboard` in
   // apps/web/next.config.js so the public entry point (anonymous demo
   // tenant) catches any stale external links. The hosted login at
-  // `/login` is the only auth entry point we ship; the `/waitlist`
-  // page is for the separate managed-instance invite-only beta.
+  // `/login` is the only auth entry point we ship.
   const lowPriority = [
     "/login",
     "/detection",

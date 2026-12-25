@@ -190,3 +190,6 @@ plugins/*/go/*-test
 
 # Environments built by `make check`
 .venv-checks/
+
+# Copied from the installed package by apps/web/scripts/copy-monaco.mjs
+apps/web/public/monaco/

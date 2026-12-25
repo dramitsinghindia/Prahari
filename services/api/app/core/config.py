@@ -829,7 +829,7 @@ class Settings(BaseSettings):
     PRAHARI_GITHUB_REPO: str = ""  # format: "org/repo"
     PRAHARI_GITHUB_DETECTIONS_PATH: str = "detections"  # path inside repo root
 
-    # Demo mode (hosted at tryaisoc.com)
+    # Demo mode
     # When PRAHARI_DEMO_MODE=true the API rejects mutating requests outside the
     # demo tenant with 403, surfaces a banner, and pre-seeds canonical data.
     PRAHARI_DEMO_MODE: bool = False

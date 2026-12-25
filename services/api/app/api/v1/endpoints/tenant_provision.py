@@ -1,4 +1,4 @@
-"""Admin tenant-provisioning endpoints — T6.1 (`tryaisoc.com` managed beta).
+"""Admin tenant-provisioning endpoints — T6.1, for an operator hosting other organisations.
 
 Exposes the bridge between the waitlist (built in commit 1 of this
 work) and the live ``tenants`` table:

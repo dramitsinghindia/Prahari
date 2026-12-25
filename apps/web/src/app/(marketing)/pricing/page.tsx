@@ -6,7 +6,7 @@ import { CONNECTOR_COUNT } from '@/data/connectorCount';
 /**
  * `/pricing` — full pricing page (the teaser on the homepage links here).
  *
- * Three tiers + a sovereign / air-gap row, with a FAQ at the bottom for
+ * Two tiers, with a FAQ at the bottom for
  * the procurement-side questions that come up before any technical
  * evaluation (data residency, SLA shape, audit posture, payment cadence).
  *
@@ -17,18 +17,18 @@ import { CONNECTOR_COUNT } from '@/data/connectorCount';
 
 export const metadata: Metadata = {
   title: 'Pricing — Prahari',
-  description: `Three tiers — Community (free, self-host the full ${CONNECTOR_COUNT}-connector stack), Team (managed waitlist), and Enterprise (sovereign + air-gap + 24×7). AGPL-3.0-licensed, no enterprise binary, no closed components.`,
+  description: `Two tiers — Community (free, self-host the full ${CONNECTOR_COUNT}-connector stack), and Enterprise (sovereign + air-gap + 24×7). AGPL-3.0-licensed, no enterprise binary, no closed components.`,
   alternates: { canonical: '/pricing' },
   openGraph: {
-    title: 'Prahari pricing — free to self-host, pay only when we host',
+    title: 'Prahari pricing — free to self-host',
     description:
-      'Community / Team / Enterprise tiers with the procurement-side answers (residency, SLA, audit posture) up front.',
+      'Community and Enterprise tiers with the procurement-side answers (residency, SLA, audit posture) up front.',
     type: 'article',
   },
 };
 
 interface Tier {
-  id: 'community' | 'team' | 'enterprise' | 'sovereign';
+  id: 'community' | 'enterprise';
   name: string;
   price: string;
   cadence?: string;
@@ -56,7 +56,6 @@ const TIERS: ReadonlyArray<Tier> = [
       'Community support on GitHub Issues + Discord',
     ],
     excludes: [
-      'No managed hosting',
       'No paid support SLA',
       'No private CVE pre-disclosure',
     ],
@@ -66,31 +65,13 @@ const TIERS: ReadonlyArray<Tier> = [
     },
   },
   {
-    id: 'team',
-    name: 'Team',
-    price: 'Waitlist',
-    cadence: 'monthly · seats',
-    tagline: 'We host it. You log in. Same AGPL-3.0 stack, none of the ops.',
-    recommended: true,
-    includes: [
-      'Everything in Community',
-      'Managed instance on tryaisoc.com',
-      'BYOK LLM (you supply the provider key)',
-      'EU / US / India data residency',
-      'Daily encrypted backups, 7-day point-in-time restore',
-      'Email support (business-hours, 1-business-day SLA)',
-      'SOC 2 (in progress) · GDPR (target)',
-    ],
-    cta: { label: 'Join the waitlist', href: '/waitlist' },
-  },
-  {
     id: 'enterprise',
     name: 'Enterprise',
     price: 'Contact us',
     cadence: 'annual',
     tagline: 'Sovereign, air-gap, or single-tenant in your VPC.',
     includes: [
-      'Everything in Team',
+      'Everything in Community',
       'Sovereign deploy in your VPC (AWS · GCP · Azure · BYOC)',
       'Air-gap overlay with local Ollama sidecar',
       'Custom data-residency region',
@@ -109,7 +90,7 @@ const TIERS: ReadonlyArray<Tier> = [
 const FAQS: Array<{ q: string; a: string }> = [
   {
     q: 'Is the self-hosted tier really feature-complete?',
-    a: 'Yes — every detection rule, connector, agent, playbook, and infrastructure module ships under AGPL-3.0. The managed tier exists to absorb the ops burden (keys, backups, upgrades, on-call). There is no private fork that lags behind the public one.',
+    a: 'Yes — every detection rule, connector, agent, playbook, and infrastructure module ships under AGPL-3.0. There is no private fork that lags behind the public one.',
   },
   {
     q: 'What does "BYOK LLM" mean?',
@@ -118,10 +99,6 @@ const FAQS: Array<{ q: string; a: string }> = [
   {
     q: 'Can you host Prahari in a sovereign-cloud region (e.g. AWS GovCloud, Azure Germany)?',
     a: 'Yes — the Enterprise tier covers this. We use the same Terraform modules the self-hosted distribution ships, pointed at the region you require. Compliance posture is what your auditor signs off on (we surface the controls; we are not yet the audited entity).',
-  },
-  {
-    q: 'How is the Team tier billed?',
-    a: 'Per-seat monthly, billed in advance. We open seats in waves so the waitlist tells you where you are. There is no enterprise binary you have to upgrade into — Team and Enterprise both run the same AGPL-3.0 source tree.',
   },
 ];
 
@@ -209,10 +186,10 @@ export default function PricingPage() {
             Pricing
           </span>
           <h1 className="mt-3 text-4xl font-bold tracking-tight text-white md:text-5xl">
-            Free to self-host. Pay only when we host.
+            Free to self-host.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-400">
-            Three tiers run the same AGPL-3.0 source tree — the price tag pays
+            Both tiers run the same AGPL-3.0 source tree — the price tag pays
             for the ops burden (keys, backups, upgrades, on-call), not
             for unlocked features. The full {CONNECTOR_COUNT}-connector
             catalogue, every detection rule, and every playbook ship in
@@ -223,7 +200,7 @@ export default function PricingPage() {
 
       <section className="px-6 pb-16">
         <div className="mx-auto max-w-6xl">
-          <ul className="grid gap-5 sm:gap-6 md:grid-cols-3 lg:gap-8">
+          <ul className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:gap-8">
             {TIERS.map((tier) => (
               <TierCard key={tier.id} tier={tier} />
             ))}

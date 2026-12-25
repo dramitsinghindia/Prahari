@@ -4,13 +4,12 @@
  * "Run Prahari where your data is allowed to live" — `deploy` section
  * from §6.10 of the brief.
  *
- * Three deploy-path cards in a 3-up grid (single column below `md`).
+ * Two deploy-path cards side by side (single column below `md`).
  *
- *   1. Managed (waitlist) — host on tryaisoc.com.
- *   2. Self-host (recommended) — Render / Docker / Fly.io / Helm /
- *      AWS Terraform. The middle card is highlighted via a thicker
+ *   1. Self-host (recommended) — Render / Docker / Fly.io / Helm /
+ *      AWS Terraform. The first card is highlighted via a thicker
  *      emerald border + the existing emerald shadow-glow.
- *   3. Sovereign / air-gap — `PRAHARI_AIRGAPPED=true`, Ollama sidecar.
+ *   2. Sovereign / air-gap — `PRAHARI_AIRGAPPED=true`, Ollama sidecar.
  *
  * Each card exposes the same four-line stat strip (Time to live / LLM /
  * Residency / Body) so a buyer can scan horizontally without
@@ -19,12 +18,12 @@
 
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Cloud, Lock, Server } from 'lucide-react';
+import { ArrowRight, Lock, Server } from 'lucide-react';
 import type { ComponentType, SVGProps } from 'react';
 import { cn } from '@/lib/utils';
 
 interface DeployOption {
-  id: 'managed' | 'self-host' | 'sovereign';
+  id: 'self-host' | 'sovereign';
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   title: string;
   recommended?: boolean;
@@ -36,17 +35,6 @@ interface DeployOption {
 }
 
 const OPTIONS: ReadonlyArray<DeployOption> = [
-  {
-    id: 'managed',
-    icon: Cloud,
-    title: 'Managed',
-    timeToLive: 'Same day — once seats open',
-    llm: 'Cloud APIs · BYO endpoint',
-    residency: 'EU · US · India',
-    body:
-      'We host it. You log in. SOC 2 and GDPR are on the roadmap. Join the waitlist for early access.',
-    cta: { label: 'Join the waitlist', href: '/waitlist' },
-  },
   {
     id: 'self-host',
     icon: Server,
@@ -174,11 +162,11 @@ export function DeployOptions() {
             id="deploy-heading"
             className="font-velvet-display font-normal mt-3 text-3xl tracking-tight text-velvet-content-primary sm:text-4xl lg:text-[40px] lg:leading-[1.15] lg:tracking-[-0.015em]"
           >
-            Three deploy paths. Same code.
+            Two deploy paths. Same code.
           </h2>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:gap-6 md:grid-cols-3 lg:mt-16 lg:gap-8">
+        <ul className="mt-12 grid gap-4 sm:gap-6 md:grid-cols-2 lg:mt-16 lg:gap-8">
           {OPTIONS.map((option, idx) => (
             <OptionCard
               key={option.id}

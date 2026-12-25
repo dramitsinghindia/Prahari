@@ -1,13 +1,9 @@
 'use client';
 
 /**
- * "Free to self-host. Pay only when we host." — `pricing-teaser`
- * section from §6.13 of the brief.
+ * "Free to self-host." — `pricing-teaser` section from §6.13 of the brief.
  *
- * Three-column tier teaser (mobile: stacked). "Team" is the middle
- * card and carries the recommended treatment — a thicker emerald
- * border plus the brighter "Contact us — waitlist" CTA. The page
- * links out to the full pricing page for the bottom of the funnel;
+ * Two-column tier teaser (mobile: stacked). It links out to the full pricing page for the bottom of the funnel;
  * this section is the scan-and-skim teaser.
  */
 
@@ -18,7 +14,7 @@ import { cn } from '@/lib/utils';
 import { CONNECTOR_COUNT } from '@/data/connectorCount';
 
 interface Tier {
-  id: 'community' | 'team' | 'enterprise';
+  id: 'community' | 'enterprise';
   name: string;
   price: string;
   tagline: string;
@@ -43,27 +39,12 @@ const TIERS: ReadonlyArray<Tier> = [
     cta: { label: 'Clone on GitHub', href: 'https://github.com/dramitsinghindia/Prahari' },
   },
   {
-    id: 'team',
-    name: 'Team',
-    price: 'Waitlist',
-    tagline: 'We run it. You log in.',
-    includes: [
-      'Everything in Community',
-      'Managed instance on tryaisoc.com',
-      'BYOK LLM',
-      'Email support',
-      'SOC 2 (in progress)',
-    ],
-    cta: { label: 'Join the waitlist', href: '/waitlist' },
-    recommended: true,
-  },
-  {
     id: 'enterprise',
     name: 'Enterprise',
     price: 'Contact us',
     tagline: 'Sovereign, air-gap, or single-tenant in your VPC.',
     includes: [
-      'Everything in Team',
+      'Everything in Community',
       'Sovereign / air-gap deploy',
       'Named onboarding',
       'Architecture review',
@@ -166,11 +147,11 @@ export function PricingTeaser() {
             id="pricing-heading"
             className="font-velvet-display font-normal mt-3 text-3xl tracking-tight text-velvet-content-primary sm:text-4xl lg:text-[40px] lg:leading-[1.15] lg:tracking-[-0.015em]"
           >
-            Free to self-host. Pay only when we host.
+            Free to self-host.
           </h2>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:gap-6 md:grid-cols-3 lg:mt-16 lg:gap-8">
+        <ul className="mt-12 grid gap-4 sm:gap-6 md:grid-cols-2 lg:mt-16 lg:gap-8">
           {TIERS.map((tier, idx) => (
             <TierCard
               key={tier.id}

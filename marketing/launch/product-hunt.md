@@ -70,6 +70,6 @@ Security · Developer Tools · Open Source · Artificial Intelligence
 
 ## Links
 
-- Website: https://tryaisoc.com
+- Website: https://prahari.example.com
 - GitHub: https://github.com/dramitsinghindia/Prahari
 - Benchmark: https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/docs/benchmark.md

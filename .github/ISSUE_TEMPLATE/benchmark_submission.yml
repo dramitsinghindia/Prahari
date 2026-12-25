@@ -8,7 +8,7 @@ body:
       value: |
         Use this form to submit a run of the Prahari public eval harness against the fixed 200-incident dataset.
         The harness, dataset, and grading code are MIT-licensed and fully reproducible. See the full rules at
-        [tryaisoc.com/benchmark](https://tryaisoc.com/benchmark) and the methodology in
+        the console's `/benchmark` page and the methodology in
         [`apps/docs/docs/benchmark.md`](../blob/main/apps/docs/docs/benchmark.md).
 
         Reviewers will re-run your submission on a clean checkout. Submissions that cannot be reproduced

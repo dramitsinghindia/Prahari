@@ -124,7 +124,8 @@ logger = structlog.get_logger()
 #: indefinitely is not.
 _COMMIT_WINDOW_SECONDS = 5.0
 
-_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "tryaisoc.com/agents/auto-triage")
+#: Never change it: every alert already triaged would look new.
+_NAMESPACE = uuid.UUID("e87230f9-81b5-5438-9aef-8a372902bc9b")
 
 # Idempotency key component (issue #571): the deterministic run_id is derived
 # from (canonical alert id, workflow version), so a replayed fused message

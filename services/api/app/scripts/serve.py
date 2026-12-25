@@ -9,7 +9,7 @@ Why this exists:
     * IPv6 — for 6PN private traffic (``prahari-demo-api.internal:8000`` from
       sibling apps like the web Next.js rewriter), which routes via IPv6.
     * IPv4 — for ``fly-proxy``'s public health checks against
-      ``api.tryaisoc.com/health``, which speak IPv4 to ``127.0.0.1:8000``.
+      ``/health``, which speak IPv4 to ``127.0.0.1:8000``.
 
     If we ``--host 0.0.0.0`` we lose 6PN reachability; if we ``--host ::``
     we lose the public health check (returns 503). The clean fix is to

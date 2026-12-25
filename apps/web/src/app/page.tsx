@@ -158,7 +158,7 @@ const productJsonLd = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
-    description: 'Free, AGPL-3.0-licensed, self-hostable. Paid managed tier on waitlist.',
+    description: 'Free, AGPL-3.0-licensed, self-hostable.',
   },
 };
 

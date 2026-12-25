@@ -78,7 +78,7 @@ _connect_args.setdefault("command_timeout", 60)
 # managed Postgres that autostops / idle-closes). Without pre_ping the
 # pool hands out sockets that the server already closed, and asyncpg
 # surfaces that as ``ConnectionDoesNotExistError`` on the next query —
-# which is exactly what was 500ing every demo endpoint on tryaisoc.com
+# which is exactly what was 500ing every demo endpoint on the hosted demo
 # (auth/login, metrics/*, alerts/*, …) while /health still looked fine.
 engine = create_async_engine(
     _normalized_url,

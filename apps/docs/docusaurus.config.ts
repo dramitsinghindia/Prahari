@@ -5,9 +5,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 // The live docs site is GitHub Pages: https://dramitsinghindia.github.io/Prahari/ — that
 // is the default below and the only URL this project publishes.
 //
-// A custom domain is supported but is not stood up: `docs.tryaisoc.com` does
-// not resolve, so do not treat the example below as a second live target.
-// Point DOCS_URL at a host you control and have fetched:
+// A custom domain is supported. Point DOCS_URL at a host you control and have fetched:
 //   DOCS_URL=https://docs.example.com DOCS_BASE_URL=/ pnpm --filter @prahari/docs build
 //
 // Getting this wrong is not cosmetic: DOCS_URL lands in every canonical tag

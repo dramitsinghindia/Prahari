@@ -1,10 +1,10 @@
-# Live demo at `tryaisoc.com` — uptime, fallbacks, and how to revive it
+# Live demo at `prahari.example.com` — uptime, fallbacks, and how to revive it
 
-The community-maintained live demo at <https://tryaisoc.com> is a real
-Prahari instance running on Fly.io, fronted by a Cloudflare Tunnel. It is
-**not** an enterprise SLA — it is best-effort, and it can go offline.
+No public demo is running. `prahari.example.com` stands for the domain you would
+use to run one: a real Prahari instance on Fly.io, fronted by a Cloudflare Tunnel. Treat it
+as best-effort.
 
-## If `tryaisoc.com` is down right now
+## If `prahari.example.com` is down right now
 
 **Always-on fallback:** open the repo in
 [GitHub Codespaces](https://codespaces.new/dramitsinghindia/Prahari?quickstart=1).
@@ -45,7 +45,7 @@ In rough order of likelihood:
 You'll need:
 
 - Fly CLI installed (`flyctl auth login` against the Prahari org)
-- Cloudflare API token with `Tunnel:Edit` for the `tryaisoc.com` zone
+- Cloudflare API token with `Tunnel:Edit` for the `prahari.example.com` zone
 
 Then:
 
@@ -72,8 +72,8 @@ git pull --rebase origin main
 ./infra/fly/fly-demo-deploy.sh
 
 # 5. Cloudflare Tunnel: only if DNS / TLS regressed
-cloudflared tunnel info tryaisoc
-cloudflared tunnel route dns tryaisoc tryaisoc.com
+cloudflared tunnel info prahari
+cloudflared tunnel route dns prahari prahari.example.com
 ```
 
 The deploy script ([`infra/fly/fly-demo-deploy.sh`](../../infra/fly/fly-demo-deploy.sh))
@@ -85,7 +85,7 @@ deploy.
 ## After the deploy: customer-journey checklist
 
 Broken items are repeatedly found only after a deploy, so after every
-deploy to `tryaisoc.com`, walk the journey:
+deploy to `prahari.example.com`, walk the journey:
 
 - [ ] Landing page (`/`) renders without console errors.
 - [ ] CTAs ("Try the demo", "Run on Fly.io", "Run on Render") all
@@ -101,7 +101,7 @@ deploy to `tryaisoc.com`, walk the journey:
 - [ ] `/docs` (Docusaurus) and `/papers/*` render.
 - [ ] Footer links resolve.
 
-Any broken link in this checklist is a `tryaisoc.com` deploy regression
+Any broken link in this checklist is a `prahari.example.com` deploy regression
 and should be fixed before declaring the deploy done.
 
 ## When the demo will move to a paid SLA

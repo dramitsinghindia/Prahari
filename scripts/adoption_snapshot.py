@@ -2,7 +2,7 @@
 """Collect a dated adoption snapshot from data GitHub and the registries publish.
 
 The project has no usage telemetry it can actually read: the CLI's opt-in
-endpoint (`telemetry.tryaisoc.com`) does not resolve, and the packages that
+endpoint does not resolve, and the packages that
 would report were never published. That left nobody able to answer the only
 question that matters for adoption — of the people who arrive, how many end up
 using the thing.

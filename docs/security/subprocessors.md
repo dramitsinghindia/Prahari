@@ -32,7 +32,7 @@ party to it and cannot be.
 
 ## Hosted service: what this repository cannot establish
 
-The maintainers operate a managed offering. A sub-processor list for it is a
+There is no hosted Prahari service today. If you run one, a sub-processor list for it is a
 legal artefact describing the processing arrangements actually in force, and
 **it cannot be derived from source code.** This page will not guess at one.
 
@@ -41,8 +41,8 @@ legal artefact describing the processing arrangements actually in force, and
 Two documents describe hosted infrastructure:
 
 - [`apps/docs/docs/operations/managed-instance.md`](../../apps/docs/docs/operations/managed-instance.md)
-  describes an invite-only managed beta, naming Fly.io for compute, Fly
-  managed Postgres, Fly managed Redis, and Cloudflare for TLS termination.
+  describes how to host Prahari for other organisations with the included Fly.io
+  and Cloudflare configuration.
 - [`docs/managed-mode.md`](../managed-mode.md) describes the
   provision-from-`main` pipeline, and the machinery is still in the tree at
   `infra/fly/managed/` and

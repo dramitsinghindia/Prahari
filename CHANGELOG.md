@@ -25,7 +25,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   services, refusals, the golden pipeline, the main API reads and whether the
   language model triaged the alert. It needs neither `make` nor a shell.
 
+### Removed
+
+- **Links to the original project's hosted service.** The pricing, about,
+  contact, privacy and terms pages described a hosted Prahari at an address that
+  is not Prahari's. The waitlist page is gone and `/waitlist` leads to
+  `/contact`. The deploy scripts now need `DOMAIN` set to a domain you own.
+
 ### Fixed
+
+- **The code editor works without internet access.** Threat Hunting, the rule
+  editor and business context fetched it from a public website. The console now
+  serves it.
+- **The benchmark page shows Prahari's own results.** It read another project's.
 
 - **The attack graph no longer collapses into a line.** Every refresh, twice a
   minute, sent all nodes back to one point and lost the analyst's zoom.

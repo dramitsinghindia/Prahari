@@ -30,7 +30,7 @@ variable "fly_api_token" {
 variable "cloudflare_api_token" {
   description = <<-EOT
     Cloudflare API token with `Zone.DNS.Edit` permission on the zone
-    that hosts `tryaisoc.com`. Export as `TF_VAR_cloudflare_api_token`.
+    that hosts `prahari.example.com`. Export as `TF_VAR_cloudflare_api_token`.
   EOT
   type        = string
   sensitive   = true
@@ -39,7 +39,7 @@ variable "cloudflare_api_token" {
 
 variable "cloudflare_zone_id" {
   description = <<-EOT
-    Cloudflare zone ID for the apex domain (e.g. `tryaisoc.com`). Find it
+    Cloudflare zone ID for the apex domain (e.g. `prahari.example.com`). Find it
     on the Cloudflare dashboard → Overview → API → Zone ID.
   EOT
   type        = string
@@ -147,17 +147,17 @@ variable "redis_url_override" {
 # -----------------------------------------------------------------------------
 
 variable "app_hostname" {
-  description = "Public hostname for the console + API (e.g. `tryaisoc.com`)."
+  description = "Public hostname for the console + API (e.g. `prahari.example.com`)."
   type        = string
-  default     = "tryaisoc.com"
+  default     = "prahari.example.com"
 }
 
 variable "realtime_hostname" {
   description = <<-EOT
     Optional public hostname for the websocket / realtime stream
-    (e.g. `realtime.tryaisoc.com`). Set to `null` to share the main
+    (e.g. `realtime.prahari.example.com`). Set to `null` to share the main
     hostname for WS traffic.
   EOT
   type        = string
-  default     = "realtime.tryaisoc.com"
+  default     = "realtime.prahari.example.com"
 }

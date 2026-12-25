@@ -48,7 +48,7 @@ import { demoFallback } from '@/lib/demoFallback';
 
 // Monaco is heavy and SSR-incompatible; load it client-side only.
 const MonacoEditor = dynamic(
-  () => import('@monaco-editor/react').then((mod) => mod.default),
+  () => import('@/components/ui/CodeEditor'),
   { ssr: false, loading: () => <Skeleton className="h-64 w-full rounded-lg" /> },
 );
 

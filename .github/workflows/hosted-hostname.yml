@@ -1,9 +1,8 @@
 name: Hosted hostname
 
 # A self-hoster must never meet another deployment's hostname presented as
-# their own product's URL. The maintainers' hosted host still appears
-# legitimately in the managed-instance deploy configs, the marketing pages and
-# the changelog, so this gate is not "the string must not appear" — it is
+# their own product's URL. The original project's hosted host still appears
+# legitimately in the changelog, decision records and applied migrations, so this gate is not "the string must not appear" — it is
 # "every appearance is one somebody signed off on", pinned by exact count.
 #
 # Runs on BOTH pull_request and push-to-main. A PR-only gate is one-directional:

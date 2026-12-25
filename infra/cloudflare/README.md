@@ -1,8 +1,8 @@
-# Cloudflare Tunnel for `tryaisoc.com`
+# Cloudflare Tunnel for `prahari.example.com`
 
 This directory contains everything needed to expose a local Prahari stack to the
-public internet through a Cloudflare Tunnel, anchored at the domain
-[`tryaisoc.com`](https://tryaisoc.com).
+public internet through a Cloudflare Tunnel, anchored at a domain
+you own. `prahari.example.com` stands for it below.
 
 It is the canonical way to host a **public, read-only demo** of Prahari on your
 own machine without opening a single inbound port on your router or firewall.
@@ -18,7 +18,7 @@ own machine without opening a single inbound port on your router or firewall.
 
 1. **`cloudflared` installed** — `brew install cloudflared` (macOS) or
    [follow the upstream install guide](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/install-and-setup/installation/).
-2. **A Cloudflare account that owns `tryaisoc.com`** (or any other zone you
+2. **A Cloudflare account that owns `prahari.example.com`** (or any other zone you
    control — point `tunnel.sh` at it via the `DOMAIN` env var; no source edits
    required).
 3. **One auth method** (see *Two auth modes* below).
@@ -36,7 +36,7 @@ The script auto-detects which one is in use; you only need to supply one.
 Run `cloudflared tunnel login` once. It opens a browser, you pick the zone, and
 `cloudflared` writes `~/.cloudflared/cert.pem`. From there, `tunnel.sh` will:
 
-1. Create / reuse the named tunnel (`TUNNEL_NAME`, default `aisoc-tryaisoc`).
+1. Create / reuse the named tunnel (`TUNNEL_NAME`, default `prahari`).
 2. Render `config.yml` from `config.yml.example`.
 3. Add DNS routes for the apex + each subdomain in `SUBDOMAINS`.
 4. Run `cloudflared tunnel run` against the rendered config.
@@ -51,7 +51,7 @@ machines, headless servers, etc), create the tunnel in the [Cloudflare Zero Trus
 dashboard](https://one.dash.cloudflare.com/) instead:
 
 1. **Networks → Tunnels → Create a tunnel → Cloudflared.**
-2. Name the tunnel (e.g. `aisoc-tryaisoc`) and copy the long `--token ey…` value
+2. Name the tunnel (e.g. `prahari`) and copy the long `--token ey…` value
    the dashboard hands you.
 3. **Public Hostnames** tab — add four entries on the zone you control:
 
@@ -78,7 +78,7 @@ and execs `cloudflared tunnel run --token <token>` directly. `TUNNEL_NAME` and
 
 ```
   ┌──────────────────────────┐         ┌─────────────────────────────────┐
-  │  Visitor (browser)       │  TLS →  │  Cloudflare edge (tryaisoc.com) │
+  │  Visitor (browser)       │  TLS →  │  Cloudflare edge (prahari.example.com) │
   └──────────────────────────┘         └─────────────────────────────────┘
                                                        │
                                                        │  outbound-only
@@ -104,15 +104,15 @@ The four hostnames the tunnel publishes:
 
 | Hostname                 | Routes to                  | Service                   |
 | ------------------------ | -------------------------- | ------------------------- |
-| `tryaisoc.com`           | `http://localhost:3000`    | Next.js web app           |
-| `api.tryaisoc.com`       | `http://localhost:8000`    | FastAPI core API          |
-| `ws.tryaisoc.com`        | `http://localhost:8086`    | Realtime WebSocket gateway|
-| `docs.tryaisoc.com`      | `http://localhost:3001`    | Docusaurus (optional)     |
+| `prahari.example.com`           | `http://localhost:3000`    | Next.js web app           |
+| `api.prahari.example.com`       | `http://localhost:8000`    | FastAPI core API          |
+| `ws.prahari.example.com`        | `http://localhost:8086`    | Realtime WebSocket gateway|
+| `docs.prahari.example.com`      | `http://localhost:3001`    | Docusaurus (optional)     |
 
 Cloudflare terminates TLS and gives you HTTPS for free. The web app inside the
 container still talks to `localhost:8000` for its server-side fetches because
 that's where `cloudflared` lives, not where browsers are pointing — the
-browser hits `api.tryaisoc.com`, which `cloudflared` rewrites to
+browser hits `api.prahari.example.com`, which `cloudflared` rewrites to
 `localhost:8000`.
 
 ## Quick start
@@ -152,11 +152,11 @@ bash infra/cloudflare/tunnel.sh
 `tunnel.sh` in **origin-cert mode** (default, no token set) will:
 
 1. Verify `cloudflared` is installed and authenticated (`~/.cloudflared/cert.pem`).
-2. Create a tunnel named `aisoc-tryaisoc` (configurable via `TUNNEL_NAME`) if
+2. Create a tunnel named `prahari` (configurable via `TUNNEL_NAME`) if
    it doesn't already exist.
 3. Render `config.yml` from `config.yml.example`, substituting the tunnel
    UUID, the credentials path, and the apex domain (`DOMAIN`, default
-   `tryaisoc.com`).
+   `prahari.example.com`).
 4. Validate the rendered config with `cloudflared tunnel ingress validate`.
 5. Create / update DNS routes for the apex and each subdomain in
    `SUBDOMAINS` (default `"api ws docs"`).
@@ -179,8 +179,8 @@ same set:
 
 | Var                       | Default          | Purpose                                                  |
 | ------------------------- | ---------------- | -------------------------------------------------------- |
-| `DOMAIN`                  | `tryaisoc.com`   | Apex domain. In **origin-cert mode** the script routes `DOMAIN` and each subdomain in `SUBDOMAINS` to the tunnel. In **token mode** it's used purely for log/banner output (the dashboard already knows the hostnames). |
-| `TUNNEL_NAME`             | `aisoc-tryaisoc` | Cloudflare tunnel name. Reused if it already exists. **Ignored in token mode** — the dashboard owns the tunnel name. |
+| `DOMAIN`                  | *(required)*     | Your domain. In **origin-cert mode** the script routes `DOMAIN` and each subdomain in `SUBDOMAINS` to the tunnel. In **token mode** it's used purely for log/banner output (the dashboard already knows the hostnames). |
+| `TUNNEL_NAME`             | `prahari` | Cloudflare tunnel name. Reused if it already exists. **Ignored in token mode** — the dashboard owns the tunnel name. |
 | `SUBDOMAINS`              | `"api ws docs"`  | Space-separated list of subdomains to route in addition to the apex. **Ignored in token mode** — the dashboard already routes them. |
 | `SKIP_DNS`                | *(unset)*        | If set to `1`, don't touch DNS records (assume they exist). **No-op in token mode** — DNS is already managed by the dashboard. |
 | `SKIP_RUN`                | *(unset)*        | If set to `1`, set everything up but don't run the tunnel — pair with `cloudflared service install` for a 24/7 setup. Honoured in both modes. |
@@ -195,10 +195,10 @@ same set:
 | File                  | Purpose                                                                                      |
 | --------------------- | -------------------------------------------------------------------------------------------- |
 | `tunnel.sh`           | Idempotent helper that creates the tunnel, sets DNS routes, and runs `cloudflared`.          |
-| `config.yml.example`  | Ingress template. The script renders this into `~/.cloudflared/aisoc-tryaisoc.yml`.           |
+| `config.yml.example`  | Ingress template. The script renders this into `~/.cloudflared/prahari.yml`.           |
 | `README.md`           | This file.                                                                                   |
 
-The rendered `aisoc-tryaisoc.yml` and the `*-credentials.json` file live in
+The rendered `prahari.yml` and the `*-credentials.json` file live in
 `~/.cloudflared/` — they are **not** stored in the repo. The credentials JSON
 is what proves to Cloudflare that this machine is allowed to run the tunnel.
 
@@ -238,7 +238,7 @@ running. To take everything down:
 pnpm prahari:demo:down
 
 # Origin-cert mode only — release the tunnel + DNS records the script created:
-cloudflared tunnel delete aisoc-tryaisoc
+cloudflared tunnel delete prahari
 
 # Token mode — delete the tunnel from the Cloudflare Zero Trust dashboard
 # (Networks → Tunnels → … → Delete). The CLI command above won't work here
@@ -255,7 +255,7 @@ If you want to leave the demo up 24/7 without a terminal window pinned, run
 ```sh
 # macOS
 sudo cloudflared service install \
-  --config "$HOME/.cloudflared/aisoc-tryaisoc.yml"
+  --config "$HOME/.cloudflared/prahari.yml"
 
 # Linux
 sudo cloudflared service install
@@ -277,7 +277,7 @@ sudo cloudflared service install ey…   # paste the same token you use locally
 - **It does not change auth.** The demo profile still uses the seeded
   `prahari:prahari_dev_secret` credentials. Treat the public demo as a sandbox.
 - **It does not protect the API.** Anyone with the URL can hit
-  `api.tryaisoc.com`. If you need access control, wire up Cloudflare Access
+  `api.prahari.example.com`. If you need access control, wire up Cloudflare Access
   in front of the hostnames — `tunnel.sh` is intentionally Access-agnostic so
   you can layer it on without rewriting the script.
 - **It does not seed data.** Run `pnpm seed:demo` after the stack is up to

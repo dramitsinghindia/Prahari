@@ -256,7 +256,7 @@ api_router.include_router(kill_switch.router)
 # /ledger/{run_id}/publish[/preview] (auth) turns a tenant-private ledger into
 # an immutable, redacted snapshot; /r/{slug} serves it publicly (no auth,
 # non-RLS by design — the data is post-redaction and non-identifying) for the
-# tryaisoc.com/r/<slug> replay page. Only the redacted snapshot is stored.
+# /r/<slug> replay page. Only the redacted snapshot is stored.
 api_router.include_router(replay.router)
 api_router.include_router(replay.public_router)
 # Effective permissions resolver (T3.2 — v8.0 parallel team plan).
@@ -462,7 +462,7 @@ api_router.include_router(inbox_itsm.router)
 # queries without column-name guesswork.
 api_router.include_router(lake.router)
 
-# Managed-instance onboarding — T6.1 (`tryaisoc.com` beta).
+# Managed-instance onboarding — T6.1.
 # /waitlist exposes the public signup + admin entries CRUD that feeds
 # the sales funnel; /admin/tenants promotes approved entries into live
 # tenants. Admin endpoints gate on `admin:waitlist` / `admin:tenants`

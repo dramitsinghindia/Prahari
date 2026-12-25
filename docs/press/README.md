@@ -30,7 +30,6 @@ accurately. Please keep quotes and stats consistent with the
 - **License:** AGPL-3.0
 - **Try it:** `npx @prahari/lite triage --demo` (deterministic, offline, <1s) — **not
   yet on npm**; from a clone, `pnpm --filter prahari build && node packages/prahari-lite/dist/cli.js triage --demo`
-- **Live demo:** https://tryaisoc.com
 - **Source:** https://github.com/dramitsinghindia/Prahari
 - **Orchestrator:** ~600-line LangGraph in `services/agents/`
 - **Default response posture:** copilot / dry-run (human approval required)

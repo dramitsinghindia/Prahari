@@ -74,7 +74,7 @@ def _as_the_lake_writer_stores_it(ingest_id: str) -> uuid.UUID:
     try:
         return uuid.UUID(ingest_id)
     except ValueError:
-        namespace = uuid.uuid5(uuid.NAMESPACE_URL, "https://aisoc.dev/fusion/lake/event-id")
+        namespace = uuid.UUID("486b9f65-e186-5f91-96f1-0ee1f82de1ae")
         return uuid.uuid5(namespace, f"ingest:{ingest_id}")
 
 

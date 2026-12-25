@@ -22,7 +22,7 @@ import {
 import { RuleBuilder } from "./RuleBuilder";
 import { PreviewTable } from "./PreviewTable";
 
-const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
+const MonacoEditor = dynamic(() => import("@/components/ui/CodeEditor"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full items-center justify-center text-sm text-slate-500">

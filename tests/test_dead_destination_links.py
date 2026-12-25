@@ -56,6 +56,9 @@ DEAD_DESTINATIONS: dict[str, str] = {
     # matched — the hosted-hostname gate accounts for those one by one.
     "@tryaisoc.com": "tryaisoc.com publishes no MX record — mail bounces",
     "tryaisoc.com/cases/": "the host 301s every path to the repo front page",
+    # The benchmark page read the original project's results and showed them
+    # as Prahari's own.
+    "raw.githubusercontent.com/beenuar": "the project this one was forked from",
     "mesh.tryaisoc.com": "NXDOMAIN — the community hub does not run there",
 }
 

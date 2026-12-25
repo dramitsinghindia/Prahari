@@ -1,7 +1,7 @@
 """Published (public) investigation-replay snapshots — v8 W3.
 
 A published replay is an **immutable, redacted** snapshot of an investigation
-ledger, served without authentication at ``tryaisoc.com/r/<slug>`` so analysts
+ledger, served without authentication at ``/r/<slug>`` so analysts
 can share how the agent reasoned through a case.
 
 Design decisions:

@@ -298,7 +298,7 @@ export function OnboardingView() {
        *
        * The push-ingest docs live on the Docusaurus site (separate origin from
        * the Next.js app), so we link out to GH Pages rather than to a path
-       * under tryaisoc.com that would 404. The detections route is singular
+       * under a public host that would 404. The detections route is singular
        * (/detection) — earlier copy here said /detections and 404'd. */}
       <section className="mt-12 grid sm:grid-cols-2 gap-4">
         <NextStepCard

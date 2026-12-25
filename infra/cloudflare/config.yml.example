@@ -1,7 +1,7 @@
 # Cloudflare Tunnel ingress for Prahari's public demo.
 #
 # `infra/cloudflare/tunnel.sh` renders this template into
-# ~/.cloudflared/aisoc-tryaisoc.yml, substituting placeholders for the
+# ~/.cloudflared/prahari.yml, substituting placeholders for the
 # tunnel UUID, the credentials path, and the apex domain. See tunnel.sh
 # for the exact substitution markers.
 #

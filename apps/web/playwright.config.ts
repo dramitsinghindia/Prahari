@@ -69,7 +69,7 @@ export default defineConfig({
       // Next 16's allowedDevOrigins guard doesn't block HMR / asset
       // requests with "Blocked cross-origin request to Next.js dev
       // resource /_next/webpack-hmr from 127.0.0.1".
-      command: "pnpm exec next dev -p 3100 --turbo",
+      command: "node scripts/copy-monaco.mjs && pnpm exec next dev -p 3100 --turbo",
       url: "http://localhost:3100",
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,

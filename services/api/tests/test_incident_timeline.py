@@ -100,7 +100,7 @@ def test_a_non_uuid_ingest_id_maps_to_the_lake_s_derived_uuid() -> None:
 def test_the_derivation_matches_the_lake_writer_byte_for_byte() -> None:
     """Pinned against fusion's own namespace. If the writer's namespace
     ever changes, this fails rather than the timeline silently emptying."""
-    namespace = uuid.uuid5(uuid.NAMESPACE_URL, "https://aisoc.dev/fusion/lake/event-id")
+    namespace = uuid.UUID("486b9f65-e186-5f91-96f1-0ee1f82de1ae")
     assert lake_event_id("evt-1") == str(uuid.uuid5(namespace, "ingest:evt-1"))
 
 

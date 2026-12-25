@@ -23,7 +23,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { ContextualActions } from '@/components/copilot/ContextualActions';
 import { SimpleRuleBuilder } from '@/components/detections/SimpleRuleBuilder';
 
-const MonacoEditor = dynamic(() => import('@monaco-editor/react'), {
+const MonacoEditor = dynamic(() => import('@/components/ui/CodeEditor'), {
   ssr: false,
   loading: () => <Skeleton className="h-full w-full" />,
 });

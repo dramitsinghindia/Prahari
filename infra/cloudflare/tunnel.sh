@@ -37,15 +37,15 @@
 #
 # Usage:
 #
-#   bash infra/cloudflare/tunnel.sh                # default: tryaisoc.com
+#   bash infra/cloudflare/tunnel.sh   # needs DOMAIN, below
 #   DOMAIN=demo.example.com bash infra/cloudflare/tunnel.sh
 #   TUNNEL_NAME=my-prahari bash infra/cloudflare/tunnel.sh
 #   CLOUDFLARE_TUNNEL_TOKEN=ey… bash infra/cloudflare/tunnel.sh
 #
-# Env vars (all optional):
+# Env vars (DOMAIN is required, the rest optional):
 #
-#   DOMAIN                    Apex domain to publish (default: tryaisoc.com)
-#   TUNNEL_NAME               Cloudflare Tunnel name (default: aisoc-tryaisoc).
+#   DOMAIN                    Domain to publish. One you own
+#   TUNNEL_NAME               Cloudflare Tunnel name (default: prahari).
 #                             Ignored when CLOUDFLARE_TUNNEL_TOKEN is set —
 #                             the dashboard owns the name in that case.
 #   SUBDOMAINS                Space-separated subdomains to wire up under
@@ -58,7 +58,7 @@
 #                             (default: ~/.cloudflared/cert.pem). Set this to
 #                             keep multiple Cloudflare accounts side-by-side —
 #                             e.g. cert.pem for one zone and
-#                             cert.tryaisoc.pem for tryaisoc.com. Ignored when
+#                             cert.prahari.pem for prahari.example.com. Ignored when
 #                             CLOUDFLARE_TUNNEL_TOKEN is set.
 #   SKIP_DNS=1                Skip the DNS-route step (useful if DNS is
 #                             already set or managed outside cloudflared)
@@ -71,8 +71,8 @@ set -euo pipefail
 # Config
 # ---------------------------------------------------------------------------
 
-DOMAIN="${DOMAIN:-tryaisoc.com}"
-TUNNEL_NAME="${TUNNEL_NAME:-aisoc-tryaisoc}"
+DOMAIN="${DOMAIN:?set DOMAIN to a domain you own, such as soc.example.com}"
+TUNNEL_NAME="${TUNNEL_NAME:-prahari}"
 SUBDOMAINS="${SUBDOMAINS:-api ws docs}"
 CFD_DIR="${CFD_DIR:-$HOME/.cloudflared}"
 # TUNNEL_ORIGIN_CERT is a recognised cloudflared env var: it points the binary
@@ -129,10 +129,10 @@ command -v cloudflared >/dev/null 2>&1 || fatal \
 #      everything after `--token`.
 #   4. In the "Public hostnames" tab, add four entries pointing at your local
 #      host (the box running `pnpm prahari:demo`):
-#          tryaisoc.com         → http://localhost:3000
-#          api.tryaisoc.com     → http://localhost:8000
-#          ws.tryaisoc.com      → http://localhost:8086
-#          docs.tryaisoc.com    → http://localhost:3001
+#          prahari.example.com         → http://localhost:3000
+#          api.prahari.example.com     → http://localhost:8000
+#          ws.prahari.example.com      → http://localhost:8086
+#          docs.prahari.example.com    → http://localhost:3001
 #      (Substitute your DOMAIN if different. Internal Docker names won't work
 #      here; cloudflared connects from your host to the Compose port mapping.)
 #   5. Re-run this script with the token exported.
@@ -269,7 +269,7 @@ else
   # SUBTLE FOOTGUN: if the active cert.pem belongs to a different Cloudflare
   # account/zone than $DOMAIN, cloudflared "succeeds" by creating a CNAME on
   # the *cert's* zone with $DOMAIN as a label — e.g. asked to route
-  # tryaisoc.com it will create `tryaisoc.com.intel.nexus`. We detect that
+  # prahari.example.com it will create `prahari.example.com.intel.nexus`. We detect that
   # pattern explicitly and abort with guidance.
   route_dns() {
     local host="$1"

@@ -267,12 +267,11 @@ environment for the duration of the run and dropped on exit.
 
 ### 6.3 Comparing your run to the published numbers
 
-Every published wet-eval run pushes a snapshot to the
-[`eval-results`](https://github.com/beenuar/AiSOC/tree/eval-results) branch.
-Diff yours against `latest.json`:
+The run this repository publishes is committed at
+`apps/web/src/data/evalReport.json`. Compare yours with it:
 
 ```bash
-python scripts/run_evals.py --baseline eval/results/latest.json \
+python scripts/run_evals.py --baseline apps/web/src/data/evalReport.json \
     --max-regression-pp 1.0 --out my-eval.json
 ```
 
@@ -383,8 +382,8 @@ backing telemetry is the right path for parity — see
 
 - The [benchmark page](./benchmark.md) for the actual numbers and the
   per-suite explanations.
-- The [eval-results branch](https://github.com/beenuar/AiSOC/tree/eval-results)
-  for every historic snapshot.
+- [`evalReport.json`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/web/src/data/evalReport.json)
+  for the published run.
 - The [v8.0 north-star plan](https://github.com/dramitsinghindia/Prahari/blob/main/plans/future-release-implementation-plan.md)
   for the planned expansions: token + USD telemetry (T2.4), public
   scoreboard (T5.4), weekly wet-eval CI (T5.5), and public-dataset

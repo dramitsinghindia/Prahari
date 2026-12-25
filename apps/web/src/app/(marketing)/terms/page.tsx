@@ -4,20 +4,19 @@ import type { Metadata } from 'next';
  * `/terms` — terms of service.
  *
  * The AGPL-3.0 licence already covers the self-hosted distribution; this page
- * adds the additional terms that govern the marketing site, the managed
- * waitlist, and (when it ships) the managed tier itself. Same
+ * adds the additional terms that govern the public web pages. Same
  * last-updated convention as /privacy.
  */
 
 export const metadata: Metadata = {
   title: 'Terms — Prahari',
   description:
-    'Terms of service for Prahari: AGPL-3.0 licence governs the self-hosted distribution; additional terms cover the marketing site, the managed waitlist, and the (waitlisted) managed tier.',
+    'Terms of service for Prahari: AGPL-3.0 licence governs the self-hosted distribution; additional terms cover the public web pages.',
   alternates: { canonical: '/terms' },
   openGraph: {
     title: 'Prahari terms of service',
     description:
-      'AGPL-3.0-licensed distribution + waitlist + managed-tier terms, plain English, in one page.',
+      'AGPL-3.0-licensed distribution and public web pages, plain English, in one page.',
     type: 'article',
   },
 };
@@ -32,22 +31,10 @@ const SECTIONS: Array<{ heading: string; body: string[] }> = [
     ],
   },
   {
-    heading: 'Marketing site (tryaisoc.com)',
+    heading: 'Public web pages',
     body: [
       'The marketing site is provided as-is for informational purposes. Numbers we cite (connector count, detection count, benchmark scores) are auto-generated from the repo by the same scripts that gate CI, so they reflect the on-disk state of the main branch at build time. We make no warranty that this represents your fork or your deployment.',
       'Do not attempt to circumvent the published rate-limits, abuse the contact endpoints, or use the marketing site to host third-party content. If you find a vulnerability, report it via SECURITY.md rather than exercising it in the wild.',
-    ],
-  },
-  {
-    heading: 'Managed waitlist',
-    body: [
-      'Joining the managed waitlist does not constitute a binding offer of service. We open managed-tier seats in waves and contact waitlist members in the order they signed up, modulo regional capacity. You can withdraw at any time by opening a thread in GitHub Discussions (github.com/dramitsinghindia/Prahari/discussions) mentioning that you want your waitlist record removed.',
-    ],
-  },
-  {
-    heading: 'Managed tier (when live)',
-    body: [
-      'When the managed tier ships, this section will include the service-level objectives, the data-processing addendum, the regional residency commitments, the export / deletion SLA, and the suspension policy. Until then there is no managed customer relationship in effect.',
     ],
   },
   {
@@ -59,7 +46,7 @@ const SECTIONS: Array<{ heading: string; body: string[] }> = [
   {
     heading: 'Disputes',
     body: [
-      'Disputes about the self-hosted distribution: governed by the AGPL-3.0 licence text. Disputes about the marketing site and the managed waitlist: governed by Singapore law; raise the matter with the maintainers first — GitHub Discussions, or private vulnerability reporting for anything sensitive — before any formal action.',
+      'Disputes about the self-hosted distribution: governed by the AGPL-3.0 licence text. Disputes about the public web pages: governed by Singapore law; raise the matter with the maintainers first — GitHub Discussions, or private vulnerability reporting for anything sensitive — before any formal action.',
     ],
   },
 ];

@@ -64,11 +64,6 @@ agent performance**. Every table below is labelled with its class.
 >    regression signal that doesn't dilute when the dataset is enlarged. See
 >    [Per-case vs. per-template metrics](#per-case-vs-per-template-metrics).
 
-[![MITRE Accuracy](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbeenuar%2FAiSOC%2Feval-results%2Feval%2Fresults%2Fbadge-mitre.json)](#latest-results)
-[![Alert Reduction](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbeenuar%2FAiSOC%2Feval-results%2Feval%2Fresults%2Fbadge-reduction.json)](#latest-results)
-[![Investigation Completeness](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbeenuar%2FAiSOC%2Feval-results%2Feval%2Fresults%2Fbadge-completeness.json)](#latest-results)
-[![Response Quality](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbeenuar%2FAiSOC%2Feval-results%2Feval%2Fresults%2Fbadge-quality.json)](#latest-results)
-
 :::warning Read this first
 This harness does **not** exercise the live LLM agent (`services/agents`
 LangGraph orchestrator), and the legacy `alert_reduction` suite does **not** call the
@@ -93,7 +88,7 @@ the numbers.
 1. **The dataset is in the repo** — [`services/agents/tests/eval_data/synthetic_incidents.json`](https://github.com/dramitsinghindia/Prahari/blob/main/services/agents/tests/eval_data/synthetic_incidents.json) (200 cases, deterministic, drawn from 55 distinct templates) plus its companion [`synthetic_telemetry.jsonl`](https://github.com/dramitsinghindia/Prahari/blob/main/services/agents/tests/eval_data/synthetic_telemetry.jsonl) (361 backing events across 14 log sources). Both are regenerable from `scripts/generate_eval_incidents.py`. Three of the four offline suites use the incident dataset; the alert-reduction suite uses a separately generated 1 000-alert stream produced by `generate_noisy_alert_stream` in the test file.
 2. **The harness is in the repo** — five pytest suites under [`services/agents/tests/`](https://github.com/dramitsinghindia/Prahari/tree/main/services/agents/tests) (four scoring suites + a synthetic-telemetry schema/coverage gate).
 3. **The CI gate runs on every PR targeting `main` / `develop`** — [latest run](https://github.com/dramitsinghindia/Prahari/actions/workflows/ci.yml). (CI is currently scoped to those two branches; PRs to long-lived feature branches are not gated.)
-4. **Historical numbers are queryable** — every successful run started on `main` pushes its report (written by `scripts/run_evals.py --out`) to the [`eval-results`](https://github.com/beenuar/AiSOC/tree/eval-results) branch as `eval/results/<commit_sha>.json`.
+4. **Historical numbers are queryable** — a CI run started on `main` pushes its report (written by `scripts/run_evals.py --out`) to an `eval-results` branch as `eval/results/<commit_sha>.json`. Prahari has not run that job yet, so the branch does not exist.
 
 ## Verdict quality
 
@@ -350,8 +345,8 @@ page's answer for the detection cohort.
 > cover) — the raw H/C figure is reported in JSON but not gated, because the
 > dataset includes documented v1 coverage gaps. See [section 7](#7-playbook-completion-rate).
 
-These numbers move with the codebase. The current snapshot lives at
-[`eval-results/eval/results/latest.json`](https://github.com/beenuar/AiSOC/blob/eval-results/eval/results/latest.json).
+These numbers move with the codebase. The run the console shows is
+[`apps/web/src/data/evalReport.json`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/web/src/data/evalReport.json).
 
 > **Weekly history:** the row above is the latest snapshot only. The full
 > append-only weekly history (date, agent version, MITRE accuracy, MTC
@@ -1342,7 +1337,7 @@ A few caveats:
 
 ## Historical results
 
-Every CI run started on `main` writes a snapshot into the [`eval-results`](https://github.com/beenuar/AiSOC/tree/eval-results) branch:
+A CI run started by hand on `main` writes a snapshot into an `eval-results` branch. Prahari has not run that job yet, so the branch does not exist until you do:
 
 ```text
 eval/results/<commit_sha>.json   # one snapshot per commit
@@ -1350,7 +1345,7 @@ eval/results/latest.json         # always points to most recent passing build
 eval/results/badge-*.json        # shields.io endpoints
 ```
 
-You can `git clone -b eval-results` to graph the trend yourself, or open the
+After that you can `git clone -b eval-results` to graph the trend yourself, or open the
 [Actions tab](https://github.com/dramitsinghindia/Prahari/actions/workflows/ci.yml) for
 per-run job summaries.
 

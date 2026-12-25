@@ -158,7 +158,7 @@ _NULL_IP = "::"
 #: Fixed namespace for deterministic lake identities. Never change it: every
 #: replayed event would then look new to `LIMIT 1 BY event_id`, which is the
 #: property the namespace exists to provide.
-_EVENT_ID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://aisoc.dev/fusion/lake/event-id")
+_EVENT_ID_NAMESPACE = uuid.UUID("486b9f65-e186-5f91-96f1-0ee1f82de1ae")
 
 
 def _stable_event_id(raw_id: Any) -> str | None:

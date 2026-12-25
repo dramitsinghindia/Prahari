@@ -138,7 +138,7 @@ verbatim.
 
 ### Infra
 
-- [ ] Public Slack request URL terminates TLS at the edge (`tryaisoc.com`
+- [ ] Public Slack request URL terminates TLS at the edge (your own hostname
       ingress / Cloudflare) before reaching the bot.
 - [ ] Health check at `/health` is wired into the deployment platform's
       probe (Fly.io / k8s) — review will not block on this, but production

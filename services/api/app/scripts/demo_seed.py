@@ -1,4 +1,4 @@
-"""demo_seed — Reset and warm up the hosted demo at tryaisoc.com.
+"""demo_seed — Reset and warm up a hosted demo.
 
 This is the kickoff wrapper around the canonical ``seed_demo`` entrypoint.
 It runs inside the api image (so it gets DATABASE_URL via Fly Postgres
@@ -8,7 +8,7 @@ package), and is invoked one of three ways:
 * **Post-deploy** — `infra/fly/fly-demo-deploy.sh` runs it via
   `flyctl ssh console -a prahari-demo-api -C "python -m app.scripts.demo_seed
   --reset --kickoff-investigation"` once the deploy completes, so visitors
-  hitting `tryaisoc.com` immediately see a hot investigation.
+  opening it immediately see a hot investigation.
 * **Daily cron** — A Fly scheduled machine on the api app re-runs this
   every 24h at 00:00 UTC to scrub demo state and re-seed.
 * **Local recovery** — Self-hosters can run

@@ -93,7 +93,7 @@ const nextConfig = {
   // those paths to the correct service via the rewrites below. This keeps
   // a single image working on:
   //   - localhost:3000 (developer machine)
-  //   - https://tryaisoc.com (Cloudflare Tunnel)
+  //   - a public hostname (Cloudflare Tunnel)
   //   - any reverse-proxy in between
   //
   // Override via build args / docker-compose if you ever want the bundle to
@@ -140,9 +140,7 @@ const nextConfig = {
       // The /signup URL still appears in cached search results, old
       // blog posts, and a few external decks, so we 308 it to the
       // intended destination instead of letting Next.js render the
-      // bare unbranded 404 page. The /waitlist surface is for the
-      // managed-instance invite-only beta — a different flow with its
-      // own page.
+      // bare unbranded 404 page.
       {
         source: '/signup',
         destination: '/dashboard',
@@ -152,6 +150,12 @@ const nextConfig = {
       {
         source: '/why-open-source',
         destination: '/about',
+        permanent: true,
+      },
+      // There is no hosted service to queue for.
+      {
+        source: '/waitlist',
+        destination: '/contact',
         permanent: true,
       },
     ];
@@ -172,6 +176,16 @@ const nextConfig = {
     return [
       {
         source: '/fonts/:file*.woff2',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      // The code editor. The version is in the path.
+      {
+        source: '/monaco/:path*',
         headers: [
           {
             key: 'Cache-Control',

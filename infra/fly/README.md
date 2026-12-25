@@ -79,7 +79,7 @@ this stack is engineered for.
 ## Architecture
 
 ```
-    tryaisoc.com         api.tryaisoc.com      ws.tryaisoc.com
+    prahari.example.com         api.prahari.example.com      ws.prahari.example.com
         │                       │                     │
         ▼                       ▼                     ▼
   ┌──────────────┐     ┌──────────────────┐   ┌──────────────────────┐
@@ -212,13 +212,13 @@ done
 ./infra/fly/fly-demo-deploy.sh --provision
 
 # 5. Add DNS at your provider (the deploy script prints the exact records):
-#    tryaisoc.com.       CNAME  prahari-demo-web.fly.dev.
-#    api.tryaisoc.com.   CNAME  prahari-demo-api.fly.dev.
-#    ws.tryaisoc.com.    CNAME  prahari-demo-realtime.fly.dev.
+#    prahari.example.com.       CNAME  prahari-demo-web.fly.dev.
+#    api.prahari.example.com.   CNAME  prahari-demo-api.fly.dev.
+#    ws.prahari.example.com.    CNAME  prahari-demo-realtime.fly.dev.
 #
-#    tryaisoc.com is an apex/root record. If your DNS provider doesn't support
+#    prahari.example.com is an apex/root record. If your DNS provider doesn't support
 #    CNAME at apex, use ALIAS/ANAME, or run
-#      flyctl certs show tryaisoc.com --app prahari-demo-web
+#      flyctl certs show prahari.example.com --app prahari-demo-web
 #    to get the A/AAAA records to use instead.
 ```
 
@@ -264,10 +264,10 @@ curl -si -X POST https://prahari-demo-api.fly.dev/api/v1/cases | head -3
 # expect: HTTP/2 403 …
 
 # Public domain (after DNS propagates)
-curl -sf https://api.tryaisoc.com/health
+curl -sf https://api.prahari.example.com/health
 
 # Visitor flow
-open https://tryaisoc.com/cases/INC-RT-001?tab=ledger
+open https://prahari.example.com/cases/INC-RT-001?tab=ledger
 ```
 
 ## Troubleshooting
@@ -280,7 +280,7 @@ open https://tryaisoc.com/cases/INC-RT-001?tab=ledger
 | `INC-RT-001` case missing                    | Re-run seed: `flyctl ssh console -a prahari-demo-api -C "python -m app.scripts.seed_demo"` (idempotent) |
 | Daily seed cron not firing                   | Verify the scheduled machine: `flyctl machine list -a prahari-demo-api` (look for `prahari-demo-seed-cron`) |
 | WS disconnects in 30s                        | Realtime `auto_stop_machines = "off"` — verify fly.toml |
-| Cert pending                                 | `flyctl certs show tryaisoc.com --app prahari-demo-web` (and same for `api.` / `ws.` subdomains) |
+| Cert pending                                 | `flyctl certs show prahari.example.com --app prahari-demo-web` (and same for `api.` / `ws.` subdomains) |
 
 ## Cost envelope
 

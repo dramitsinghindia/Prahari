@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# demo-public.sh — public-facing demo on tryaisoc.com.
+# demo-public.sh — public-facing demo on a domain you own.
 #
 # Composition of two things that already exist:
 #
@@ -16,7 +16,6 @@
 # down with `pnpm prahari:demo:down`.
 #
 # Usage:
-#   bash scripts/demo-public.sh                    # tryaisoc.com
 #   DOMAIN=demo.example.com bash scripts/demo-public.sh
 #
 # All env vars from infra/cloudflare/tunnel.sh are honoured (DOMAIN,
@@ -65,7 +64,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-DOMAIN="${DOMAIN:-tryaisoc.com}"
+DOMAIN="${DOMAIN:?set DOMAIN to a domain you own, such as soc.example.com}"
 
 printf "%s%s── Prahari public demo ──%s\n" "$C_BOLD" "$C_GREEN" "$C_RESET"
 printf "  domain   : %s%s%s\n" "$C_BOLD" "$DOMAIN" "$C_RESET"

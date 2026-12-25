@@ -41,12 +41,12 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Sovereign + air-gap deployment — Prahari',
   description:
-    'Prahari runs anywhere: air-gapped, on-prem, hybrid, public cloud, or managed SaaS — with cloud LLM APIs, a local Ollama sidecar, or a bring-your-own LLM endpoint. EU, US, India, or custom data residency.',
+    'Prahari runs anywhere: air-gapped, on-prem, hybrid or public cloud — with cloud LLM APIs, a local Ollama sidecar, or a bring-your-own LLM endpoint. EU, US, India, or custom data residency.',
   alternates: { canonical: '/sovereign' },
   openGraph: {
     title: 'Prahari runs where you do — sovereign by default',
     description:
-      'Air-gapped, on-prem, hybrid, public cloud, managed SaaS · cloud LLM, local Ollama, or BYO endpoint · EU / US / India / custom residency.',
+      'Air-gapped, on-prem, hybrid, public cloud · cloud LLM, local Ollama, or BYO endpoint · EU / US / India / custom residency.',
     type: 'article',
   },
 };
@@ -122,14 +122,6 @@ const DEPLOYMENT_MODES: DeploymentMode[] = [
     artefactHref:
       'https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/gcp',
   },
-  {
-    name: 'Managed SaaS (waitlist)',
-    llm: 'Cloud APIs (default) · BYO',
-    residency: 'EU · US · India',
-    controlsAligned: 'SOC 2 (in progress) · GDPR (target)',
-    artefact: 'Managed waitlist',
-    artefactHref: '/waitlist',
-  },
 ];
 
 const PILLARS = [
@@ -181,9 +173,7 @@ const REGIONS = ['US', 'EU', 'India', 'Singapore', 'Custom'];
 // Frameworks the platform's controls (RBAC, tenant isolation, audit logs,
 // immutable ledger, encrypted vault, evidence dashboards) map to. These are
 // NOT statements that Prahari itself holds a third-party audit report — see
-// the disclaimer rendered under the matrix. The Managed SaaS row carries
-// the live audit status, which is the only place we hold Prahari itself
-// against a framework.
+// the disclaimer rendered under the matrix.
 const COMPLIANCE_BADGES = [
   { label: 'Aligned to SOC 2', tone: 'border-emerald-500/30 text-emerald-200' },
   {
@@ -374,8 +364,7 @@ export default function SovereignPage() {
             help <span className="italic">you</span> meet your audit
             obligations under each framework. Prahari the platform is{' '}
             <span className="italic">not</span> itself a SOC 2 / ISO 27001
-            / GDPR / DPDP certified entity — the Managed SaaS row carries
-            the live audit-track status. If you need Prahari-the-product to
+            / GDPR / DPDP certified entity. If you need Prahari-the-product to
             be in scope of your auditor’s testing, talk to us about the
             sovereign deployment.
           </p>
