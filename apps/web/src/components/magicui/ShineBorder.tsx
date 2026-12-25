@@ -3,7 +3,7 @@
 // conic-gradient border to the parent (must be `position: relative`)
 // that animates around its perimeter. Cheaper than `BorderBeam` for the
 // cases where a constant, low-energy frame is all we need (deploy-
-// options "sovereign" card, pricing teaser card).
+// options "sovereign" card).
 'use client';
 
 import { useReducedMotion } from 'framer-motion';

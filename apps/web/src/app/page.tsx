@@ -81,9 +81,6 @@ const DeployOptions = nextDynamic(
 const HonestLimits = nextDynamic(
   () => import('@/components/landing/sections/HonestLimits').then((m) => m.HonestLimits),
 );
-const PricingTeaser = nextDynamic(
-  () => import('@/components/landing/sections/PricingTeaser').then((m) => m.PricingTeaser),
-);
 const Faq = nextDynamic(
   () => import('@/components/landing/sections/Faq').then((m) => m.Faq),
 );
@@ -288,7 +285,6 @@ export default function HomePage() {
         <BenchmarkBand />
         <DeployOptions />
         <HonestLimits />
-        <PricingTeaser />
         <Faq />
         <FinalCta />
         <Footer />

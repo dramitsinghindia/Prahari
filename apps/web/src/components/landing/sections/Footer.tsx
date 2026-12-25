@@ -37,8 +37,8 @@ interface LinkColumn {
 // SECURITY.md, ROADMAP.md, CHANGELOG.md, the docs portal, the GitHub repo)
 // we link to it directly rather than wrapping it in a stub page that adds no
 // information. Everything else routes to a real page under
-// apps/web/src/app/(marketing)/ (about, contact, press, privacy, terms,
-// pricing) or to the existing landing-page anchor.
+// apps/web/src/app/(marketing)/ (about, contact, press, privacy,
+// terms) or to the existing landing-page anchor.
 const COLUMNS: ReadonlyArray<LinkColumn> = [
   {
     heading: 'Product',
@@ -79,7 +79,6 @@ const COLUMNS: ReadonlyArray<LinkColumn> = [
       { label: 'About', href: '/about' },
       { label: 'Sovereign', href: '/sovereign' },
       { label: 'Customers', href: '/customers' },
-      { label: 'Pricing', href: '/pricing' },
       { label: 'Contact', href: '/contact' },
       { label: 'Press', href: '/press' },
     ],

@@ -36,8 +36,7 @@ import { docs } from '@/lib/docs';
 import { cn } from '@/lib/utils';
 
 // All hrefs are absolute (`/#section` or `/page`) so the nav works on
-// every route. `Benchmark` and `Pricing` point at the real standalone
-// pages where they exist; `Product` / `Solutions` / `Connectors` still
+// every route. `Benchmark` points at its own page; `Product` / `Solutions` / `Connectors` still
 // anchor into the landing-page sections because those have no
 // dedicated page yet.
 /**
@@ -55,7 +54,6 @@ const NAV_LINKS: ReadonlyArray<{ label: string; href: string }> = [
   { label: 'Solutions', href: '/#pillars' },
   { label: 'Connectors', href: '/#connectors' },
   { label: 'Benchmark', href: '/benchmark' },
-  { label: 'Pricing', href: '/pricing' },
   { label: 'Docs', href: docs('intro') },
 ];
 

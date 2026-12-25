@@ -66,7 +66,7 @@ describe('with demo mode off', () => {
 
   it('keeps the rest of the destinations', () => {
     render(<NotFoundPage />);
-    for (const label of [/see pricing/i, /read the docs/i, /contact the team/i]) {
+    for (const label of [/read the docs/i, /contact the team/i]) {
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
     }
   });

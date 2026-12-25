@@ -158,6 +158,13 @@ const nextConfig = {
         destination: '/contact',
         permanent: true,
       },
+      // Withdrawn for now, so not a permanent redirect: browsers remember
+      // those, and the page may come back.
+      {
+        source: '/pricing',
+        destination: '/about',
+        permanent: false,
+      },
     ];
   },
 

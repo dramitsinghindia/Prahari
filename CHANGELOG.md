@@ -9,9 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **Support promises nobody had agreed to keep.** The Enterprise plan no longer
-  offers a 24×7 incident channel, a named onboarding engineer, an architecture
-  review or private vulnerability notice.
+- **The pricing page**, and the pricing section of the home page. They offered
+  support and hosting that nobody had agreed to provide. `/pricing` leads to
+  `/about`.
 
 ### Security
 

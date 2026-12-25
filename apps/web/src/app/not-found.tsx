@@ -19,7 +19,7 @@ import { isDemoMode } from '@/lib/demoMode';
  * Design: keep the same `StickyNav` + `sections/Footer` chrome the rest
  * of the marketing site uses (so the user never feels like they have
  * left the site), and surface a small list of the destinations they
- * were probably looking for — interactive demo, pricing, contact, docs.
+ * were probably looking for — interactive demo, contact, docs.
  *
  * Why the imports are direct (not the (marketing) layout)
  * --------------------------------------------------------
@@ -77,11 +77,6 @@ function dashboardDestination(demo: boolean): Destination {
 function destinations(demo: boolean): ReadonlyArray<Destination> {
   return [
     dashboardDestination(demo),
-    {
-      label: 'See pricing',
-      href: '/pricing',
-      blurb: 'Free to self-host.',
-    },
     {
       label: 'Read the docs',
       href: docs('intro'),
