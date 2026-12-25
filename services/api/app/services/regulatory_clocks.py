@@ -35,8 +35,36 @@ The rules, and where each comes from (checked 2026-12-21)
   of determining the incident is material. Business days here are Monday to
   Friday; US federal holidays are **not** subtracted, so the computed
   deadline can be a day earlier than the legal one and never later.
+* ``dora_*``: Commission Delegated Regulation (EU) 2025/301 Article 5: initial
+  notification within four hours of classifying the incident as major and no
+  later than 24 hours from awareness; intermediate report within 72 hours of
+  the initial notification; final report within one month of the intermediate.
 
-All times are UTC.
+Checked 2026-12-25 against the regulator's own text unless it says otherwise:
+
+* ``rbi_cyber_incident``: RBI's Cybersecurity, Technology: Risk, Resilience and
+  Assurance Framework Directions, 2026, one per type of institution. The ones
+  read (commercial, small finance, payments and urban co-operative banks,
+  NBFCs, AIFIs, CICs) all say six hours from detection, on DAKSH.
+* ``sebi_cscrf`` / ``sebi_cscrf_portal``: SEBI circular
+  SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113: six hours from noticing for
+  incidents under the CERT-In directions, and the SEBI portal and every other
+  incident within 24 hours.
+* ``telecom_initial`` / ``telecom_details``: Telecommunications (Telecom Cyber
+  Security) Rules, 2024, as amended. The August 2024 draft counted from
+  occurrence; the notified rules count from awareness. Read as quoted by a
+  search of India Code, not opened.
+* ``telecom_critical``: Telecommunications (Critical Telecommunication
+  Infrastructure) Rules, 2024: six hours from **occurrence**.
+* ``dpdp_board``: Digital Personal Data Protection Rules, 2025, rule 7(2), as
+  quoted in DSCI's brief on the notified rules. Not in force until eighteen
+  months after publication.
+
+IRDAI is not here. Its guidelines were replaced in April 2026 and the new
+annexure has not been read; the 2023 text pointed insurers at CERT-In's six
+hours, which ``cert_in`` covers.
+
+Times are stored in UTC. A draft for an Indian authority shows IST beside it.
 """
 
 from __future__ import annotations
@@ -44,13 +72,11 @@ from __future__ import annotations
 import calendar
 import uuid
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
 from typing import Any, Final, Literal
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
-
-Regime = Literal["cert_in", "nis2_early_warning", "nis2_notification", "nis2_final_report", "gdpr_art33", "sec_8k_item_105"]
 
 #: Written where the case holds no fact. Never a guess.
 BLANK: Final[str] = "[to be completed by the reporting officer]"
@@ -60,6 +86,14 @@ _PROVENANCE: Final[str] = (
     "Facts in sections 2 and 3 are drawn from the case and its linked alerts. "
     "Every field marked as to be completed is something Prahari does not hold; it has not been estimated."
 )
+
+
+INDIA: Final = "India"
+EU: Final = "European Union"
+US: Final = "United States"
+
+#: India has one zone and no daylight saving, so a fixed offset is exact.
+IST: Final = timezone(timedelta(hours=5, minutes=30), "IST")
 
 
 @dataclass(frozen=True)
@@ -72,6 +106,9 @@ class RegimeRule:
     months: int = 0
     business_days: int = 0
     note: str = ""
+    region: str = INDIA
+    #: What this authority asks for beyond the common sections. Blanks only.
+    asks_for: tuple[str, ...] = ()
 
 
 RULES: Final[dict[str, RegimeRule]] = {
@@ -82,8 +119,76 @@ RULES: Final[dict[str, RegimeRule]] = {
         starts_from="when the incident was noticed or brought to notice",
         hours=6,
     ),
+    "rbi_cyber_incident": RegimeRule(
+        key="rbi_cyber_incident",
+        label="RBI cyber incident report",
+        authority="the Reserve Bank of India, on the DAKSH platform",
+        starts_from="when the incident was detected",
+        hours=6,
+    ),
+    "sebi_cscrf": RegimeRule(
+        key="sebi_cscrf",
+        label="SEBI CSCRF incident report",
+        authority="SEBI and CERT-In (stock brokers and depository participants also report to their exchange or depository)",
+        starts_from="when the incident was noticed, detected or brought to notice",
+        hours=6,
+        note="For incidents that fall under the CERT-In directions. Others are due within 24 hours.",
+    ),
+    "sebi_cscrf_portal": RegimeRule(
+        key="sebi_cscrf_portal",
+        label="SEBI incident reporting portal",
+        authority="SEBI, on its incident reporting portal",
+        starts_from="when the incident was noticed, detected or brought to notice",
+        hours=24,
+    ),
+    "telecom_initial": RegimeRule(
+        key="telecom_initial",
+        label="Telecom cyber security report",
+        authority="the Central Government (Department of Telecommunications)",
+        starts_from="when the telecommunication entity became aware of the security incident",
+        hours=6,
+    ),
+    "telecom_details": RegimeRule(
+        key="telecom_details",
+        label="Telecom cyber security report, further details",
+        authority="the Central Government (Department of Telecommunications)",
+        starts_from="when the telecommunication entity became aware of the security incident",
+        hours=24,
+        asks_for=(
+            "Number of users affected",
+            "Duration of the incident",
+            "Geographical area affected",
+            "Remedial measures taken or proposed",
+        ),
+    ),
+    "telecom_critical": RegimeRule(
+        key="telecom_critical",
+        label="Critical telecommunication infrastructure report",
+        authority="the Central Government, on the portal it specifies",
+        starts_from="when the incident occurred, not when it was noticed",
+        hours=6,
+        note="This clock runs from occurrence, so it may already be past due when the incident is found.",
+    ),
+    "dpdp_board": RegimeRule(
+        key="dpdp_board",
+        label="DPDP detailed breach report",
+        authority="the Data Protection Board of India",
+        starts_from="when the data fiduciary became aware of the personal data breach",
+        hours=72,
+        note=(
+            "Rule 7 takes effect eighteen months after the rules were published in November 2025, so in May 2027. "
+            "It also requires telling the Board and each affected person without delay, which has no fixed number of hours."
+        ),
+        asks_for=(
+            "Events and circumstances that led to the breach",
+            "Who caused the breach, if known",
+            "Measures taken to prevent a recurrence",
+            "How affected persons were informed",
+        ),
+    ),
     "nis2_early_warning": RegimeRule(
         key="nis2_early_warning",
+        region=EU,
         label="NIS2 early warning (Article 23)",
         authority="the national CSIRT or competent authority",
         starts_from="when the entity became aware of the significant incident",
@@ -91,6 +196,7 @@ RULES: Final[dict[str, RegimeRule]] = {
     ),
     "nis2_notification": RegimeRule(
         key="nis2_notification",
+        region=EU,
         label="NIS2 incident notification (Article 23)",
         authority="the national CSIRT or competent authority",
         starts_from="when the entity became aware of the significant incident",
@@ -98,14 +204,41 @@ RULES: Final[dict[str, RegimeRule]] = {
     ),
     "nis2_final_report": RegimeRule(
         key="nis2_final_report",
+        region=EU,
         label="NIS2 final report (Article 23)",
         authority="the national CSIRT or competent authority",
         starts_from="when the entity became aware of the significant incident",
         months=1,
         note=("Article 23 counts the month from the incident notification; this clock counts it from awareness, which is never later."),
     ),
+    "dora_initial": RegimeRule(
+        key="dora_initial",
+        region=EU,
+        label="DORA initial notification",
+        authority="the competent authority for the financial entity",
+        starts_from="when the incident was classified as major",
+        hours=4,
+        note="Also no later than 24 hours from awareness, unless it was only classified as major after that.",
+    ),
+    "dora_intermediate": RegimeRule(
+        key="dora_intermediate",
+        region=EU,
+        label="DORA intermediate report",
+        authority="the competent authority for the financial entity",
+        starts_from="when the initial notification was submitted",
+        hours=72,
+    ),
+    "dora_final": RegimeRule(
+        key="dora_final",
+        region=EU,
+        label="DORA final report",
+        authority="the competent authority for the financial entity",
+        starts_from="when the intermediate report, or its latest update, was submitted",
+        months=1,
+    ),
     "gdpr_art33": RegimeRule(
         key="gdpr_art33",
+        region=EU,
         label="GDPR Article 33 breach notification",
         authority="the competent data protection supervisory authority",
         starts_from="when the controller became aware of the personal data breach",
@@ -114,6 +247,7 @@ RULES: Final[dict[str, RegimeRule]] = {
     ),
     "sec_8k_item_105": RegimeRule(
         key="sec_8k_item_105",
+        region=US,
         label="SEC Form 8-K Item 1.05",
         authority="the US Securities and Exchange Commission",
         starts_from="when the registrant determined the incident is material",
@@ -288,21 +422,25 @@ async def draft(db: AsyncSession, *, tenant_id: uuid.UUID, case_id: uuid.UUID, r
     )
     if case is None:
         raise CaseNotFound(str(case_id))
+    # A case names its alerts in ``alert_ids``, on each alert's ``case_id``, or both.
     alerts = (
         (
             await db.execute(
                 text(
                     """
+                    WITH linked AS (
+                        SELECT event_time, affected_hosts, mitre_techniques FROM alerts
+                        WHERE tenant_id = :t AND (case_id = :c OR id = ANY (
+                            SELECT unnest(alert_ids) FROM prahari_cases WHERE id = :c AND tenant_id = :t))
+                    )
                     SELECT count(*) AS n, min(event_time) AS first_seen, max(event_time) AS last_seen,
-                           (SELECT array_agg(DISTINCT h) FROM alerts a2,
-                                   jsonb_array_elements_text(CASE WHEN jsonb_typeof(a2.affected_hosts) = 'array'
-                                                                  THEN a2.affected_hosts ELSE '[]'::jsonb END) AS h
-                             WHERE a2.tenant_id = :t AND a2.case_id = :c) AS hosts,
-                           (SELECT array_agg(DISTINCT t) FROM alerts a3,
-                                   jsonb_array_elements_text(CASE WHEN jsonb_typeof(a3.mitre_techniques) = 'array'
-                                                                  THEN a3.mitre_techniques ELSE '[]'::jsonb END) AS t
-                             WHERE a3.tenant_id = :t AND a3.case_id = :c) AS techniques
-                    FROM alerts WHERE tenant_id = :t AND case_id = :c
+                           (SELECT array_agg(DISTINCT h) FROM linked,
+                                   jsonb_array_elements_text(CASE WHEN jsonb_typeof(affected_hosts) = 'array'
+                                                                  THEN affected_hosts ELSE '[]'::jsonb END) AS h) AS hosts,
+                           (SELECT array_agg(DISTINCT x) FROM linked,
+                                   jsonb_array_elements_text(CASE WHEN jsonb_typeof(mitre_techniques) = 'array'
+                                                                  THEN mitre_techniques ELSE '[]'::jsonb END) AS x) AS techniques
+                    FROM linked
                     """
                 ),
                 {"t": tenant_id, "c": case_id},
@@ -326,7 +464,8 @@ async def draft(db: AsyncSession, *, tenant_id: uuid.UUID, case_id: uuid.UUID, r
         if value is None or value == [] or value == "":
             return BLANK
         if isinstance(value, datetime):
-            return value.astimezone(UTC).strftime("%Y-%m-%d %H:%M UTC")
+            utc = value.astimezone(UTC).strftime("%Y-%m-%d %H:%M UTC")
+            return f"{value.astimezone(IST).strftime('%Y-%m-%d %H:%M IST')} ({utc})" if rule.region == INDIA else utc
         if isinstance(value, list):
             return ", ".join(str(v) for v in sorted(value))
         return str(value)
@@ -342,7 +481,7 @@ async def draft(db: AsyncSession, *, tenant_id: uuid.UUID, case_id: uuid.UUID, r
         f"   Name, sector and contact: {BLANK}",
         "",
         "2. Incident",
-        f"   Internal reference: {fmt(case['case_number'])}",
+        f"   Internal reference: {fmt(case['case_number'] or str(case_id))}",
         f"   Summary: {fmt(case['title'])}",
         f"   Description: {fmt(case['description'])}",
         f"   Severity assessed by the SOC: {fmt(case['severity'])}",
@@ -365,6 +504,7 @@ async def draft(db: AsyncSession, *, tenant_id: uuid.UUID, case_id: uuid.UUID, r
         f"   Containment and mitigation taken: {BLANK}",
         f"   Suspected cause (malicious, accidental, other): {BLANK}",
         "",
+        *([f"6. Also asked for by {rule.authority}", *(f"   {item}: {BLANK}" for item in rule.asks_for), ""] if rule.asks_for else []),
         _PROVENANCE,
     ]
     if rule.note:

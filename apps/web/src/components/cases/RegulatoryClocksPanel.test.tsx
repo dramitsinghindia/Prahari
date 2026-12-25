@@ -9,8 +9,8 @@ import { RegulatoryClocksPanel } from './RegulatoryClocksPanel';
 const fetchMock = vi.fn<typeof fetch>();
 
 const REGIMES: RegulatoryRegime[] = [
-  { key: 'cert_in', label: 'CERT-In incident report', authority: 'CERT-In', starts_from: 'when noticed', note: '' },
-  { key: 'gdpr_art33', label: 'GDPR Article 33 breach notification', authority: 'the DPA', starts_from: 'awareness', note: '' },
+  { key: 'cert_in', label: 'CERT-In incident report', authority: 'CERT-In', starts_from: 'when noticed', region: 'India', note: '' },
+  { key: 'gdpr_art33', label: 'GDPR Article 33 breach notification', authority: 'the DPA', starts_from: 'awareness', region: 'European Union', note: '' },
 ];
 
 function clock(overrides: Partial<RegulatoryClock> = {}): RegulatoryClock {
@@ -99,5 +99,25 @@ describe('RegulatoryClocksPanel', () => {
     route([]);
     renderPanel();
     expect(await screen.findByText('No reporting clocks started.')).toBeInTheDocument();
+  });
+
+  it('names the zone of every time it shows, and gives UTC beside it', async () => {
+    // It printed the browser's local time and called it UTC: in India, a
+    // deadline five and a half hours away from the real one.
+    vi.stubEnv('TZ', 'Asia/Kolkata');
+    route([clock()]);
+    renderPanel();
+    expect(await screen.findByText(/19:30 GMT\+5:30 \(2026-12-21 14:00 UTC\)/)).toBeInTheDocument();
+    vi.unstubAllEnvs();
+  });
+
+  it('groups the regimes by region and says what starts the one chosen', async () => {
+    route([]);
+    renderPanel();
+    const india = await screen.findByRole('group', { name: 'India' });
+    expect(india).toHaveTextContent('CERT-In incident report');
+    expect(india).not.toHaveTextContent('GDPR');
+    await userEvent.click(screen.getByLabelText('CERT-In incident report'));
+    expect(screen.getByText(/starts when noticed/i)).toBeInTheDocument();
   });
 });

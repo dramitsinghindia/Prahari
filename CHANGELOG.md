@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Reporting deadlines for Indian regulators and for DORA.** A case can carry
+  clocks for RBI, SEBI, the telecom rules and the DPDP rules beside CERT-In, and
+  for the three DORA reports. Drafts for Indian authorities give IST.
+- **One-click log retention for CERT-In (180 days) and DPDP (one year).**
+
+### Fixed
+
+- **A reporting deadline shows the right time.** The case page printed the
+  browser's local time and labelled it UTC, five and a half hours out in India.
+- **A draft report counts every alert on the case.** For a case opened over
+  existing alerts it said there were none.
+
 ### Removed
 
 - **The pricing page**, and the pricing section of the home page. They offered

@@ -49,9 +49,7 @@ class StartClocksRequest(BaseModel):
     regimes: list[str] = Field(..., min_length=1, description=f"Any of: {', '.join(clocks.RULES)}")
     started_at: datetime = Field(
         ...,
-        description=(
-            "When the clock starts: awareness of the incident, or for SEC Item 1.05 the materiality determination. Must carry a timezone."
-        ),
+        description=("When the clock starts, as the regime's starts_from says: usually awareness of the incident. Must carry a timezone."),
     )
 
 
@@ -72,6 +70,7 @@ class RegimeOut(BaseModel):
     label: str
     authority: str
     starts_from: str
+    region: str
     note: str
 
 
@@ -79,7 +78,8 @@ class RegimeOut(BaseModel):
 async def list_regimes(user: CaseReader) -> list[RegimeOut]:
     """The regimes a clock can be started for, with what starts each one."""
     return [
-        RegimeOut(key=r.key, label=r.label, authority=r.authority, starts_from=r.starts_from, note=r.note) for r in clocks.RULES.values()
+        RegimeOut(key=r.key, label=r.label, authority=r.authority, starts_from=r.starts_from, region=r.region, note=r.note)
+        for r in clocks.RULES.values()
     ]
 
 

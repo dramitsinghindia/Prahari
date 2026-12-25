@@ -342,6 +342,15 @@ describe('RetentionPanel — saving', () => {
     await waitFor(() => expect(screen.getByLabelText('Raw events retention in days')).toBeInTheDocument());
   };
 
+  it('raises short windows to a regulator’s minimum and never shortens a long one', async () => {
+    await ready();
+    fireEvent.click(screen.getByRole('button', { name: /CERT-In: at least 180 days/ }));
+    expect(screen.getByLabelText('Raw events retention in days')).toHaveValue('180');
+    expect(screen.getByLabelText('Alerts retention in days')).toHaveValue('365');
+    expect(screen.getByLabelText('Audit log retention in days')).toHaveValue('730');
+    expect(api.retention.update).not.toHaveBeenCalled();
+  });
+
   it('refuses a window outside the bounds without a round trip', async () => {
     await ready();
     fireEvent.change(screen.getByLabelText('Raw events retention in days'), { target: { value: '0' } });

@@ -29,6 +29,15 @@ const STATE_LABEL: Record<RegulatoryClockState, string> = {
   not_required: 'Not required',
 };
 
+/** Local time with its zone, then UTC, so a deadline cannot be misread. */
+function showTime(value: Date): string {
+  const zone = new Intl.DateTimeFormat('en-GB', { timeZoneName: 'short' })
+    .formatToParts(value)
+    .find((part) => part.type === 'timeZoneName')?.value;
+  const utc = `${value.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+  return value.getTimezoneOffset() === 0 ? utc : `${format(value, 'yyyy-MM-dd HH:mm')} ${zone} (${utc})`;
+}
+
 function errorText(err: unknown): string {
   const body = (err as { body?: string })?.body;
   return (body && apiErrorDetail(body)) || (err instanceof Error ? err.message : 'request failed');
@@ -58,7 +67,7 @@ function ClockRow({ caseId, clock, onChanged }: { caseId: string; clock: Regulat
         <span className={clsx('rounded px-2 py-0.5 text-xs', STATE_STYLE[clock.state])}>{STATE_LABEL[clock.state]}</span>
       </div>
       <p className="mt-1 text-xs text-slate-400">
-        Due {format(due, 'yyyy-MM-dd HH:mm')} UTC to {clock.authority ?? 'the authority'}
+        Due {showTime(due)} to {clock.authority ?? 'the authority'}
         {clock.state === 'open' && ` (${formatDistanceStrict(due, new Date())} left)`}
         {clock.state === 'overdue' && ` (${formatDistanceStrict(new Date(), due)} past due)`}
       </p>
@@ -166,7 +175,7 @@ export function RegulatoryClocksPanel({ caseId }: { caseId: string }) {
         Regulatory reporting
       </h2>
       <p className="mt-1 text-xs text-slate-400">
-        Start the clocks that apply to this incident. Deadlines are computed in UTC from the time you give.
+        Start the clocks that apply to this incident. Give the start in your own time; each deadline shows it with UTC beside it. Whether a duty applies is for your reporting officer to decide.
       </p>
 
       {clocks.error && <p className="mt-2 text-xs text-red-300">Could not load clocks: {errorText(clocks.error)}</p>}
@@ -182,8 +191,10 @@ export function RegulatoryClocksPanel({ caseId }: { caseId: string }) {
       {available.length > 0 && (
         <fieldset className="mt-4 space-y-2 text-xs text-slate-300">
           <legend className="text-xs font-medium text-slate-200">Start a clock</legend>
-          <div className="flex flex-wrap gap-3">
-            {available.map((r) => (
+          {[...new Set(available.map((r) => r.region))].map((region) => (
+          <div key={region} role="group" aria-label={region} className="flex flex-wrap items-center gap-3">
+            <span className="w-full text-xs text-slate-400">{region}</span>
+            {available.filter((r) => r.region === region).map((r) => (
               <label key={r.key} className="flex items-center gap-1" title={`Starts ${r.starts_from}`}>
                 <input
                   type="checkbox"
@@ -196,6 +207,14 @@ export function RegulatoryClocksPanel({ caseId }: { caseId: string }) {
               </label>
             ))}
           </div>
+          ))}
+          {available
+            .filter((r) => chosen.includes(r.key))
+            .map((r) => (
+              <p key={r.key} className="text-xs text-slate-400">
+                {r.label}: the clock starts {r.starts_from}. {r.note}
+              </p>
+            ))}
           <label className="flex items-center gap-2">
             Clock starts at
             <input

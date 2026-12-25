@@ -67,6 +67,23 @@ const FIELDS: Field[] = [
   },
 ];
 
+/**
+ * Minimums an Indian regulator states, checked 2026-12-25 against the
+ * directions themselves. A preset only ever raises a window.
+ */
+const PRESETS: { label: string; days: number; help: string }[] = [
+  {
+    label: 'CERT-In: at least 180 days',
+    days: 180,
+    help: 'The CERT-In directions of 28 April 2022 ask for logs of all ICT systems for a rolling 180 days, kept within Indian jurisdiction. Where this deployment runs decides the second part.',
+  },
+  {
+    label: 'DPDP: at least 1 year',
+    days: 365,
+    help: 'The Digital Personal Data Protection Rules, 2025 ask for relevant logs for a minimum of one year, from May 2027.',
+  },
+];
+
 export function RetentionPanel() {
   const [policy, setPolicy] = useState<RetentionPolicy | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
@@ -206,6 +223,32 @@ export function RetentionPanel() {
                   <span className="mt-1 block text-xs text-gray-500">{field.help}</span>
                 </label>
               ))}
+            </div>
+
+            <div className="space-y-2">
+              {PRESETS.map((preset) => (
+                <div key={preset.days} className="flex flex-wrap items-baseline gap-3">
+                  <button
+                    type="button"
+                    className="rounded-lg border border-gray-700 px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
+                    onClick={() =>
+                      setDraft((d) =>
+                        Object.fromEntries(
+                          FIELDS.map(({ key }) => [key, String(Math.max(preset.days, Number(d[key]) || 0))]),
+                        ),
+                      )
+                    }
+                  >
+                    {preset.label}
+                  </button>
+                  <span className="min-w-0 flex-1 text-xs text-gray-500">{preset.help}</span>
+                </div>
+              ))}
+              <p className="text-xs text-gray-500">
+                These fill in the boxes above; save to keep them. Raw events are stored only where the event lake runs,
+                in the full profile, and the lake holds at most 400 days. SEBI&rsquo;s framework asks for two years, six
+                months of it online: export the rest to the archive tier.
+              </p>
             </div>
 
             <button

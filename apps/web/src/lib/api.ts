@@ -3007,6 +3007,7 @@ export interface RegulatoryRegime {
   label: string;
   authority: string;
   starts_from: string;
+  region: string;
   note: string;
 }
 

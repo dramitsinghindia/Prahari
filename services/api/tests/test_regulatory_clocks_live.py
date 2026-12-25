@@ -20,7 +20,7 @@ import pytest_asyncio
 from app.api.v1.deps import CurrentUser, get_current_user
 from app.api.v1.endpoints import regulatory_clocks as routes
 from app.db import rls
-from app.services.regulatory_clocks import BLANK, due_at
+from app.services.regulatory_clocks import BLANK, RULES, due_at
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
@@ -44,6 +44,27 @@ def test_hour_clocks() -> None:
     assert due_at("cert_in", start) == start + timedelta(hours=6)
     assert due_at("nis2_early_warning", start) == start + timedelta(hours=24)
     assert due_at("gdpr_art33", start) == start + timedelta(hours=72)
+
+
+def test_the_indian_and_dora_clocks() -> None:
+    start = datetime(2026, 12, 21, 9, 30, tzinfo=UTC)
+    hours = {
+        "rbi_cyber_incident": 6,
+        "sebi_cscrf": 6,
+        "sebi_cscrf_portal": 24,
+        "telecom_initial": 6,
+        "telecom_details": 24,
+        "telecom_critical": 6,
+        "dpdp_board": 72,
+        "dora_initial": 4,
+        "dora_intermediate": 72,
+    }
+    assert {r: (due_at(r, start) - start) / timedelta(hours=1) for r in hours} == hours
+    assert due_at("dora_final", start) == datetime(2027, 1, 21, 9, 30, tzinfo=UTC)
+
+
+def test_only_critical_telecom_counts_from_occurrence() -> None:
+    assert [k for k, r in RULES.items() if "occurred" in r.starts_from] == ["telecom_critical"]
 
 
 def test_sec_four_business_days_skip_the_weekend() -> None:
@@ -165,6 +186,63 @@ async def test_start_list_close_and_draft(engine: Any) -> None:
     assert "Ransomware on the finance file server" in text_draft
     assert "FS-01" in text_draft and "T1486" in text_draft
     assert f"Persons or records affected: {BLANK}" in text_draft, "an impact the case does not hold must be a blank, not a guess"
+
+
+@pytest.mark.asyncio
+async def test_the_database_accepts_every_regime_the_service_offers(engine: Any) -> None:
+    """The list is also a CHECK on the table, and a rule added to one alone fails only when used."""
+    case_id = await _seed_case(engine)
+    app = _app(engine, TENANT)
+    offered = [r["key"] for r in (await _call(app, "GET", "/api/v1/regulatory-regimes")).json()]
+    assert offered == list(RULES)
+    body = {"regimes": offered, "started_at": datetime.now(UTC).isoformat()}
+    started = await _call(app, "POST", f"/api/v1/cases/{case_id}/regulatory-clocks", body)
+    assert started.status_code == 201, started.text
+    assert {c["regime"] for c in started.json()} == set(offered)
+
+
+@pytest.mark.asyncio
+async def test_an_indian_draft_gives_ist_and_asks_what_that_authority_asks(engine: Any) -> None:
+    case_id = await _seed_case(engine)
+    app = _app(engine, TENANT)
+    base = f"/api/v1/cases/{case_id}/regulatory-clocks"
+    start = datetime(2026, 12, 21, 9, 30, tzinfo=UTC).isoformat()
+    await _call(app, "POST", base, {"regimes": ["telecom_details", "dora_initial"], "started_at": start})
+
+    telecom = (await _call(app, "GET", f"{base}/telecom_details/draft")).json()["text"]
+    assert "Deadline: 2026-12-22 15:00 IST (2026-12-22 09:30 UTC)" in telecom
+    assert f"Geographical area affected: {BLANK}" in telecom
+
+    dora = (await _call(app, "GET", f"{base}/dora_initial/draft")).json()["text"]
+    assert "Deadline: 2026-12-21 13:30 UTC" in dora and "IST" not in dora and "Also asked for" not in dora
+
+
+@pytest.mark.asyncio
+async def test_the_draft_counts_alerts_the_case_links_by_id(engine: Any) -> None:
+    """A case opened over existing alerts lists them in ``alert_ids`` and leaves ``alerts.case_id``
+    empty. The draft read only the second, and told a regulator there were none."""
+    case_id = await _seed_case(engine)
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+    linked = uuid.uuid4()
+    async with factory() as s:
+        await s.execute(text("SELECT set_config('app.current_tenant_id', :t, TRUE)"), {"t": str(TENANT)})
+        await s.execute(
+            text(
+                "INSERT INTO alerts (id, tenant_id, title, severity, status, affected_hosts, mitre_techniques, event_time, "
+                "first_seen, last_seen) VALUES (:id, :t, 'Shadow copies deleted', 'high', 'new', '[\"FS-02\"]'::jsonb, "
+                "'[\"T1490\"]'::jsonb, NOW(), NOW(), NOW())"
+            ),
+            {"id": linked, "t": TENANT},
+        )
+        await s.execute(
+            text("UPDATE prahari_cases SET alert_ids = ARRAY[CAST(:a AS uuid)], case_number = NULL WHERE id = :c"),
+            {"a": linked, "c": case_id},
+        )
+        await s.commit()
+    draft = (await _call(_app(engine, TENANT), "GET", f"/api/v1/cases/{case_id}/regulatory-clocks/cert_in/draft")).json()["text"]
+    assert "Linked alerts: 2" in draft
+    assert "FS-01, FS-02" in draft and "T1486, T1490" in draft
+    assert f"Internal reference: {case_id}" in draft
 
 
 @pytest.mark.asyncio
