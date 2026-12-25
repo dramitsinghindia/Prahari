@@ -890,7 +890,10 @@ run_smoke_test() {
     return 0
   fi
 
-  if ( cd "$REPO_ROOT" && python3 "$runner" ); then
+  # Through `make smoke`, which mints the two credentials the runner needs.
+  # Run bare it fails its third stage, and a working install reported itself
+  # broken.
+  if ( cd "$REPO_ROOT" && make smoke ); then
     ok "Pipeline verified: a real event became a retrievable alert."
     return 0
   fi

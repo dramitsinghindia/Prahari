@@ -568,6 +568,17 @@ function Install-Node {
 
 # ─── Step 4: pnpm 8+ via corepack ─────────────────────────────────────────
 
+# Runs a native command with its output discarded; check $LASTEXITCODE after.
+#
+# Windows PowerShell 5.1 turns redirected stderr into a terminating error under
+# $ErrorActionPreference = 'Stop', so `npm ... 2>&1 | Out-Null` ended the
+# install on a deprecation warning from a command that succeeded.
+function Invoke-Quietly {
+    param([Parameter(Mandatory)][scriptblock]$Command)
+    $ErrorActionPreference = 'Continue'
+    & $Command 2>&1 | Out-Null
+}
+
 function Install-Pnpm {
     $major = Get-CommandMajorVersion -Name 'pnpm'
     if ($null -ne $major -and $major -ge 8) {
@@ -581,16 +592,16 @@ function Install-Pnpm {
     # break corepack in different ways.
     Write-Info "Enabling corepack and activating pnpm 8.15.1..."
     $corepackOk = $true
-    & corepack enable 2>&1 | Out-Null
+    Invoke-Quietly { & corepack enable }
     if ($LASTEXITCODE -ne 0) { $corepackOk = $false }
     if ($corepackOk) {
-        & corepack prepare pnpm@8.15.1 --activate 2>&1 | Out-Null
+        Invoke-Quietly { & corepack prepare pnpm@8.15.1 --activate }
         if ($LASTEXITCODE -ne 0) { $corepackOk = $false }
     }
 
     if (-not $corepackOk -or -not (Test-CommandExists pnpm)) {
         Write-Warn "corepack route failed; falling back to: npm install -g pnpm@8.15.1"
-        & npm install -g pnpm@8.15.1 2>&1 | Out-Null
+        Invoke-Quietly { & npm install -g pnpm@8.15.1 }
         if ($LASTEXITCODE -ne 0) {
             Stop-WithError @"
 Could not install pnpm via corepack OR npm.
@@ -714,15 +725,15 @@ function Resolve-Repo {
                 # codes, so check $LASTEXITCODE explicitly. We don't fail
                 # hard on update failure — the user might have local edits
                 # or be offline; we'd rather use what's on disk than abort.
-                & git fetch --quiet origin 2>&1 | Out-Null
+                Invoke-Quietly { & git fetch --quiet origin }
                 if ($LASTEXITCODE -ne 0) {
                     Write-Warn "git fetch failed; using local state."
                 } else {
-                    & git checkout --quiet $Branch 2>&1 | Out-Null
+                    Invoke-Quietly { & git checkout --quiet $Branch }
                     if ($LASTEXITCODE -ne 0) {
                         Write-Warn "git checkout $Branch failed; staying on current branch."
                     } else {
-                        & git pull --ff-only --quiet 2>&1 | Out-Null
+                        Invoke-Quietly { & git pull --ff-only --quiet }
                         if ($LASTEXITCODE -ne 0) {
                             Write-Warn "git pull failed (likely local commits); using local state."
                         }
@@ -1106,7 +1117,7 @@ function Start-Stack {
         Write-Info "  cd $RepoRoot"
         Write-Info '  docker compose up -d'
         Write-Info '  docker compose run --rm -T api python -m app.scripts.bootstrap_admin'
-        Write-Info '  python tests\e2e\golden_pipeline\run_golden_pipeline.py'
+        Write-Info '  python tests\e2e\system_check\run_system_check.py'
         Write-Info 'Or simply re-run this installer without -NoLaunch.'
         return
     }
@@ -1218,6 +1229,14 @@ function Resolve-Python {
     return $null
 }
 
+function Get-MintedToken {
+    param([Parameter(Mandatory)][string]$Script)
+    $mintArgs = @(Get-ComposeArgs) + @('run', '--rm', '-T', 'api', 'python', '-m', "app.scripts.$Script", '--quiet')
+    $token = & docker @mintArgs | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -Last 1
+    if ($LASTEXITCODE -ne 0) { return '' }
+    return "$token".Trim()
+}
+
 function Invoke-SmokeTest {
     if ($NoLaunch) { return }
     Write-Section 'Verifying the pipeline end to end'
@@ -1233,17 +1252,23 @@ function Invoke-SmokeTest {
         Write-Warn 'No Python 3 interpreter on PATH — skipping pipeline verification.'
         Write-Warn 'Install one, then verify manually:'
         Write-Warn '  winget install --id Python.Python.3.12'
-        Write-Warn '  python tests\e2e\golden_pipeline\run_golden_pipeline.py'
+        Write-Warn '  python tests\e2e\system_check\run_system_check.py'
         return
     }
 
     $rc = 1
     Push-Location $RepoRoot
     try {
+        # The runner needs both, and `make smoke` mints them the same way. Held
+        # in this process only, and never printed.
+        $env:PRAHARI_INGEST_TOKEN = Get-MintedToken 'mint_ingest_token'
+        $env:PRAHARI_API_TOKEN    = Get-MintedToken 'mint_api_token'
         $runnerArgs = @($python.Prefix) + @($runner)
         & $python.Exe @runnerArgs
         $rc = $LASTEXITCODE
     } finally {
+        $env:PRAHARI_INGEST_TOKEN = $null
+        $env:PRAHARI_API_TOKEN    = $null
         Pop-Location
     }
 
@@ -1262,7 +1287,7 @@ function Invoke-SmokeTest {
     Write-Err '    docker compose logs fusion'
     Write-Err ''
     Write-Err 'Then re-run the check:'
-    Write-Err "    $($python.Exe) tests\e2e\golden_pipeline\run_golden_pipeline.py"
+    Write-Err "    $($python.Exe) tests\e2e\system_check\run_system_check.py"
     exit 5
 }
 
@@ -1344,8 +1369,8 @@ function Write-SuccessBanner {
     Write-Host "Useful commands (run from $RepoRoot):" -ForegroundColor DarkGray
     Write-Host '  docker compose ps                          # every service and its health'
     Write-Host '  docker compose logs -f --tail=200          # follow logs (add a service name to narrow)'
-    Write-Host '  python tests\e2e\golden_pipeline\run_golden_pipeline.py'
-    Write-Host '                                             # re-run the end-to-end pipeline check'
+    Write-Host '  python tests\e2e\system_check\run_system_check.py'
+    Write-Host '                                             # check the whole running system'
     Write-Host '  docker compose run --rm -T api python -m app.scripts.bootstrap_admin --reset-password'
     Write-Host '                                             # mint a new administrator password'
     Write-Host '  docker compose run --rm -e PRAHARI_ALLOW_SEED=1 api python -m app.scripts.seed_demo'

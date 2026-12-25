@@ -364,3 +364,28 @@ def test_a_powershell_script_with_non_ascii_text_carries_a_bom(rel: str) -> None
     """
     raw = (REPO / rel).read_bytes()
     assert raw.isascii() or raw.startswith(b"\xef\xbb\xbf"), f"{rel} has non-ASCII text and no BOM"
+
+
+def test_both_installers_give_the_pipeline_check_its_credentials() -> None:
+    """Run bare, the check fails its third stage and a working install says it is broken."""
+    recipe = _makefile_recipe("smoke")
+    windows = "\n".join(_code_lines(_read(INSTALL_PS1)))
+    for mint in ("mint_ingest_token", "mint_api_token"):
+        assert mint in recipe
+        assert mint in windows, f"install.ps1 runs the pipeline check without {mint}"
+    unix = [line.strip() for line in (REPO / "install.sh").read_text(encoding="utf-8").splitlines() if not line.strip().startswith("#")]
+    assert any("make smoke )" in line for line in unix), "install.sh must check the pipeline through `make smoke`, which mints them"
+
+
+def test_no_native_command_can_end_the_windows_install_by_warning() -> None:
+    """5.1 makes redirected stderr terminating under `Stop`, so such calls go through a helper."""
+    code = _code_lines(_read(INSTALL_PS1))
+    assert [line for line in code if re.search(r"^\s*& \w+ .*2>&1 \| Out-Null", line) and "docker compose version" not in line] == []
+
+
+def test_every_uninstall_flag_the_docs_name_is_one_the_script_takes() -> None:
+    script = _read(REPO / "uninstall.ps1")
+    known = set(re.findall(r"\[switch\]\$(\w+)", script)) | set(re.findall(r"\[Alias\('(\w+)'\)\]", script))
+    for page in ("apps/docs/docs/installation.md", "docs/QUICK_INSTALL.md"):
+        for flags in re.findall(r"uninstall\.ps1((?: -[A-Z]\w+)+)", (REPO / page).read_text(encoding="utf-8")):
+            assert set(re.findall(r"-(\w+)", flags)) <= known, f"{page}: {flags}"

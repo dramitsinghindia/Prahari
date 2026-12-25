@@ -60,9 +60,9 @@
 
 [CmdletBinding()]
 param(
-    [switch]$RemoveImages,
-    [switch]$RemoveNodeModules,
-    [switch]$RemoveRepo,
+    [Alias('Images')][switch]$RemoveImages,
+    [Alias('NodeModules')][switch]$RemoveNodeModules,
+    [Alias('Repo')][switch]$RemoveRepo,
     [switch]$All,
     [switch]$Yes
 )

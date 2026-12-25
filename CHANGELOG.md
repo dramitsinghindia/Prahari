@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A fresh install no longer ends by reporting itself broken.** Both
+  installers ran the final pipeline check without the credentials it needs, so
+  it failed on a working system. The Windows installer also no longer stops on
+  a harmless warning from `npm` or `git`, and `uninstall.ps1` accepts the
+  `-Images`, `-NodeModules` and `-Repo` flags the docs describe.
+
 - **The Windows installer runs its preflight checks.** `preflight.ps1` had no
   byte-order mark, so Windows PowerShell 5.1 could not parse it and the disk,
   memory and Docker checks were skipped with a warning.
