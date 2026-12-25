@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "prahari-api"
 version = "0.1.0"
-description = "Prahari Core API Service — Open-source AI Security Operations Center"
+description = "Prahari Core API Service — Self-hosted AI Security Operations Center"
 authors = ["Beenu Arora <beenu@cyble.com>"]
 license = "AGPL-3.0-only"
 # No `readme` key: these services are installed with `--no-root` and are not

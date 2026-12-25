@@ -7,62 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
+## [24.6.0] - 2026-12-25
 
-- **The console has a new design.** Navy menu, orange accent, white cards on a
-  pale page, and one set of severity colours everywhere. It now opens in the
-  light theme; the dark one is still a click away. The menu shrinks to icons.
-- **Menu pages are named for what they do and grouped by task.** Familiar names
-  stay; others changed, such as *Purple Team* to *Attack Simulation*. Addresses
-  did not change and search still answers to the old names. The list is in the
-  documentation under *Finding your way around*.
-- **The command palette reaches every page in the menu.** It knew twelve.
-
-### Added
-
-- **A whole-system check that runs on Windows.**
-  `python tests/e2e/system_check/run_system_check.py` checks containers,
-  services, refusals, the golden pipeline, the main API reads and whether the
-  language model triaged the alert. It needs neither `make` nor a shell.
-
-### Removed
-
-- **Links to the original project's hosted service.** The pricing, about,
-  contact, privacy and terms pages described a hosted Prahari at an address that
-  is not Prahari's. The waitlist page is gone and `/waitlist` leads to
-  `/contact`. The deploy scripts now need `DOMAIN` set to a domain you own.
-
-### Fixed
-
-- **The code editor works without internet access.** Threat Hunting, the rule
-  editor and business context fetched it from a public website. The console now
-  serves it.
-- **The benchmark page shows Prahari's own results.** It read another project's.
-
-- **The attack graph no longer collapses into a line.** Every refresh, twice a
-  minute, sent all nodes back to one point and lost the analyst's zoom.
-- **Playbook steps are joined.** The editor drew no lines between steps and none
-  could be dragged, because a step had nowhere to attach one.
-
-- **A fresh install no longer ends by reporting itself broken.** Both
-  installers ran the final pipeline check without the credentials it needs, so
-  it failed on a working system. The Windows installer also no longer stops on
-  a harmless warning from `npm` or `git`, and `uninstall.ps1` accepts the
-  `-Images`, `-NodeModules` and `-Repo` flags the docs describe.
-
-- **The Windows installer runs its preflight checks.** `preflight.ps1` had no
-  byte-order mark, so Windows PowerShell 5.1 could not parse it and the disk,
-  memory and Docker checks were skipped with a warning.
-
-- **Enriching an alert no longer reloads the CA bundle for every internal
-  call.** The read is synchronous and held up every other triage meanwhile.
-- **A Windows checkout keeps LF line endings.** The CRLF default changed every
-  plugin file, so marketplace digests did not match an image built from one.
-
-- **A triage call could wait for ever under load.** Each model call built and
-  discarded its own HTTP client, and the discarded client's late close could
-  stop the event loop watching a connection another call had just opened.
-  Model calls on one event loop now share a client.
+The first release under the name Prahari. Entries from 24.5.0 down describe
+AiSOC, the project it was forked from. Moving an existing AiSOC installation to
+this release has not been tested.
 
 ### Security
 
@@ -78,14 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A per-action parameter cannot switch off certificate checking** for a
   stored PAN-OS or FortiGate connection, matching Splunk and QRadar.
 
-### Security
-
 - **domutils `getFeed()` (GHSA-67qx-9g9r-35qr).** A second domutils advisory
   published on 2026-12-22, patched only in 4.1.0 like the first. The same
   docs-build consumers pin below it and nothing in this tree parses feeds, so
   it is recorded beside the first entry with the same 2027-01-31 expiry.
-
-### Security
 
 - **2026-12-22 advisory wave.** `es-toolkit` (GHSA-mc5p-3gj7-h877, reached by
   the console through recharts) is overridden to the patched 1.53.1+ line and
@@ -94,7 +39,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   test tooling, so it is recorded in `scripts/security_audit_ignores.txt` with
   that basis and a 2027-01-31 expiry.
 
+- **The 2026-12-21 advisory wave against the audit gate** (alerts #299,
+  #300). parse5's root copies in the vulnerable `>=8.0.0 <8.1.1` range move
+  to 8.1.1 by scoped override (integrity verified against the registry's own
+  record; the lone 7.3.0 copy under the legacy cheerio rc chain stays and
+  alert #300 stays open until that chain can move a major). plist
+  (GHSA-rwwr-mcmf-whxp, high) reaches only apps/mobile's Xcode/Expo build
+  tooling through simple-plist@1.3.1, which cannot take the only patched
+  major — suppressed with the same basis and expiry as the tar-8 family,
+  and the Dependabot alert dismissed as tolerable risk with the reason.
+
 ### Added
+
+- **A whole-system check that runs on Windows.**
+  `python tests/e2e/system_check/run_system_check.py` checks containers,
+  services, refusals, the golden pipeline, the main API reads and whether the
+  language model triaged the alert. It needs neither `make` nor a shell.
 
 - **A dated scale report.** Built from the committed performance results and
   held against them in CI, it gives each deployment's highest measured ingest
@@ -105,32 +65,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   workflow takes the reference run on a self-hosted runner labelled
   `aisoc-reference`. API at `/api/v1/performance/scale-report`, MCP tool
   `aisoc_scale_report`, a panel in Settings, Deployment.
-
-### Fixed
-
-- **Three of the six compliance tiles in the console now open.** `pci_dss`
-  and `nist_csf` never resolved because the framework slug normaliser
-  removed hyphens but not underscores, and `dora` had no framework behind
-  it. DORA (Articles 10, 11, 17, 19), NIS2 (Article 21(2)(a) and (b),
-  Article 23), CMMC Level 2 (four practices, one attested from the audit
-  log), ISO/IEC 42001 (A.6.2.6, A.6.2.8, A.8.4) and the EU AI Act
-  (Articles 12, 14, 15, 73) are now frameworks, and a test reads the console's tile ids so a tile
-  added without a framework fails CI.
-- **What fusion learns about an alert is now stored on it.** Fusion fills
-  in indicator matches from the tenant's IOC store (with the feed each came
-  from), external threat-intel hits, asset context, the principal's privilege
-  and the attack story, uses them for confidence, and then wrote the alert
-  row without them: `alerts.enrichment_data` had no writer, so the narrative
-  projection and the entity rail always read `{}`. The sink now writes it.
-- **Shadow AI seen on the network now reaches the AI inventory.** The
-  recorder turned gateway and DNS telemetry (Cisco Umbrella, Netskope and
-  the other network connectors) into AI app sightings with
-  `discovery_source = 'network'`, a value the table's constraint did not
-  allow, so Postgres rejected every one. Each rejection also discarded the
-  sightings queued after it in the same flush. Migration 190 allows the
-  value, and the recorder now writes each row independently.
-
-### Added
 
 - **Purple-team drills aimed at what the tenant is exposed to.** A new
   ranking, `GET /api/v1/exposure/drill-targets`, orders ATT&CK techniques by
@@ -231,6 +165,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The console has a new design.** Navy menu, orange accent, white cards on a
+  pale page, and one set of severity colours everywhere. It now opens in the
+  light theme; the dark one is still a click away. The menu shrinks to icons.
+- **Menu pages are named for what they do and grouped by task.** Familiar names
+  stay; others changed, such as *Purple Team* to *Attack Simulation*. Addresses
+  did not change and search still answers to the old names. The list is in the
+  documentation under *Finding your way around*.
+- **The command palette reaches every page in the menu.** It knew twelve.
+
 - **December npm wave, two lockfile families folded** (supersedes Dependabot
   #2476–#2483). Root pnpm workspace: next 16.5.3, @types/react 19.3.4,
   zustand 5.1.0, recharts 3.11.3, the storybook dev group at 11.0.7 — one
@@ -239,7 +182,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   registry's own record), the OpenTelemetry group at 0.303.0/resources 3.2.0,
   eslint 10.17.0 and typescript-eslint 8.76.0 (dev), lockfileVersion 3
   preserved. Minors and patches only; no engines floor moves.
+
+### Removed
+
+- **Links to the original project's hosted service.** The pricing, about,
+  contact, privacy and terms pages described a hosted Prahari at an address that
+  is not Prahari's. The waitlist page is gone and `/waitlist` leads to
+  `/contact`. The deploy scripts now need `DOMAIN` set to a domain you own.
+
 ### Fixed
+
+- **The code editor works without internet access.** Threat Hunting, the rule
+  editor and business context fetched it from a public website. The console now
+  serves it.
+- **The benchmark page shows Prahari's own results.** It read another project's.
+
+- **The attack graph no longer collapses into a line.** Every refresh, twice a
+  minute, sent all nodes back to one point and lost the analyst's zoom.
+- **Playbook steps are joined.** The editor drew no lines between steps and none
+  could be dragged, because a step had nowhere to attach one.
+
+- **A fresh install no longer ends by reporting itself broken.** Both
+  installers ran the final pipeline check without the credentials it needs, so
+  it failed on a working system. The Windows installer also no longer stops on
+  a harmless warning from `npm` or `git`, and `uninstall.ps1` accepts the
+  `-Images`, `-NodeModules` and `-Repo` flags the docs describe.
+
+- **The Windows installer runs its preflight checks.** `preflight.ps1` had no
+  byte-order mark, so Windows PowerShell 5.1 could not parse it and the disk,
+  memory and Docker checks were skipped with a warning.
+
+- **Enriching an alert no longer reloads the CA bundle for every internal
+  call.** The read is synchronous and held up every other triage meanwhile.
+- **A Windows checkout keeps LF line endings.** The CRLF default changed every
+  plugin file, so marketplace digests did not match an image built from one.
+
+- **A triage call could wait for ever under load.** Each model call built and
+  discarded its own HTTP client, and the discarded client's late close could
+  stop the event loop watching a connection another call had just opened.
+  Model calls on one event loop now share a client.
+
+- **Three of the six compliance tiles in the console now open.** `pci_dss`
+  and `nist_csf` never resolved because the framework slug normaliser
+  removed hyphens but not underscores, and `dora` had no framework behind
+  it. DORA (Articles 10, 11, 17, 19), NIS2 (Article 21(2)(a) and (b),
+  Article 23), CMMC Level 2 (four practices, one attested from the audit
+  log), ISO/IEC 42001 (A.6.2.6, A.6.2.8, A.8.4) and the EU AI Act
+  (Articles 12, 14, 15, 73) are now frameworks, and a test reads the console's tile ids so a tile
+  added without a framework fails CI.
+- **What fusion learns about an alert is now stored on it.** Fusion fills
+  in indicator matches from the tenant's IOC store (with the feed each came
+  from), external threat-intel hits, asset context, the principal's privilege
+  and the attack story, uses them for confidence, and then wrote the alert
+  row without them: `alerts.enrichment_data` had no writer, so the narrative
+  projection and the entity rail always read `{}`. The sink now writes it.
+- **Shadow AI seen on the network now reaches the AI inventory.** The
+  recorder turned gateway and DNS telemetry (Cisco Umbrella, Netskope and
+  the other network connectors) into AI app sightings with
+  `discovery_source = 'network'`, a value the table's constraint did not
+  allow, so Postgres rejected every one. Each rejection also discarded the
+  sightings queued after it in the same flush. Migration 190 allows the
+  value, and the recorder now writes each row independently.
 
 - **Delegated MSSP sessions reach the agents service** (#2485, by
   @vebrako). A delegated session names the child tenant while the user row
@@ -270,18 +273,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   scored against the agent, with token counts and latency as features
   (lifted from `finding.evidence` on the OCSF-only shape) and the
   `status_detail` outcome read as a failure indicator.
-
-### Security
-
-- **The 2026-12-21 advisory wave against the audit gate** (alerts #299,
-  #300). parse5's root copies in the vulnerable `>=8.0.0 <8.1.1` range move
-  to 8.1.1 by scoped override (integrity verified against the registry's own
-  record; the lone 7.3.0 copy under the legacy cheerio rc chain stays and
-  alert #300 stays open until that chain can move a major). plist
-  (GHSA-rwwr-mcmf-whxp, high) reaches only apps/mobile's Xcode/Expo build
-  tooling through simple-plist@1.3.1, which cannot take the only patched
-  major — suppressed with the same basis and expiry as the tar-8 family,
-  and the Dependabot alert dismissed as tolerable risk with the reason.
 
 ## [24.5.0] - 2026-12-19
 

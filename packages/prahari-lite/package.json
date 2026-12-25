@@ -1,7 +1,7 @@
 {
   "name": "@prahari/lite",
   "version": "0.1.0",
-  "description": "Prahari wedge CLI — triage a batch of security alerts to verdicts in under 60 seconds, offline and deterministic. Part of the open-source Prahari project.",
+  "description": "Prahari wedge CLI — triage a batch of security alerts to verdicts in under 60 seconds, offline and deterministic. Part of the self-hosted Prahari project.",
   "keywords": [
     "soc",
     "security",
