@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { CONNECTOR_COUNT } from '@/data/connectorCount';
 // Site-wide nav + footer are rendered by `(marketing)/layout.tsx` so this
 // page is content-only. See ISSUE-006 shell unification (2026-06-29).

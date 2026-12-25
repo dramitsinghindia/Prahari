@@ -11,7 +11,7 @@
 import Editor, { loader } from '@monaco-editor/react';
 
 /** In the path so the files can be cached for good. Matches package.json. */
-export const MONACO_VERSION = '0.55.1';
+export const MONACO_VERSION = '0.58.0';
 
 loader.config({ paths: { vs: `/monaco/${MONACO_VERSION}/vs` } });
 

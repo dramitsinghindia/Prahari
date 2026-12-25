@@ -27,6 +27,9 @@ describe('CodeEditor', () => {
     execFileSync('node', ['scripts/copy-monaco.mjs'], { cwd: WEB });
     const vs = `/monaco/${MONACO_VERSION}/vs`;
     expect(config).toHaveBeenCalledWith({ paths: { vs } });
-    expect(existsSync(join(WEB, 'public', vs, 'loader.js'))).toBe(true);
+    // One missing file here and every editor stays on "Loading...".
+    const needed = readdirSync(join(WEB, 'node_modules/monaco-editor/min/vs')).filter((f) => !f.startsWith('nls.messages.'));
+    expect(needed).toContain('loader.js');
+    expect(needed.filter((file) => !existsSync(join(WEB, 'public', vs, file)))).toEqual([]);
   });
 });

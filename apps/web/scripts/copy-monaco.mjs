@@ -12,23 +12,26 @@
  * TypeScript, CSS and HTML services, for languages no editor here offers.
  */
 import { cpSync, existsSync, readFileSync, rmSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PACKAGE = join(WEB, 'node_modules/monaco-editor');
 const OUT = join(WEB, 'public/monaco');
-const SKIP = /^(nls\.messages\.|(ts|css|html)\.worker-)/;
+// The services are under assets/. The small files of the same name beside the
+// editor are what start them, and the editor does not load without those.
+const SKIP = /^(nls\.messages\.|assets[\\/](ts|css|html)\.worker-)/;
+const FROM = join(PACKAGE, 'min/vs');
 
 const { version } = JSON.parse(readFileSync(join(PACKAGE, 'package.json'), 'utf8'));
 const target = join(OUT, version);
 
 if (existsSync(join(target, 'LICENSE'))) process.exit(0);
 rmSync(OUT, { recursive: true, force: true });
-cpSync(join(PACKAGE, 'min/vs'), join(target, 'vs'), {
+cpSync(FROM, join(target, 'vs'), {
   recursive: true,
   dereference: true,
-  filter: (source) => !SKIP.test(basename(source)),
+  filter: (source) => !SKIP.test(relative(FROM, source)),
 });
 cpSync(join(PACKAGE, 'ThirdPartyNotices.txt'), join(target, 'ThirdPartyNotices.txt'));
 // Last, so an interrupted copy is not mistaken for a finished one.
