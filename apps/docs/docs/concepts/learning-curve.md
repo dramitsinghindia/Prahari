@@ -11,7 +11,7 @@ remembered for similar alerts, and a reason that several analysts give
 becomes a context statement the agent reads on later alerts. The learning
 curve shows whether that is working for your tenant.
 
-It is on **SOC Insights**, and from the API at
+It is on **Performance Trends**, and from the API at
 `GET /api/v1/feedback/learning-curve?months=6` (permission `alerts:read`).
 
 ## Per month

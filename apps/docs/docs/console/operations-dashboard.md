@@ -1,10 +1,10 @@
 ---
 sidebar_position: 7
-title: SOC operations dashboard
+title: System Health
 description: Whether the detection pipeline is working, independent of whether it is finding anything — connector staleness, rejected events, alert posture, detection coverage, agent spend and pending response actions.
 ---
 
-# SOC operations dashboard
+# System Health
 
 `/dashboard` answers *what is happening in the estate*. `/dashboards/operations` answers a different question: **is the machine that tells me what is happening actually working?**
 

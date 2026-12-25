@@ -74,7 +74,7 @@ The window is part of the cache key, which is the half that is easy to miss:
 passing the period to the fetcher alone is not enough, because SWR serves one
 entry per key and a constant key means every window shares one cached answer.
 
-The SOC Insights page has no 1-hour window, so a global `1h` is clamped to
+The Performance Trends page has no 1-hour window, so a global `1h` is clamped to
 `24h` **and the clamp is shown**. Rendering a day of data under a header
 reading "1h" would be a quietly wrong number, which is worse than a note
 saying what happened.

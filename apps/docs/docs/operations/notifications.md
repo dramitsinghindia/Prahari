@@ -125,16 +125,16 @@ previous responder subscriptions remain compatible.
 
 ### Settings previews
 
-These browser captures use a labelled local test session with a synthetic
-account and simulated browser notification, service-worker and push APIs.
+Both were taken from a local test deployment. No notification had been enabled
+on either device.
 
 **Desktop console**
 
-![Desktop notification settings in a local test session](/img/console/notifications-settings.png)
+![Notification settings in the console](/img/console/notifications-settings.png)
 
 **Responder PWA**
 
-![Responder notification settings in a local test session](/img/console/responder-notifications.png)
+![Notification settings in the responder app](/img/console/responder-notifications.png)
 
 If push delivery returns `404` or `410` (subscription expired or removed by the browser), the realtime service evicts the subscription from Redis automatically — the next `/subscribe` call from the PWA replaces it.
 

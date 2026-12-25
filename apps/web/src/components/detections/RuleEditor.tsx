@@ -494,7 +494,7 @@ export function RuleEditor({ mode, ruleId }: RuleEditorProps) {
           >
             ← Detection rules
           </Link>
-          <span className="text-gray-700">/</span>
+          <span className="text-gray-500">/</span>
           <h1 className="truncate text-xl font-semibold text-gray-100">
             {mode === 'create' ? 'New rule' : (data?.name ?? 'Editing…')}
           </h1>

@@ -39,6 +39,7 @@ import {
   ReactFlow,
   Background,
   Controls,
+  Handle,
   MiniMap,
   useNodesState,
   useEdgesState,
@@ -49,6 +50,7 @@ import {
   type OnSelectionChangeParams,
   BackgroundVariant,
   MarkerType,
+  Position,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import type { PlaybookStep } from './types';
@@ -86,6 +88,9 @@ function StepNode({ data }: { data: StepNodeData }) {
         transition: 'all 0.15s ease',
       }}
     >
+      {/* Where lines attach. Without these none is drawn or can be dragged. */}
+      <Handle type="target" position={Position.Top} />
+      <Handle type="source" position={Position.Bottom} />
       <div className="flex items-center gap-2 mb-1">
         <span style={{ fontSize: 16 }}>{meta.icon}</span>
         <span
@@ -475,6 +480,7 @@ export function PlaybookFlowCanvas({
           </div>
         )}
       <ReactFlow
+        colorMode="dark"
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
@@ -496,6 +502,7 @@ export function PlaybookFlowCanvas({
         proOptions={{ hideAttribution: true }}
       >
         <Background
+          bgColor="transparent"
           variant={BackgroundVariant.Dots}
           gap={20}
           size={1}

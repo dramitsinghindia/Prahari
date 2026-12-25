@@ -22,6 +22,7 @@ import cytoscape, {
   type NodeSingular,
 } from 'cytoscape';
 import fcose from 'cytoscape-fcose';
+import { syncElements } from './syncElements';
 import { clsx } from 'clsx';
 import {
   graphApi,
@@ -281,6 +282,8 @@ function fcoseLayout(animate: boolean, randomize: boolean): cytoscape.LayoutOpti
     animate,
     animationDuration: 600,
     randomize,
+    // Frame the first drawing. After that the view is the analyst's.
+    fit: randomize,
     nodeRepulsion: 8000,
     idealEdgeLength: 90,
     gravity: 0.25,
@@ -444,11 +447,7 @@ function GraphCanvas({ graph, onSelect }: GraphCanvasProps) {
     }
     const cy = cyRef.current;
     if (!cy) return;
-    cy.batch(() => {
-      cy.elements().remove();
-      cy.add(buildElements(graph));
-    });
-    cy.layout(fcoseLayout(!reducedMotion, false)).run();
+    if (syncElements(cy, buildElements(graph))) cy.layout(fcoseLayout(!reducedMotion, false)).run();
   }, [graph, reducedMotion]);
 
   return <div ref={containerRef} className="h-full w-full" />;

@@ -289,12 +289,11 @@ Separately and in CORE,
 polls the CISA Known Exploited Vulnerabilities catalogue — public, keyless,
 authoritative — into Qdrant, which is what the console's Threat Intelligence
 page reads. It is the only externally-sourced real data a fresh install has:
-1,814 indicators were in the store at the 2026-12-04 capture, collected within a poll interval of `make up` on the stack
-these captures came from.
+1,867 indicators were in the store at the 2026-12-25 capture.
 
-![1,814 real CISA KEV indicators, fetched live from the public catalogue](/img/console/threat-intel-kev.png)
+![1,867 real CISA KEV indicators, fetched live from the public catalogue](/img/console/threat-intel-kev.png)
 
-Note what the counters say. **1,814** is the store's count; **100** is the page
+Note what the counters say. **1,867** is the store's count; **100** is the page
 being displayed; and the two cards beneath are explicitly *of shown*. A page
 that reports its own length as the size of the corpus is a small lie that gets
 believed, so the page does not.
@@ -320,11 +319,12 @@ Fusion also writes, at fuse time and without an LLM:
 - a **confidence** score, 0–100 with a `low | medium | high` band ([`confidence.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/confidence.py)), which is independent of severity;
 - **provenance** ([`provenance.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/provenance.py)) so the alert can say which connector fed it.
 
-The queue below is the output of exactly this path on a CORE stack — twelve
-alerts, each attributed to the connector whose profile normalized it, produced
-from telemetry pushed through the ingest API above.
+The queue below is the output of exactly this path: eleven alerts, each
+attributed to the vendor whose profile normalized it, produced from twelve
+authored test events pushed through the ingest API above. The events describe
+no real intrusion.
 
-![The alerts queue on a live CORE stack](/img/console/alerts-queue.png)
+![The alerts queue over eleven alerts from authored test events](/img/console/alerts-queue.png)
 
 ## 7 · The alert is written, and announced
 
@@ -398,7 +398,7 @@ funded key, so per-model figures read *not measured* rather than zero. The
 local path is measured; the hosted path is configured and untested. Treat those
 as the different claims they are.
 
-Here is one of the 7, as the console renders it — the verdict, the confidence,
+Here is one verdict, from a local model, as the console renders it — the verdict, the confidence,
 the groundedness (*not assessed*, because this run did not score it), and the
 model's own rationale reproduced verbatim so a reader can tell which path
 answered:
@@ -549,12 +549,12 @@ completeness on shared infrastructure nodes such as public IPs.
 
 ## When a step has nothing to show
 
-An honest empty state is part of this architecture, not a gap in it. The SOC
-operations dashboard is driven entirely by live API responses, and on a tenant
+An honest empty state is part of this architecture, not a gap in it. The System
+Health page is driven entirely by live API responses, and on a tenant
 with no connectors it says exactly that rather than rendering a placeholder
 chart:
 
-![SOC operations on a tenant with nothing connected](/img/console/soc-operations.png)
+![System Health on a tenant with no connector configured](/img/console/soc-operations.png)
 
 The same rule holds for failures. With Neo4j absent — it is a `full`-profile
 store — `/graph` reports `API 503 … /api/v1/graph` instead of drawing a graph

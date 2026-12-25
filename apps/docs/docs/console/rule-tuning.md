@@ -1,10 +1,10 @@
 ---
 sidebar_position: 2
-title: Detection Tuning workbench
+title: Noisy Rules
 description: The /detection/tuning workbench — an opinionated, single-page console for triaging noisy detection rules with API-driven suggestions, scored mechanical actions, and per-rule auto-tune opt-in.
 ---
 
-# Detection Tuning workbench
+# Noisy Rules
 
 `/detection/tuning` is the page a detection engineer or SOC lead opens when alert volume is climbing and they need to know *which rules are spending the queue's attention*. It replaces the old static `/noise-tuning` prototype with a live, API-backed workbench: every row is projected from real `DetectionRule` state (false-positive rate, total hits, confidence, last-triggered time, status), classified into one of six suggestion lanes, and surfaced with a one-click mechanical action that mutates the rule and writes an audit log entry.
 
@@ -14,7 +14,7 @@ This page documents the projection heuristics, the action set, the API surface, 
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│  Detection Tuning                              Updated 10:14:02  [Refresh]│
+│  Noisy Rules                                   Updated 10:14:02  [Refresh]│
 │  ──────────────────────────────────────────────────────────────────────  │
 │  [Total 87]  [Actionable 14]  [Healthy 73]  [Auto-tune 6]                │
 │  [Disable 3] [Add suppression 5] [Raise threshold 4] [Tune confidence 2] │

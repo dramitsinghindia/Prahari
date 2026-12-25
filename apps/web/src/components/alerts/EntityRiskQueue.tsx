@@ -366,9 +366,9 @@ function EntityRow({
           <span className="text-xs text-gray-500">
             {record.alert_count} alert{record.alert_count === 1 ? '' : 's'}
           </span>
-          <span className="text-gray-700">·</span>
+          <span className="text-gray-500">·</span>
           <SeverityHistogram histogram={record.severity_histogram} />
-          <span className="text-gray-700">·</span>
+          <span className="text-gray-500">·</span>
           <span className="text-xs text-gray-500" suppressHydrationWarning>
             {t('alerts.lastSeen')}{' '}
             {formatDistanceToNow(new Date(record.last_seen), {
@@ -588,11 +588,11 @@ function EntityDetailDrawer({
                       </div>
                       <div className="flex items-center gap-2 mt-0.5 text-[11px] text-gray-500">
                         {c.source && <span>{c.source}</span>}
-                        {c.source && <span className="text-gray-700">·</span>}
+                        {c.source && <span className="text-gray-500">·</span>}
                         {c.host && (
                           <>
                             <span className="truncate font-mono text-gray-400">{c.host}</span>
-                            <span className="text-gray-700">·</span>
+                            <span className="text-gray-500">·</span>
                           </>
                         )}
                         <span suppressHydrationWarning>

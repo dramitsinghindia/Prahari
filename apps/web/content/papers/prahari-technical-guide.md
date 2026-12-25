@@ -212,9 +212,10 @@ Open `http://localhost:3000`. Sign in with the administrator `make up`
 created — the password was printed once during install, and
 `make bootstrap ARGS=--reset-password` mints a new one if you lost it.
 
-![The Prahari dashboard on a fresh CORE install](apps/web/public/screenshots/dashboard.png)
+![The Prahari dashboard](apps/web/public/screenshots/dashboard.png)
 
-*The operations funnel over real counts on a fresh install. Note `MTTR` reads
+*What is waiting, most severe first, over eleven alerts produced from authored
+test events. A fresh install shows the same page empty. Note `MTTR` reads
 **not measured · no cases closed** rather than `0` — an average over zero rows
 is not zero, and publishing it as zero would claim instant resolution.*
 
@@ -450,9 +451,9 @@ useful head start", not "a finished migration".
 
 ![The alert queue](apps/web/public/screenshots/alerts-queue.png)
 
-*Five alerts the pipeline produced from pushed telemetry, each attributed to
-the connector that fed it — here `prahari_sample`, the labelled synthetic set the
-setup wizard pushes through the same ingest endpoint a real connector uses.*
+*Eleven alerts the pipeline produced from twelve authored test events, each
+attributed to the vendor whose format it arrived in. The events went through the
+same ingest endpoint a real connector uses; none describes a real intrusion.*
 
 Alerts are ordered by a priority score: severity multiplied by asset
 criticality, identity privilege and known-exploited-vulnerability exposure.
@@ -470,9 +471,9 @@ surprises you.
 
 *The Entities tab rolls every alert up to the entity it touched — a user, a
 host, an IP — and scores that entity over a decaying window, so the thing that
-appears in five alerts rises above five unrelated single alerts. New in
-v23.5.0, each row now names the hosts the entity was **seen on**: `j.doe` on
-`WS-FINANCE-04`, `sso-gateway-01` carrying four alerts of its own. The host set
+appears in five alerts rises above five unrelated single alerts. Each
+row names the hosts the entity was **seen on**: here `r.mehta` on
+`WIN-FIN-04`. The host set
 is bounded and least-recently-seen-evicted, computed by fusion rather than
 guessed at the display layer, and it is the difference between "this account is
 risky" and "this account is risky, and here is where to go look."*
@@ -481,10 +482,10 @@ risky" and "this account is risky, and here is where to go look."*
 
 ![The investigation rail](apps/web/public/screenshots/investigation-rail.png)
 
-*The rail's Story view. Note the progression line: "no ATT&CK tactic is
-mapped … that is a gap in the detection's metadata rather than a statement
-about the activity." The product distinguishes what it does not know from what
-is not there.*
+*The rail's Story view. Note the progression line: "One stage observed. This is
+a single-stage detection, not a chain — nothing has been inferred about what
+came before or after." The product distinguishes what it does not know from
+what is not there.*
 
 ### One chronology for an incident
 
@@ -520,8 +521,8 @@ what was observed rather than a confirmed account of what caused what.
 
 ![A real local-model triage verdict](apps/web/public/screenshots/ai-triage-verdict.png)
 
-*A verdict from the bundled local `llama3.2:3b-instruct-q4_K_M`: true
-positive, confidence 80/100, groundedness **not assessed**, and the model's
+*A verdict from a local model, `qwen3:4b-instruct-2507-q4_K_M`: true
+positive, confidence 95/100, groundedness **not assessed**, and the model's
 own rationale verbatim. No hosted provider was configured.*
 
 What the agent does and does not do:
@@ -591,7 +592,7 @@ attribute to a credential precisely because it is silent.
 
 ![The CISA KEV catalogue](apps/web/public/screenshots/threat-intel-kev.png)
 
-*1,814 real Known Exploited Vulnerabilities indicators, fetched live from the public
+*1,867 real Known Exploited Vulnerabilities indicators, fetched live from the public
 CISA catalogue at capture time. Not synthetic, not ours, unmodified — and the
 page distinguishes the catalogue size from the hundred rows it is showing.*
 
@@ -608,11 +609,9 @@ Hunting needs the `full` profile, because it reads the ClickHouse lake.
 
 ![The entity graph](apps/web/public/screenshots/attack-graph.png)
 
-*The graph over real ingested telemetry, with Neo4j running — a genuine
-v23.5.0 capture under `make up-full`, the profile that starts Neo4j and the
-ingest graph writer. Users, hosts, IPs and network paths built from the sample
-events as they flowed through ingest, colour-coded by type and refreshing as
-new events arrive. Nothing here was drawn by hand.*
+*The graph with Neo4j running, as it is under `make up-full`. Users, hosts,
+detections and network paths, written by the ingest service from the authored test
+events as they arrived. Nothing here was drawn by hand.*
 
 ![The same page in CORE](apps/web/public/screenshots/attack-graph-core-degraded.png)
 
@@ -672,18 +671,17 @@ reopened four times is a different conversation from one reopened once.
 
 ### Cases and their relationships
 
-![A real caseload](apps/web/public/screenshots/cases.png)
+![The case list](apps/web/public/screenshots/cases.png)
 
-*Four cases created from their alerts through the console's own escalate flow —
-two open, two closed — counted by status rather than lumped into one total.*
+*Three cases opened over the alerts above, none yet assigned, counted by status
+rather than lumped into one total.*
 
 ![Related cases sharing an alert](apps/web/public/screenshots/case-related-cases.png)
 
-*New in v23.5.0: the case Overview surfaces sibling investigations that share
+*The case Overview surfaces sibling investigations that share
 an alert or an exact observable, ranked by shared alerts then observables, so
 two analysts working the same intrusion from different entry points can see
-each other's work. The relationship here is real — the two cases genuinely
-share one linked alert — not a seeded example.*
+each other's work. The two cases here share one linked alert.*
 
 ### Honest empty states
 
@@ -918,7 +916,7 @@ console's navigation and from the REST API; none requires configuration
 beyond what its own tab asks for, and each renders an honest empty state
 until its data source exists.
 
-**SIEM content and tuning** (*Detection Tuning* in the sidebar;
+**SIEM content and tuning** (*Noisy Rules* in the menu;
 `/api/v1/siem-content/*`). A read-only, versioned inventory of the
 detection content on your own Splunk or Elastic SIEM, refreshed on a
 schedule or on demand. Every rule row carries a SHA-256 over its

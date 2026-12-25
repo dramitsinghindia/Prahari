@@ -465,7 +465,7 @@ export function AlertRow({
           <span className="text-xs text-gray-600">{alert.source}</span>
           {alert.assignee && (
             <>
-              <span className="text-gray-700">·</span>
+              <span className="text-gray-500">·</span>
               {/* The row shows a bare email with nothing saying what it
                   is. Labelling it for assistive tech costs no pixels. */}
               <span className="text-xs text-gray-600" title={t('alerts.assignee')}>

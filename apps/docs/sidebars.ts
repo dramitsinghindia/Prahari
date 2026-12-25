@@ -62,6 +62,7 @@ const sidebars: SidebarsConfig = {
       type: "category",
       label: "Console",
       items: [
+        "console/navigation",
         "console/getting-started",
         "console/funnel-kpis",
         "console/queue",

@@ -755,7 +755,7 @@ function AnalystOverridePanel({
               >
                 all
               </button>
-              <span className="text-gray-700">·</span>
+              <span className="text-gray-500">·</span>
               <button
                 type="button"
                 onClick={clearAll}

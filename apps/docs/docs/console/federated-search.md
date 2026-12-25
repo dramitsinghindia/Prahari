@@ -1,10 +1,10 @@
 ---
 sidebar_position: 6
-title: Federated search across your SIEMs
+title: Search Your SIEMs
 description: Query Splunk, Microsoft Sentinel, Elastic and QRadar with one search from the Prahari console, using your own stored credentials, and read a separate verdict for each backend.
 ---
 
-# Federated search across your SIEMs
+# Search Your SIEMs
 
 Most SOCs run more than one place to search. An identity question lives in one system, endpoint telemetry in another, cloud audit logs in a third, and the answer to "where else did this account appear in the last hour" is spread across all of them. The usual cost is a tab per tool and a manual reconciliation at the end.
 

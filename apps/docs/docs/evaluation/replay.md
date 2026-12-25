@@ -16,7 +16,7 @@ triage compare with what your analysts already decided, on your data?**
 :::note What exists today
 Everything on this page is in the tree and reachable: the history readers, the
 replay runner, the scoring report, the `prahari replay` command, the API job and
-the **Evaluate on your history** console page. Nothing here describes a
+the **AI Accuracy Check** page in the console. Nothing here describes a
 capability that does not exist.
 :::
 
@@ -245,7 +245,7 @@ two of them would get one of them.
 
 ### The console
 
-**Evaluate on your history**, in the left-hand navigation. Pick a connected
+**AI Accuracy Check**, under **Detection** in the menu. Pick a connected
 source and a window, and the page shows the report when the run finishes.
 
 Two things about how it presents a result are deliberate.

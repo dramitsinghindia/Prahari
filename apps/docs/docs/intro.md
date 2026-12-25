@@ -17,7 +17,7 @@ The console is now a workbench, not a list of pages. Seven PRs in the
 tenant switcher + role badge in the topbar, a five-tier severity ladder
 with **`critical`** restored end-to-end, the [Investigation Rail](./console/investigation-rail)
 on `/alerts` (PR-4), a server-anchored
-[Investigation Queue workbench](./console/queue) (PR-5), a
+[Work Queue](./console/queue) (PR-5), a
 [Rule Tuning workbench](./console/rule-tuning) (PR-6),
 [operations funnel + pipeline-health KPIs](./console/funnel-kpis) (PR-7),
 and a [zero-prerequisite installer](./installation) (PR-8) that bootstraps
@@ -127,7 +127,7 @@ See the full [Architecture](./architecture) page for the detailed service map an
 ### Console workbenches (v1.5)
 
 - [Investigation Rail](./console/investigation-rail) — `/alerts` two-pane workbench (PR-4)
-- [Investigation Queue](./console/queue) — `/queue` workbench with atomic claim semantics (PR-5)
+- [Work Queue](./console/queue) — `/queue` workbench with atomic claim semantics (PR-5)
 - [Rule Tuning](./console/rule-tuning) — `/detection/tuning` workbench (PR-6)
 - [Funnel KPIs & pipeline health](./console/funnel-kpis) — operations funnel + pipeline health (PR-7)
 

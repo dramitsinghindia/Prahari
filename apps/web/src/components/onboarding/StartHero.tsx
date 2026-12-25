@@ -231,10 +231,8 @@ export function StartHero() {
  * This card used to link `/demo.mp4`, a text placeholder, under the label
  * "Coming v8.0" — a 404 wearing a promise that went stale three majors
  * before anyone noticed, on a surface the "no dead controls" rule covers.
- * It now points at the recording that exists: the deployment walkthrough at
- * `/demo/demo.mp4`, described in `apps/web/public/demo/README.md`. The copy
- * describes that recording rather than the four-case product tour, which is
- * still unrecorded (brief in `apps/web/public/.demo-mp4-placeholder`).
+ * It now points at the recording that exists: the product tour at
+ * `/demo/demo.mp4`, described in `apps/web/public/demo/README.md`.
  *
  * Why an `<a>` rather than an inline `<video>`? It keeps the bundle free of
  * media controls, autoplay mute-gating and caption plumbing on a card that
@@ -245,7 +243,7 @@ export function StartHero() {
 function DemoScreencast() {
   return (
     <aside
-      aria-label="Prahari deployment walkthrough"
+      aria-label="Prahari product tour"
       className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
     >
       <a
@@ -259,7 +257,7 @@ function DemoScreencast() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/demo/demo-poster.png"
-            alt="A frame from the walkthrough: make up finishing, reporting every service healthy and printing the address to sign in at"
+            alt="The last frame of the tour: the dashboard, with the alerts that need attention listed most severe first"
             width={1280}
             height={720}
             className="block h-auto w-full"
@@ -270,19 +268,17 @@ function DemoScreencast() {
 
         <span className="flex flex-1 flex-col gap-1">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-brand-300">
-            <span aria-hidden="true">▶</span> Watch the walkthrough
+            <span aria-hidden="true">▶</span> Watch the tour
             <span className="ml-2 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-gray-300">
-              2 min 57 s
+              1 min 30 s
             </span>
           </span>
           <span className="text-base font-semibold text-white">
-            One host, install to AI verdict
+            From an alert to an AI verdict
           </span>
           <span className="text-xs leading-relaxed text-gray-400">
-            <span className="font-mono">make up</span> against the published images,
-            real CISA KEV data, one event pushed through to an alert and a triage
-            verdict with its token count. Nothing seeded; terminal waits shortened
-            and labelled.
+            The real console over authored test events: the queue, one alert opened, the
+            local model&rsquo;s verdict on it, and the live CISA KEV catalogue. No cuts.
           </span>
         </span>
       </a>

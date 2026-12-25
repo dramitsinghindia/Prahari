@@ -551,7 +551,7 @@ export function PlaybookEditor({ playbookId }: PlaybookEditorProps) {
                 );
               })}
               {playbook.steps.length === 0 && (
-                <div className="text-gray-700 text-xs italic">No steps yet</div>
+                <div className="text-gray-500 text-xs italic">No steps yet</div>
               )}
             </div>
           </div>
@@ -560,7 +560,7 @@ export function PlaybookEditor({ playbookId }: PlaybookEditorProps) {
         {/* Canvas */}
         <div className="flex-1 min-w-0 relative">
           {playbook.steps.length === 0 ? (
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-700">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-500">
               <div className="text-lg font-medium text-gray-500">
                 Empty playbook
               </div>

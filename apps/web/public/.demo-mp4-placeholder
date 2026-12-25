@@ -1,8 +1,7 @@
 This slot is for a *second*, different video and is still empty.
 
-What now EXISTS is the deployment walkthrough at `demo/demo.mp4` — install to
-AI verdict on one host, 2 min 57 s. It is what `StartHero.tsx` links and what
-the README embeds a preview of. See `demo/README.md` for what is real in it.
+What now EXISTS is the 90-second tour at `demo/demo.mp4`, over a real pipeline.
+It is what `StartHero.tsx` links. See `demo/README.md` for what is real in it.
 
 What does NOT exist is the product tour this file was originally written for:
 a short pass over the four seeded demo cases. Its brief, unchanged:
@@ -15,7 +14,7 @@ a short pass over the four seeded demo cases. Its brief, unchanged:
 * H.264 / 1280x720 / <= 8 MB, so the asset stays inside GitHub's 100 MB
   per-file ceiling and inside the CDN's free egress.
 * That tour is of SEEDED SYNTHETIC data and must say so on screen. The
-  deployment walkthrough deliberately uses none.
+  90-second tour deliberately uses none.
 
 If you record it, land it at `demo/tour.mp4` rather than here, next to the
     20|walkthrough, and add a row to `demo/README.md`.

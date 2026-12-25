@@ -8,54 +8,34 @@ onboarding hero link to the paths below; treat them as a stable contract.
 |---|---|---|
 | `demo.mp4` | The 90-second product tour — 1 min 30 s, 1920×1080, H.264, no audio | ~2.7 MB |
 | `hero.gif` | README preview loop, 10 s, 720px wide, cut from the Investigation Rail shot | ~1.4 MB |
-| `demo-poster.png` | 1920×1080 still of the operations dashboard, used as a thumbnail | ~0.3 MB |
+| `demo-poster.png` | 1920×1080 still of the dashboard, used as a thumbnail | ~0.3 MB |
 
 ## What the recording shows, and what is real in it
 
-The console of a live full-pipeline deployment, captured on **2026-12-04**
-against `ghcr.io` `latest` images built the same day (console footer
-`v24.1.0`): sign-in through the real login form, the alert queue the pipeline
-produced, the Investigation Rail opening on a critical alert, a local-model
-triage verdict rendered verbatim, the risk-based entity queue the fusion
-service scored in-stream, the two cases created through the console's own
-case-creation flow, the live CISA KEV catalogue (1,814 indicators at capture
-time), and the operations dashboard as the closing frame.
+The console of this tree (`v24.5.0`), built for production and recorded on
+**2026-12-25** at real speed with no cuts: sign-in through the real login form,
+the alert queue, the Investigation Rail opening on a critical alert, that
+alert's own page with the local model's verdict, the entity queue fusion scored,
+three cases, the live CISA KEV catalogue (1,867 indicators), and the dashboard
+as the closing frame.
 
-Demo mode was off and nothing was seeded into the database. The five security
-events are the labelled `prahari_sample` set, pushed through
-`POST /api/v1/onboarding/sample-data` — the setup wizard's **Load sample
-data**, the same documented ingest endpoint a real connector uses — and
-everything downstream of them (detection, fusion, entity-risk scoring,
-triage) is the running services' own work, at real speed with no cuts.
-
-**The triage verdicts in this recording are real local-model output.** Four
-of the five alerts were triaged live by the bundled
-`llama3.2:3b-instruct-q4_K_M` through the LiteLLM gateway — measured
-1,039–1,201 prompt / 89–119 completion tokens per call, 191–218 s per triage
-on the shared, heavily loaded capture host (the same model has measured ~25 s
-on an otherwise idle CPU) — persisted to the ledger before recording started.
-The fifth alert carries the deterministic fallback, and the rail renders each
-verdict verbatim precisely so a reader can tell which path answered. No
-hosted provider was configured and none has ever been exercised here.
-
-This recording replaced the v23.5.0 *deployment walkthrough* (terminal
-install + console, 2 min 1 s) when the screencast pipeline was repaired for
-issue #2172 — the previous recorder walked a retired `/dashboard/*` route
-layout and filmed ninety seconds of 404 page. The written form of the
-deployment story lives in
-[`apps/docs/docs/deployment/walkthrough.mdx`](../../../docs/docs/deployment/walkthrough.mdx),
-which stands on its own.
+It is the same deployment, on the same day, as the still captures. What was real
+in it and what was authored is set out once, in
+[`../screenshots/README.md`](../screenshots/README.md): the services, the KEV
+entries and the AI verdicts are real; the twelve security events and the three
+cases were written for the purpose. Demo mode was off and no alert was inserted
+into the database.
 
 ## How it was produced
 
 - **Recorder** — `apps/web/e2e/demo/screencast.spec.ts` (Playwright, Chromium,
   1920×1080, video on), following
   [`docs/demo/SCREENCAST_SHOTLIST.md`](../../../../docs/demo/SCREENCAST_SHOTLIST.md)
-  shot for shot, signed in as a capture-only administrator created for the
-  session and removed afterwards. The password never appears on screen — the
+  shot for shot, signed in as an administrator that exists only on the
+  throwaway capture deployment. The password never appears on screen — the
   form masks it.
 - **Transcode** — `ffmpeg`: H.264/AAC `demo.mp4` (crf 22, faststart), and
-  `hero.gif` cut from the Investigation Rail shot (window 26 s +10 s,
+  `hero.gif` cut from the Investigation Rail shot (window 16 s +10 s,
   palettegen, 720 px, 15 fps).
 - **Verification** — frames were extracted from both the webm and the
   rendered gif and inspected before committing; the gif's window was chosen

@@ -516,7 +516,7 @@ function PlaybookRow({
     <div
       className={clsx(
         'bg-gray-900/60 border rounded-xl px-5 py-4 flex items-center gap-4 transition-colors',
-        playbook.enabled ? 'border-gray-800 hover:border-gray-700' : 'border-gray-800/40 opacity-70',
+        playbook.enabled ? 'border-gray-800 hover:border-gray-700' : 'border-gray-800 border-dashed',
       )}
     >
       <EnabledToggle playbook={playbook} />
@@ -560,7 +560,7 @@ function PlaybookRow({
         {playbook.description && (
           <p className="text-sm text-gray-500 mt-0.5 line-clamp-2">{playbook.description}</p>
         )}
-        <div className="flex items-center gap-3 mt-1 text-xs text-gray-700">
+        <div className="flex items-center gap-3 mt-1 text-xs text-gray-500">
           <span>{playbook.steps.length} steps</span>
           <span>v{playbook.version}</span>
           {playbook.author && <span>by {playbook.author}</span>}
@@ -571,14 +571,14 @@ function PlaybookRow({
             {tactics.slice(0, 3).map((t) => (
               <span
                 key={t}
-                className="text-[9px] px-1.5 py-0.5 rounded border border-red-900/60 bg-red-950/40 text-red-400"
+                className="text-[9px] px-1.5 py-0.5 rounded border border-red-900/60 bg-red-950/40 text-red-300"
                 title={`MITRE tactic: ${t}`}
               >
                 {t}
               </span>
             ))}
             {tactics.length > 3 && (
-              <span className="text-[9px] text-gray-600">+{tactics.length - 3} more</span>
+              <span className="text-[9px] text-gray-500">+{tactics.length - 3} more</span>
             )}
             {sevs.map((s) => (
               <span
@@ -592,14 +592,14 @@ function PlaybookRow({
             {integrations.slice(0, 2).map((i) => (
               <span
                 key={i}
-                className="text-[9px] px-1.5 py-0.5 rounded border border-teal-900/60 bg-teal-950/40 text-teal-400"
+                className="text-[9px] px-1.5 py-0.5 rounded border border-teal-900/60 bg-teal-950/40 text-teal-300"
                 title={`Integration: ${i}`}
               >
                 {i}
               </span>
             ))}
             {integrations.length > 2 && (
-              <span className="text-[9px] text-gray-600">+{integrations.length - 2} integrations</span>
+              <span className="text-[9px] text-gray-500">+{integrations.length - 2} integrations</span>
             )}
           </div>
         )}

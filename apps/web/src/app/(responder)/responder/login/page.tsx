@@ -219,7 +219,7 @@ function ResponderLoginInner() {
       </div>
 
       <div className="px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 text-center">
-        <p className="text-[10px] text-zinc-700 uppercase tracking-widest">
+        <p className="text-[10px] text-zinc-500 uppercase tracking-widest">
           Prahari · AGPL-3.0-licensed AI SOC
         </p>
       </div>

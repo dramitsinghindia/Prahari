@@ -255,7 +255,7 @@ function AttackHeatmap({ cells }: { cells: AttackHeatmapCell[] }) {
                   style={{ opacity: intensity }}
                 >
                   {cell.technique}
-                  <span className="ml-1 text-gray-400">({cell.count})</span>
+                  <span className="ml-1 text-gray-300">({cell.count})</span>
                 </div>
               );
             })}

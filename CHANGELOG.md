@@ -1,11 +1,22 @@
 # Changelog
 
-All notable changes to AiSOC will be documented in this file.
+All notable changes to Prahari will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Changed
+
+- **The console has a new design.** Navy menu, orange accent, white cards on a
+  pale page, and one set of severity colours everywhere. It now opens in the
+  light theme; the dark one is still a click away. The menu shrinks to icons.
+- **Menu pages are named for what they do and grouped by task.** Familiar names
+  stay; others changed, such as *Purple Team* to *Attack Simulation*. Addresses
+  did not change and search still answers to the old names. The list is in the
+  documentation under *Finding your way around*.
+- **The command palette reaches every page in the menu.** It knew twelve.
 
 ### Added
 
@@ -15,6 +26,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   language model triaged the alert. It needs neither `make` nor a shell.
 
 ### Fixed
+
+- **The attack graph no longer collapses into a line.** Every refresh, twice a
+  minute, sent all nodes back to one point and lost the analyst's zoom.
+- **Playbook steps are joined.** The editor drew no lines between steps and none
+  could be dragged, because a step had nowhere to attach one.
 
 - **A fresh install no longer ends by reporting itself broken.** Both
   installers ran the final pipeline check without the credentials it needs, so

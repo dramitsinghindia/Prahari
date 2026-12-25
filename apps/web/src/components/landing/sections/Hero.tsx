@@ -190,7 +190,7 @@ export function Hero() {
               </div>
               <Image
                 src="/screenshots/dashboard.png"
-                alt="The Prahari dashboard on a live core stack: an operations funnel over real counts, pipeline health per stage, and a mean time to resolve that reads not measured because no case has been closed."
+                alt="The Prahari dashboard: alert counts, the alerts that need attention with the most severe first, a breakdown by severity, and a mean time to resolve that reads not measured because no case has been closed."
                 width={1440}
                 height={900}
                 priority
@@ -199,7 +199,7 @@ export function Hero() {
               />
             </div>
             <figcaption className="mt-4 max-w-lg text-xs leading-relaxed text-velvet-content-tertiary">
-              A real capture, not a mockup. Mean time to resolve reads{' '}
+              A real capture over authored test events, not a mockup. Mean time to resolve reads{' '}
               <span className="text-velvet-content-secondary">
                 not measured · no cases closed
               </span>{' '}

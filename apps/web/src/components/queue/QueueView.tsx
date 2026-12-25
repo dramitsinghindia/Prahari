@@ -462,21 +462,21 @@ function QueueRow({ item, generatedAt, isMine, busyAction, onClaim, onRelease, o
           )}
           {item.connector_type && (
             <>
-              <span className="text-gray-700">·</span>
+              <span className="text-gray-500">·</span>
               <span>{item.connector_type}</span>
             </>
           )}
           {item.category && (
             <>
-              <span className="text-gray-700">·</span>
+              <span className="text-gray-500">·</span>
               <span>{item.category}</span>
             </>
           )}
-          <span className="text-gray-700">·</span>
+          <span className="text-gray-500">·</span>
           <span>{formatRemaining(item.age_seconds)} old</span>
           {item.suggested_action && (
             <>
-              <span className="text-gray-700">·</span>
+              <span className="text-gray-500">·</span>
               <SuggestedActionBadge item={item} />
             </>
           )}

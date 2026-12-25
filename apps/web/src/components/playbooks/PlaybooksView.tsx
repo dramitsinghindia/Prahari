@@ -108,7 +108,7 @@ function RunHistoryTab() {
                 s.status === 'skipped'   ? 'bg-gray-700' : 'bg-gray-800';
               return <div key={s.step_id} className={`w-2 h-2 rounded-full ${dot}`} title={`${s.step_name}: ${s.status}`} />;
             })}
-            {run.steps.length > 8 && <span className="text-xs text-gray-700">+{run.steps.length - 8}</span>}
+            {run.steps.length > 8 && <span className="text-xs text-gray-500">+{run.steps.length - 8}</span>}
           </div>
         </div>
       ))}

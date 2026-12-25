@@ -1,10 +1,10 @@
 ---
 sidebar_position: 1
-title: Investigation Queue workbench
+title: Work Queue
 description: The /queue workbench — an opinionated, single-page feed answering "what should I work on next?" with atomic claim semantics, server-anchored SLA countdowns, and one-click triage actions.
 ---
 
-# Investigation Queue workbench
+# Work Queue
 
 `/queue` is the page a Tier-1 analyst lives on. It exists to answer one question — *"what should I work on next?"* — and it answers it the same way an experienced shift-lead would: alerts already assigned to you first, then critical and high alerts no one has claimed, all of it ordered by SLA due time so the closest-to-breach work surfaces first. Low-priority unassigned alerts are deliberately excluded; those are triaged in bulk on `/alerts`.
 
@@ -27,7 +27,7 @@ This page documents the bucket model, the SLA timer, the action set, and the API
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│  Investigation Queue                          [Mine 3] [Unassigned 12] [All 15] │
+│  Work Queue                                   [Mine 3] [Unassigned 12] [All 15] │
 │  ──────────────────────────────────────────────────────────────────────  │
 │  ● CRIT  Impossible travel · analyst@example.com  SLA -2m 04s  [Open]    │
 │  ● HIGH  Defender — credential dump · web-01      SLA  3m 41s  [Open]    │
@@ -197,7 +197,7 @@ The workbench polls `GET /alerts/queue` on a **15-second cadence** (`refreshInte
 
 ## Sidebar live badge
 
-The sidebar `Investigation Queue` nav item carries a live pill showing the **count of items in your personal Mine bucket**. The badge is rendered by a small `LiveQueueBadge` component that polls `GET /alerts/queue?owner=me&page_size=1` on a **30-second cadence** (the metadata-only request is much cheaper than the full workbench fetch).
+The sidebar `Work Queue` nav item carries a live pill showing the **count of items in your personal Mine bucket**. The badge is rendered by a small `LiveQueueBadge` component that polls `GET /alerts/queue?owner=me&page_size=1` on a **30-second cadence** (the metadata-only request is much cheaper than the full workbench fetch).
 
 - The badge is hidden entirely when `counts.mine === 0` — we don't draw attention to an empty queue.
 - Counts > 99 render as `99+` while the exact number is preserved in the `aria-label` and `title` attributes for screen readers and tooltip hover.
@@ -215,7 +215,7 @@ All queue endpoints run under the existing `alerts:read` and `alerts:write` perm
 | SLA countdowns were derived client-side from `first_seen` and a hard-coded default. | SLA target resolved server-side from `tenant_sla_config`, anchored to `generated_at` for cross-analyst consistency. |
 | Claim was a PATCH that any client could send — no race protection. | Atomic compare-and-set on `assigned_to_id IS NULL`. Two analysts racing for the same alert is now a deterministic single-winner. |
 | Snooze did not exist as a queue affordance; alerts had to be acknowledged or assigned away. | Four preset snooze windows (15m / 1h / 4h / 24h) on every row, server-validated against a 30-day ceiling. |
-| Sidebar showed a static "Alerts" label. | Sidebar `Investigation Queue` link carries a live pill anchored to the same backend the workbench uses. |
+| Sidebar showed a static "Alerts" label. | Sidebar `Work Queue` link carries a live pill anchored to the same backend the workbench uses. |
 
 ## Source layout
 

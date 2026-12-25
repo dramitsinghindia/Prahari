@@ -241,7 +241,7 @@ function StarRating({ rating, count }: { rating: number; count: number }) {
         {half ? '½' : ''}
         {'☆'.repeat(5 - full - (half ? 1 : 0))}
       </span>
-      <span className="text-zinc-500">
+      <span className="text-zinc-400">
         {rating.toFixed(1)} ({count})
       </span>
     </span>
@@ -257,7 +257,7 @@ function MitreTechniquesRow({ ids }: { ids: string[] }) {
       className="flex flex-wrap items-center gap-1"
       title={`Maps to MITRE ATT&CK techniques: ${ids.join(', ')}`}
     >
-      <span className="text-[10px] uppercase tracking-wide text-zinc-500">
+      <span className="text-[10px] uppercase tracking-wide text-zinc-400">
         ATT&amp;CK
       </span>
       {head.map((tid) => (
@@ -1144,7 +1144,7 @@ export function MarketplaceView() {
               )}
             >
               {label}
-              {count !== undefined && <span className="ml-1 text-zinc-500">({count})</span>}
+              {count !== undefined && <span className="ml-1 opacity-90">({count})</span>}
             </button>
           ))}
         </div>
@@ -1169,7 +1169,7 @@ export function MarketplaceView() {
                 )}
               >
                 {label}
-                {count > 0 && <span className="ml-1 text-zinc-500">({count})</span>}
+                {count > 0 && <span className="ml-1 opacity-90">({count})</span>}
               </button>
             );
           })}

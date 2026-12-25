@@ -712,7 +712,7 @@ export function DashboardView() {
             <p className="text-sm text-gray-500 mt-0.5">
               Entity-risk alerting, confidence-scored triage, and{' '}
               {metrics ? activeSourceCount : '—'}
-              {' '}connected sources
+              {' '}sources reporting
             </p>
           </div>
         </div>

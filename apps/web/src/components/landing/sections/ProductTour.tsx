@@ -9,7 +9,7 @@
  * has a standing rule against, and it was the only place on the site that
  * claimed to show the console.
  *
- * Every image below is a capture of a running CORE stack. The manifest beside
+ * Every image below is a capture of a running deployment. The manifest beside
  * them (`apps/web/public/screenshots/README.md`) records, per file, what was
  * observed and what was authored, and the captions here are written against
  * it. The distinction that matters, stated once in the section lede and kept
@@ -142,7 +142,7 @@ export function ProductTour() {
           <Caption
             kicker="Automated triage"
             title="A verdict you can read, from a model on your own machine."
-            provenance="The bundled llama3.2:3b-instruct-q4_K_M answered through the local gateway. Verdict, confidence and rationale are reproduced exactly as the console rendered them. Groundedness says not assessed because this run did not score it — a different fact from zero."
+            provenance="A local model, qwen3:4b-instruct-2507-q4_K_M, judged an authored test event. Verdict, confidence and rationale are reproduced exactly as the console rendered them. Groundedness says not assessed because this run did not score it — a different fact from zero."
           >
             The rail shows the disposition, the confidence out of 100, and the
             model&rsquo;s own reasoning verbatim. Token counts and latency land
@@ -155,7 +155,7 @@ export function ProductTour() {
             shot={{
               src: '/screenshots/ai-triage-verdict.png',
               route: 'localhost:3000/alerts',
-              alt: 'The Prahari alerts queue with the Investigation Rail open on an alert, showing an automated triage verdict of true positive at confidence 80 out of 100, groundedness not assessed, and the local model rationale in full.',
+              alt: 'The Prahari alerts queue with the Investigation Rail open on an alert, showing an automated triage verdict of true positive at confidence 95 out of 100, groundedness not assessed, and the local model rationale in full.',
             }}
           />
         </figure>
@@ -174,13 +174,13 @@ export function ProductTour() {
               shot={{
                 src: '/screenshots/threat-intel-kev.png',
                 route: 'localhost:3000/threat-intel',
-                alt: 'The Prahari Threat Intelligence page listing CVE entries sourced from the CISA Known Exploited Vulnerabilities catalogue, with 1,725 indicators collected and 100 shown.',
+                alt: 'The Prahari Threat Intelligence page listing CVE entries sourced from the CISA Known Exploited Vulnerabilities catalogue, with 1,867 indicators collected and 100 shown.',
               }}
             />
             <div className="mt-6">
               <Caption
                 kicker="Real data, minute one"
-                title="1,725 live CISA KEV entries, with no account anywhere."
+                title="1,867 live CISA KEV entries, with no account anywhere."
                 provenance="Fetched from the public Known Exploited Vulnerabilities catalogue at capture time. Not ours, not synthetic, unmodified. The page states the catalogue size and the page length as two separate numbers because they are two separate numbers."
               >
                 A keyless, authoritative feed ships in the core profile, so the
@@ -195,14 +195,14 @@ export function ProductTour() {
               shot={{
                 src: '/screenshots/attack-graph-core-degraded.png',
                 route: 'localhost:3000/graph',
-                alt: 'The Prahari Attack Graph page reporting that it could not load the view, naming the failure as API 503 Service Unavailable on /api/v1/graph, with a retry button.',
+                alt: 'The Prahari Attack Graph page saying that the entity graph is not part of this deployment, that this is not a report of nothing to show, and how to bring it up, with HTTP 503.',
               }}
             />
             <div className="mt-6">
               <Caption
                 kicker="When a backend is missing"
                 title="It names the failure instead of drawing a graph."
-                provenance="Genuinely degraded, not staged. The entity graph is a full-profile service, so on a core stack there is nothing behind this route — and the console says which call failed and with what status."
+                provenance="Captured with the graph store stopped, which is how a core stack runs. The console says what is missing, how to start it, and with what status the call failed."
               >
                 The old behaviour across this console was to fall back to
                 plausible invented data, which an operator cannot tell from the
@@ -218,13 +218,13 @@ export function ProductTour() {
             shot={{
               src: '/screenshots/soc-operations.png',
               route: 'localhost:3000/dashboards/operations',
-              alt: 'The Prahari SOC operations dashboard against a tenant with no connectors, stating that nothing is feeding the pipeline yet so an empty alert queue is expected, with every pipeline stage reporting its backlog and error rate.',
+              alt: 'The Prahari System Health page on a deployment with no connector configured, saying so, beside the state of each pipeline stage and a rejected-events panel reading nothing rejected.',
             }}
           />
           <Caption
             kicker="An honest zero"
-            title="Nothing connected yet, and the dashboard says exactly that."
-            provenance="A genuinely empty tenant. Every panel here is driven by a live API response; where a figure has not been measured the console prints not measured rather than a confident 0."
+            title="No connector configured, and the page says exactly that."
+            provenance="Eleven alerts arrived here by direct push, so the funnel has counts while the connector fleet is empty. Every panel is driven by a live API response; where a figure has not been measured the console prints not measured rather than a confident 0."
           >
             Pipeline health is reported independently of whether anything is
             being found, so &ldquo;quiet&rdquo; and &ldquo;broken&rdquo; are
@@ -234,15 +234,15 @@ export function ProductTour() {
         </figure>
 
         {/*
-          Eleven, not twelve: the directory holds sixteen captures, four are
+          Fifteen: the directory holds twenty captures, four are
           the figures above and `dashboard.png` is the one in the fold. A page
           whose argument is that its numbers are recounted from the tree does
           not get to round one of its own. Recount against
           `apps/web/public/screenshots/` when a capture is added or removed.
         */}
         <p className="mt-14 max-w-2xl text-sm leading-relaxed text-velvet-content-tertiary lg:mt-16">
-          Eleven more captures, including the connector catalogue, the hunt
-          workbench and the playbook step palette, are in the repository
+          Fifteen more captures, including the connector catalogue, the hunt
+          workbench and the playbook editor, are in the repository
           alongside the manifest that says what each one contains.{' '}
           <Link
             href={docs('architecture')}

@@ -242,7 +242,7 @@ thing for a tenant seeing ten alerts a day and one seeing ten thousand.
 
 ## Where to look
 
-* **SOC operations dashboard**: the "Agreement with analysts" panel, with the
+* **System Health** page: the "Agreement with analysts" panel, with the
   breakdowns by alert class and by source.
 * **Settings, Autonomy guardrails**: the scorecard shows the posture in force
   and the measured track record on one card, because the question they answer

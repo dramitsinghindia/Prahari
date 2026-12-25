@@ -69,7 +69,7 @@ export function RunButton({ playbook }: { playbook: Playbook }) {
   }
   const label = { idle: 'Run', running: '…', done: 'OK', err: 'Err' }[status];
   const color = {
-    idle:    'text-green-500 hover:text-green-400',
+    idle:    'text-green-400 hover:text-green-300',
     running: 'text-yellow-500',
     done:    'text-green-400',
     err:     'text-red-400',

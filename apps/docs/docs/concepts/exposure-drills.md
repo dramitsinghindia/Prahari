@@ -27,7 +27,7 @@ not a statement that nothing is exposed.
 
 ## Planning and queuing
 
-On the **Purple Team** page, the **Exposure drill** tab shows the ranked
+On the **Attack Simulation** page, the **Exposure drill** tab shows the ranked
 techniques and plans a drill from them:
 
 - For each technique, one synced atomic test the lab can run is chosen
