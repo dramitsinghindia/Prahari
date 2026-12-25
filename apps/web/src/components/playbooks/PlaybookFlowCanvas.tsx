@@ -402,10 +402,12 @@ export function PlaybookFlowCanvas({
 
   return (
     <div
+      data-theme="dark"
+      className="text-fg-primary"
       style={{
         width: '100%',
         height: '100%',
-        background: '#0d1117',
+        background: '#081b38',
         position: 'relative',
         outline: 'none',
       }}
@@ -518,7 +520,7 @@ export function PlaybookFlowCanvas({
             border: '1px solid #374151',
             borderRadius: 8,
           }}
-          maskColor="#0d111788"
+          maskColor="#081b3888"
         />
       </ReactFlow>
     </div>

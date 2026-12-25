@@ -215,24 +215,51 @@ async function landingRoute(requested: string): Promise<string> {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 antialiased flex flex-col">
-      <div className="flex-1 flex items-center justify-center px-6 py-16">
-        <div className="w-full max-w-md">
+    <div className="min-h-screen bg-surface-base text-fg-primary antialiased lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      {/* Navy in both themes. Every line here is a property of the software
+          itself, true of any deployment that shows this page. */}
+      <aside
+        data-theme="dark"
+        className="console-chrome hidden lg:flex flex-col justify-center gap-10 px-16 bg-gradient-to-br from-[#0b2d5b] from-55% to-[#123c8e] border-t-[3px] border-accent"
+      >
+        <span className="text-white">
+          <Logo size={148} />
+        </span>
+        <div>
+          <p className="text-4xl font-bold tracking-tight text-white">Prahari</p>
+          <p className="mt-1.5 text-lg font-semibold text-accent">AI Security Operations Center</p>
+        </div>
+        <ul className="space-y-4 text-[15px] text-fg-muted">
+          {[
+            'Runs on your own infrastructure',
+            'AI triage with its evidence shown',
+            'Response actions under your approval',
+          ].map((line) => (
+            <li key={line} className="flex items-center gap-3.5">
+              <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-[3px] bg-brand-500" />
+              {line}
+            </li>
+          ))}
+        </ul>
+      </aside>
+
+      <div className="flex min-h-screen flex-col">
+      <div className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6">
+        <div className="w-full max-w-md rounded-lg border border-surface-border bg-surface-card p-6 shadow-xl shadow-[#0b2d5b]/10 sm:p-9">
           {/* Brand */}
-          <div className="flex flex-col items-center text-center mb-10">
+          <div className="mb-7">
             <Link
               href="/"
-              className="w-14 h-14 rounded-2xl bg-[#0b2a22] flex items-center justify-center mb-5 text-[#f0fdf8] hover:brightness-125 transition"
+              className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded bg-[#0b2d5b] text-[#ffffff] lg:hidden"
               aria-label="Back to Prahari home"
             >
-              <Logo size={34} />
+              <Logo size={28} />
             </Link>
-            <h1 className="text-2xl font-semibold tracking-tight">
+            <h1 className="text-2xl font-bold tracking-tight text-fg-heading">
               Sign in to Prahari
             </h1>
-            <p className="text-sm text-zinc-400 mt-2 leading-relaxed">
-              Open-source AI SOC console. Sign in with your tenant&rsquo;s
-              account.
+            <p className="text-sm text-fg-muted mt-1.5 leading-relaxed">
+              Use your account on this deployment.
             </p>
           </div>
 
@@ -242,7 +269,7 @@ async function landingRoute(requested: string): Promise<string> {
               button that fails and told the operator's own users to sign in
               with an account on somebody else's instance. */}
           {isDemoMode() && HAS_DEMO_CREDENTIALS && (
-          <div className="mb-6 rounded-xl border border-indigo-500/30 bg-indigo-500/5 px-4 py-3 text-sm">
+          <div className="mb-6 rounded border border-indigo-500/30 bg-indigo-500/5 px-4 py-3 text-sm">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="font-medium text-indigo-300">Public demo</p>
@@ -268,7 +295,7 @@ async function landingRoute(requested: string): Promise<string> {
               their authenticator. */}
           {challenge ? (
             <form onSubmit={submitCode} className="space-y-4" noValidate data-testid="mfa-challenge">
-              <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-300">
+              <div className="rounded border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-300">
                 {challenge.mfa_enrollment_required
                   ? 'Your organisation requires a second factor and this account has not set one up yet. Finish setting it up to sign in.'
                   : 'Enter the 6-digit code from your authenticator app, or one of your recovery codes.'}
@@ -283,14 +310,14 @@ async function landingRoute(requested: string): Promise<string> {
                   type="button"
                   onClick={beginEnrolment}
                   disabled={phase === 'pending'}
-                  className="w-full inline-flex items-center justify-center rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-medium py-3 px-4 transition disabled:bg-zinc-800 disabled:text-zinc-500"
+                  className="w-full inline-flex items-center justify-center rounded bg-accent hover:brightness-95 text-[#0b2d5b] font-semibold py-3 px-4 transition disabled:bg-gray-800 disabled:text-gray-500 disabled:hover:brightness-100"
                 >
                   {phase === 'pending' ? 'Preparing…' : 'Set up two-factor authentication'}
                 </button>
               ) : (
                 <>
                   {enrolment ? (
-                    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 space-y-2">
+                    <div className="rounded border border-zinc-800 bg-zinc-900/60 px-4 py-3 space-y-2">
                       <p className="text-xs text-zinc-400">
                         Add this key to your authenticator app, then enter the code it shows.
                       </p>
@@ -307,7 +334,7 @@ async function landingRoute(requested: string): Promise<string> {
                   ) : null}
 
                   {recoveryCodes ? (
-                    <div className="rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 space-y-2">
+                    <div className="rounded border border-amber-500/40 bg-amber-500/5 px-4 py-3 space-y-2">
                       <p className="text-xs font-medium text-amber-300">
                         Save these recovery codes. They are shown once.
                       </p>
@@ -320,7 +347,7 @@ async function landingRoute(requested: string): Promise<string> {
                   ) : null}
 
                   <label className="block">
-                    <span className="block text-xs uppercase tracking-wider text-zinc-500 mb-2">
+                    <span className="block text-sm font-medium text-fg-secondary mb-1.5">
                       Verification code
                     </span>
                     <input
@@ -338,7 +365,7 @@ async function landingRoute(requested: string): Promise<string> {
                       onChange={(e) => setCode(e.target.value)}
                       disabled={phase === 'pending'}
                       required
-                      className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm tracking-[0.3em] text-zinc-100 placeholder:tracking-normal placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 disabled:opacity-60"
+                      className="w-full bg-surface-card border border-gray-700 rounded px-3.5 py-2.5 text-sm tracking-[0.3em] text-zinc-100 placeholder:tracking-normal placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 disabled:opacity-60"
                     />
                   </label>
                   {/* Navigating automatically would take the recovery
@@ -348,7 +375,7 @@ async function landingRoute(requested: string): Promise<string> {
                     <button
                       type="button"
                       onClick={async () => router.replace(await landingRoute(next))}
-                      className="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-medium rounded-xl py-3 px-4 transition"
+                      className="w-full bg-accent hover:brightness-95 text-[#0b2d5b] font-semibold rounded py-3 px-4 transition"
                     >
                       I have saved my recovery codes — continue
                     </button>
@@ -356,7 +383,7 @@ async function landingRoute(requested: string): Promise<string> {
                     <button
                       type="submit"
                       disabled={phase === 'pending' || !code}
-                      className="w-full bg-indigo-500 hover:bg-indigo-400 active:bg-indigo-600 text-white font-medium rounded-xl py-3 px-4 transition disabled:bg-zinc-800 disabled:text-zinc-500"
+                      className="w-full bg-accent hover:brightness-95 text-[#0b2d5b] font-semibold rounded py-3 px-4 transition disabled:bg-gray-800 disabled:text-gray-500 disabled:hover:brightness-100"
                     >
                       {phase === 'pending' ? 'Verifying…' : enrolment ? 'Confirm' : 'Verify'}
                     </button>
@@ -395,7 +422,7 @@ async function landingRoute(requested: string): Promise<string> {
             <div className="mb-4">
               <a
                 href={`${API_BASE}/auth/${sso.provider === 'saml' ? 'saml/login' : 'oidc/login'}?redirect=${encodeURIComponent(next)}`}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-4 py-2.5 text-sm font-semibold text-indigo-200 hover:bg-indigo-500/20 transition"
+                className="w-full inline-flex items-center justify-center gap-2 rounded border border-indigo-500/40 bg-indigo-500/10 px-4 py-2.5 text-sm font-semibold text-indigo-200 hover:bg-indigo-500/20 transition"
                 data-testid="sso-login-button"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -415,7 +442,7 @@ async function landingRoute(requested: string): Promise<string> {
 
           <form onSubmit={submit} className="space-y-4" noValidate>
             <label className="block">
-              <span className="block text-xs uppercase tracking-wider text-zinc-500 mb-2">
+              <span className="block text-sm font-medium text-fg-secondary mb-1.5">
                 Email
               </span>
               <input
@@ -429,12 +456,12 @@ async function landingRoute(requested: string): Promise<string> {
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={phase === 'pending'}
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 disabled:opacity-60"
+                className="w-full bg-surface-card border border-gray-700 rounded px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 disabled:opacity-60"
               />
             </label>
 
             <label className="block">
-              <span className="block text-xs uppercase tracking-wider text-zinc-500 mb-2">
+              <span className="block text-sm font-medium text-fg-secondary mb-1.5">
                 Password
               </span>
               <input
@@ -445,14 +472,14 @@ async function landingRoute(requested: string): Promise<string> {
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={phase === 'pending'}
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 disabled:opacity-60"
+                className="w-full bg-surface-card border border-gray-700 rounded px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 disabled:opacity-60"
               />
             </label>
 
             <button
               type="submit"
               disabled={phase === 'pending' || !email || !password}
-              className="w-full bg-indigo-500 hover:bg-indigo-400 active:bg-indigo-600 text-white font-medium rounded-xl py-3 px-4 transition flex items-center justify-center gap-2 disabled:bg-zinc-800 disabled:text-zinc-500"
+              className="w-full bg-accent hover:brightness-95 text-[#0b2d5b] font-semibold rounded py-3 px-4 transition flex items-center justify-center gap-2 disabled:bg-gray-800 disabled:text-gray-500 disabled:hover:brightness-100"
             >
               {phase === 'pending' ? (
                 <>
@@ -518,10 +545,9 @@ async function landingRoute(requested: string): Promise<string> {
         </div>
       </div>
 
-      <div className="px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 text-center">
-        <p className="text-[10px] text-zinc-700 uppercase tracking-widest">
-          Prahari · AGPL-3.0-licensed · Open-source AI SOC
-        </p>
+      <p className="px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-xs text-fg-subtle">
+        Prahari · AI Security Operations Center
+      </p>
       </div>
     </div>
   );

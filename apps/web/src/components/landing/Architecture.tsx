@@ -105,7 +105,7 @@ export function Architecture() {
               </div>
             </div>
             <span className="hidden text-xs text-gray-500 md:block">
-              All open source, all containerised
+              All containerised
             </span>
           </div>
           <div className="mt-5 flex flex-wrap gap-2">

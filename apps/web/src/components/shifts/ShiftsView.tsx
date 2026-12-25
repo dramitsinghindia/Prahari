@@ -63,10 +63,10 @@ interface Handoff {
 const SEVERITY_ORDER = ['critical', 'high', 'medium', 'low', 'info'];
 
 const SEVERITY_CLASS: Record<string, string> = {
-  critical: 'text-red-400 bg-red-500/10 border-red-500/20',
-  high: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
-  medium: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/20',
-  low: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+  critical: 'sev-critical',
+  high: 'sev-high',
+  medium: 'sev-medium',
+  low: 'sev-low',
   info: 'text-slate-400 bg-slate-500/10 border-slate-500/20',
 };
 
@@ -192,7 +192,7 @@ export function ShiftsView() {
         <button
           type="button"
           onClick={generateNow}
-          className="rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-sm text-slate-200 hover:bg-slate-700"
+          className="rounded-md border border-slate-700 bg-surface-card px-3 py-1.5 text-sm text-slate-200 hover:bg-slate-700"
         >
           Generate due handoffs
         </button>

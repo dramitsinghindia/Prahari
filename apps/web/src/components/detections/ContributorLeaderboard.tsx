@@ -71,7 +71,7 @@ export function ContributorLeaderboard() {
           <p className="mt-2 max-w-2xl text-sm text-gray-400">
             Community members and teams that contribute Sigma rules,
             platform-native detections, and cross-platform translations to
-            the open-source detection corpus.
+            the detection corpus.
           </p>
         </div>
         <a

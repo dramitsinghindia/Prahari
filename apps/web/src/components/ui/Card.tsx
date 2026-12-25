@@ -16,9 +16,9 @@ import type { HTMLAttributes, ReactNode } from 'react';
 export type CardElevation = 'flat' | 'raised' | 'inset';
 
 const ELEVATION_CLASSES: Record<CardElevation, string> = {
-  flat: 'bg-gray-900/40 border border-gray-800/60',
-  raised: 'bg-gray-900/70 border border-gray-800 shadow-md shadow-black/30',
-  inset: 'bg-gray-950/60 border border-gray-800/40 shadow-inner shadow-black/30',
+  flat: 'bg-surface-card border border-surface-border',
+  raised: 'bg-surface-card border border-surface-border shadow-[var(--card-shadow)]',
+  inset: 'bg-surface-subtle border border-surface-border',
 };
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
@@ -37,7 +37,7 @@ export function Card({
   return (
     <div
       className={clsx(
-        'rounded-xl',
+        'rounded-lg',
         ELEVATION_CLASSES[elevation],
         !flush && 'p-5',
         className,
@@ -71,9 +71,9 @@ export function CardHeader({
     <div className={clsx('flex items-start justify-between gap-3 mb-3', className)} {...rest}>
       {children ?? (
         <div className="min-w-0">
-          {title && <h3 className="text-sm font-semibold text-gray-100">{title}</h3>}
+          {title && <h3 className="text-base font-semibold text-fg-heading">{title}</h3>}
           {description && (
-            <p className="mt-0.5 text-xs text-gray-500">{description}</p>
+            <p className="mt-0.5 text-xs text-fg-muted">{description}</p>
           )}
         </div>
       )}

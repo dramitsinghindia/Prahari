@@ -365,7 +365,7 @@ export function BenchmarkResults({ report }: BenchmarkResultsProps) {
                   </div>
                 </div>
                 {perTemplate.failing_templates.length > 0 && (
-                  <p className="mt-2 text-[11px] text-amber-300/80">
+                  <p className="mt-2 text-[11px] text-amber-300">
                     Regressions:{' '}
                     <span className="font-mono">
                       {perTemplate.failing_templates.join(', ')}

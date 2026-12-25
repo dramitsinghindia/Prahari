@@ -210,7 +210,7 @@ function CommunityPlaybooksTab() {
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && load(search, sortBy, 1)}
             placeholder="Search community playbooks…"
-            className="flex-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
+            className="flex-1 rounded-lg border border-zinc-700 bg-surface-card px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
           />
           <button
             onClick={() => load(search, sortBy, 1)}
@@ -220,14 +220,14 @@ function CommunityPlaybooksTab() {
           </button>
         </div>
 
-        <div className="flex gap-1 rounded-lg border border-zinc-700 bg-zinc-800 p-1">
+        <div className="flex gap-1 rounded-lg border border-zinc-700 bg-surface-card p-1">
           {(['install_count', 'rating', 'name'] as const).map((s) => (
             <button
               key={s}
               onClick={() => { setSortBy(s); load(search, s, 1); }}
               className={clsx(
                 'rounded px-2.5 py-1.5 text-xs font-medium transition-colors',
-                sortBy === s ? 'bg-zinc-600 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
+                sortBy === s ? 'bg-zinc-700 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
               )}
             >
               {s === 'install_count' ? 'Popular' : s === 'rating' ? 'Top Rated' : 'Name'}
@@ -245,7 +245,7 @@ function CommunityPlaybooksTab() {
 
       {/* Submit panel */}
       {submitOpen && (
-        <div className="rounded-xl border border-zinc-700/60 bg-zinc-800/60 p-4 space-y-3">
+        <div className="rounded-xl border border-zinc-700/60 bg-surface-card p-4 space-y-3">
           <h3 className="text-sm font-semibold text-zinc-100">Submit a Community Playbook</h3>
           <p className="text-xs text-zinc-400">Paste your playbook definition as JSON. It will be reviewed before appearing in the catalog.</p>
           <textarea
@@ -253,7 +253,7 @@ function CommunityPlaybooksTab() {
             onChange={(e) => setSubmitJson(e.target.value)}
             rows={8}
             placeholder={'{\n  "name": "My Playbook",\n  "description": "...",\n  "author": "you",\n  "steps": [...]\n}'}
-            className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-mono text-zinc-200 focus:border-zinc-500 focus:outline-none resize-y"
+            className="w-full rounded-lg border border-zinc-700 bg-surface-card px-3 py-2 text-xs font-mono text-zinc-200 focus:border-zinc-500 focus:outline-none resize-y"
           />
           {submitResult && (
             <p className={clsx('text-xs', submitResult.startsWith('Error') || submitResult.startsWith('Invalid') || submitResult.startsWith('Submission') ? 'text-red-400' : 'text-emerald-400')}>
@@ -357,7 +357,7 @@ function CommunityPlaybookCard({ playbook }: { playbook: CommunityPlaybook }) {
   };
 
   return (
-    <div className="rounded-xl border border-zinc-700/60 bg-zinc-800/60 p-4 flex flex-col gap-3 hover:border-zinc-600 transition-colors">
+    <div className="rounded-xl border border-zinc-700/60 bg-surface-card p-4 flex flex-col gap-3 hover:border-zinc-600 transition-colors">
       <div>
         <h3 className="text-sm font-semibold text-zinc-100 line-clamp-1">{playbook.name}</h3>
         <p className="text-xs text-zinc-400 mt-1 line-clamp-2">{playbook.description || 'No description.'}</p>
@@ -530,7 +530,7 @@ export function PlaybooksView() {
                 onRetry={() => mutate()}
               />
               <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-gray-800/60 bg-gray-900/40 px-4 py-12 text-center">
-                <p className="text-sm text-amber-200/80">The playbook list could not be loaded.</p>
+                <p className="text-sm text-amber-300">The playbook list could not be loaded.</p>
                 <p className="text-[11px] text-gray-600">
                   Treat this as unknown rather than as a tenant with no playbooks.
                 </p>

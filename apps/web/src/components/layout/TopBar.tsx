@@ -45,6 +45,22 @@ const routeLabels: Record<string, { title: string; description: string }> = {
   '/purple-team': { title: 'Purple Team', description: 'Adversary emulation and detection coverage' },
   '/connectors': { title: 'Connectors', description: 'Security tool integrations' },
   '/compliance': { title: 'Compliance', description: 'Frameworks, controls, and evidence' },
+  '/queue': { title: 'Investigation Queue', description: 'What to work on next' },
+  '/federated-search': { title: 'Federated Search', description: 'One query across your connected SIEMs' },
+  '/access-review': { title: 'Access Review', description: 'What each principal was granted and used' },
+  '/evaluate': { title: 'Evaluate on History', description: 'Measure triage against your past decisions' },
+  '/explore': { title: 'Explore', description: 'Query events, identity and configuration' },
+  '/noise-tuning': { title: 'Detection Tuning', description: 'Noisy and under-performing rules' },
+  '/shifts': { title: 'Shifts', description: 'Handover from your real open work' },
+  '/coverage-advisor': { title: 'Coverage Advisor', description: 'Techniques your rules reference' },
+  '/easm': { title: 'Attack Surface', description: 'Externally visible assets' },
+  '/fim': { title: 'File Integrity', description: 'File changes across your fleet' },
+  '/onboarding': { title: 'Get Started', description: 'Set up this deployment' },
+  '/mssp': { title: 'MSSP Dashboard', description: 'The tenants you manage' },
+  '/analytics/team': { title: 'Team Analytics', description: 'Analyst performance' },
+  '/reports/digest': { title: 'Executive Digest', description: 'Weekly posture summary' },
+  '/costs': { title: 'Cost Dashboard', description: 'Model and platform spend' },
+  '/identity': { title: 'Identity', description: 'Effective permissions' },
   '/sla': { title: 'SLA Tracking', description: 'Response time targets and breach risk' },
   '/audit': { title: 'Audit Log', description: 'Platform activity and security events' },
   '/settings': { title: 'Settings', description: 'Platform configuration' },
@@ -175,23 +191,23 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
 
   return (
     <header
-      className={`fixed left-60 right-0 h-16 flex items-center justify-between px-6 bg-surface-raised/90 backdrop-blur-sm border-b border-surface-border z-20 ${
+      className={`fixed left-0 md:left-[var(--sidebar-width)] right-0 h-16 flex items-center justify-between gap-4 pl-14 pr-4 md:px-6 bg-surface-raised border-t-[3px] border-t-accent border-b border-b-surface-border shadow-[var(--card-shadow)] transition-[left] duration-200 z-20 ${
         demoOffset ? 'top-9' : 'top-0'
       }`}
     >
       {/* Page title */}
-      <div>
-        <h1 className="text-base font-semibold text-fg-primary leading-tight">{routeInfo.title}</h1>
-        <p className="text-xs text-fg-subtle">{routeInfo.description}</p>
+      <div className="min-w-0 shrink-0 max-w-[16rem]">
+        <h1 className="truncate text-lg font-bold text-fg-heading leading-tight">{routeInfo.title}</h1>
+        <p className="hidden sm:block truncate text-xs text-fg-subtle">{routeInfo.description}</p>
       </div>
 
       {/* Center: command palette launcher */}
-      <div className="flex-1 max-w-lg mx-8">
+      <div className="hidden sm:block flex-1 min-w-0 max-w-md">
         <button
           type="button"
           onClick={openPalette}
           aria-label="Open command palette"
-          className="group relative flex w-full items-center gap-3 rounded-lg border border-surface-border bg-surface-card/60 px-3 py-2 text-left text-sm text-fg-muted transition-all hover:border-brand-500/40 hover:bg-surface-card focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+          className="group relative flex w-full items-center gap-3 rounded border border-surface-border bg-surface-subtle px-3 py-2 text-left text-sm text-fg-muted transition-all hover:border-brand-500/40 hover:bg-surface-card focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
         >
           <svg
             className="h-4 w-4 text-fg-subtle transition-colors group-hover:text-fg-secondary"
@@ -207,7 +223,7 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
             />
           </svg>
           <span className="flex-1 truncate text-fg-muted group-hover:text-fg-secondary">
-            Search alerts, cases, rules, or run a command…
+            Search or run a command…
           </span>
           <kbd className="pointer-events-none rounded bg-surface-hover px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-fg-secondary">
             {shortcut}
@@ -216,7 +232,7 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
       </div>
 
       {/* Right: time window, tenant, role badge, clock, theme toggle, notifications, user */}
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         {/*
           v1.5 W4: Global time-window selector. Lives next to the tenant
           switcher in the TopBar so every page reads from the same context.
@@ -247,10 +263,10 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
         </div>
 
         {/* Divider between v1.5 console context and existing top-bar chrome. */}
-        <div className="hidden lg:block h-6 w-px bg-surface-border" aria-hidden />
+        <div className="hidden 2xl:block h-6 w-px bg-surface-border" aria-hidden />
 
         {/* Clock */}
-        <div className="text-right hidden lg:block">
+        <div className="text-right whitespace-nowrap hidden 2xl:block">
           <p className="text-sm font-mono text-fg-secondary" suppressHydrationWarning>{timeStr}</p>
           <p className="text-xs text-fg-subtle" suppressHydrationWarning>{dateStr}</p>
         </div>
@@ -274,10 +290,6 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
           >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
           </svg>
-          <span
-            aria-hidden
-            className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full ring-2 ring-surface-raised"
-          />
         </Link>
 
         {/*

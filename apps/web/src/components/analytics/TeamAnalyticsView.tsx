@@ -154,7 +154,7 @@ export function TeamAnalyticsView() {
               placeholder="Search analyst…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-1.5 text-xs text-gray-200 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-indigo-500/60 w-44"
+              className="rounded-lg border border-gray-700/60 bg-surface-card px-3 py-1.5 text-xs text-gray-200 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-indigo-500/60 w-44"
             />
             <span className="text-xs font-medium uppercase tracking-wider text-gray-500">Sort</span>
             {SORT_OPTIONS.map((opt) => (

@@ -864,7 +864,7 @@ function RecommendedActionsSection({ actions }: { actions: RecommendedAction[] }
               </p>
             )}
             {a.risk && (
-              <p className="mt-1 text-xs text-amber-400/80 ml-[3.25rem]">
+              <p className="mt-1 text-xs text-amber-300 ml-[3.25rem]">
                 Risk: {a.risk}
               </p>
             )}

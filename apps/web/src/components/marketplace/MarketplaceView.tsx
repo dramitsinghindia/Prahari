@@ -136,10 +136,10 @@ function installedKey(type: string, id: string): string {
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 const SEVERITY_COLORS: Record<string, string> = {
-  critical: 'bg-red-900/40 text-red-300 border-red-700/60',
-  high:     'bg-orange-900/40 text-orange-300 border-orange-700/60',
-  medium:   'bg-yellow-900/40 text-yellow-300 border-yellow-700/60',
-  low:      'bg-blue-900/40 text-blue-300 border-blue-700/60',
+  critical: 'sev-critical',
+  high:     'sev-high',
+  medium:   'sev-medium',
+  low:      'sev-low',
   info:     'bg-slate-900/40 text-slate-300 border-slate-700/60',
 };
 
@@ -443,7 +443,7 @@ function UpstreamAttribution({ provenance }: { provenance: NonNullable<Marketpla
 
 function ItemCard({ item, installed, busy, onInstall, onUninstall }: ItemCardProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-zinc-700/60 bg-zinc-800/60 p-4 hover:border-zinc-600 transition-colors">
+    <div className="flex flex-col gap-3 rounded-xl border border-zinc-700/60 bg-surface-card p-4 hover:border-zinc-600 transition-colors">
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <h3 className="text-sm font-semibold text-zinc-100 leading-snug line-clamp-2">
@@ -462,7 +462,7 @@ function ItemCard({ item, installed, busy, onInstall, onUninstall }: ItemCardPro
       {item.executable === false && (
         <p className="rounded border border-amber-700/40 bg-amber-950/30 px-2 py-1.5 text-xs leading-relaxed text-amber-200/90">
           Not loaded by the detection engine — it cannot fire.{' '}
-          <span className="text-amber-200/70">{item.quarantine_reason}</span>
+          <span className="text-amber-300">{item.quarantine_reason}</span>
         </p>
       )}
 
@@ -1072,7 +1072,7 @@ export function MarketplaceView() {
             <div
               key={label}
               title={title}
-              className="rounded-xl border border-zinc-700/60 bg-zinc-800/60 p-4 text-center"
+              className="rounded-xl border border-zinc-700/60 bg-surface-card p-4 text-center"
             >
               <p className={clsx('text-3xl font-bold tabular-nums', color)}>{value}</p>
               <p className="mt-1 text-xs text-zinc-500">{label}</p>
@@ -1088,18 +1088,18 @@ export function MarketplaceView() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name, description, tag, MITRE ID, or item ID…"
-          className="flex-1 min-w-[240px] rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
+          className="flex-1 min-w-[240px] rounded-lg border border-zinc-700 bg-surface-card px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
         />
 
         {/* Type filter */}
-        <div className="flex gap-1 rounded-lg border border-zinc-700 bg-zinc-800 p-1">
+        <div className="flex gap-1 rounded-lg border border-zinc-700 bg-surface-card p-1">
           {(['all', 'playbook', 'detection', 'plugin'] as const).map((t) => (
             <button
               key={t}
               onClick={() => setTypeFilter(t)}
               className={clsx(
                 'rounded px-2.5 py-1.5 text-xs font-medium transition-colors capitalize',
-                typeFilter === t ? 'bg-zinc-600 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
+                typeFilter === t ? 'bg-zinc-700 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
               )}
             >
               {t === 'all' ? 'All' : `${t.charAt(0).toUpperCase() + t.slice(1)}s`}
@@ -1108,14 +1108,14 @@ export function MarketplaceView() {
         </div>
 
         {/* Source filter (core vs community) */}
-        <div className="flex gap-1 rounded-lg border border-zinc-700 bg-zinc-800 p-1">
+        <div className="flex gap-1 rounded-lg border border-zinc-700 bg-surface-card p-1">
           {(['all', 'core', 'community'] as const).map((s) => (
             <button
               key={s}
               onClick={() => setSourceFilter(s)}
               className={clsx(
                 'rounded px-2.5 py-1.5 text-xs font-medium transition-colors capitalize',
-                sourceFilter === s ? 'bg-zinc-600 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
+                sourceFilter === s ? 'bg-zinc-700 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
               )}
             >
               {s === 'all' ? 'All sources' : s}
@@ -1127,7 +1127,7 @@ export function MarketplaceView() {
             Separate from the tier chips below: tier is provenance, this is
             capability, and the two disagree in both directions. */}
         <div
-          className="flex gap-1 rounded-lg border border-zinc-700 bg-zinc-800 p-1"
+          className="flex gap-1 rounded-lg border border-zinc-700 bg-surface-card p-1"
           title="Installable = every entry you can install: the detection rules the engine loads, plus the playbooks and plugins, which are not rules. Reference only = present on disk and not loaded by the engine, so it cannot fire."
         >
           {([
@@ -1140,7 +1140,7 @@ export function MarketplaceView() {
               onClick={() => setRunsFilter(value)}
               className={clsx(
                 'rounded px-2.5 py-1.5 text-xs font-medium transition-colors',
-                runsFilter === value ? 'bg-zinc-600 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200',
+                runsFilter === value ? 'bg-zinc-700 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200',
               )}
             >
               {label}
@@ -1153,7 +1153,7 @@ export function MarketplaceView() {
             hand-authored detections don't get drowned in imported Sigma
             content. Users opt into imported/beta/community explicitly. */}
         <div
-          className="flex gap-1 rounded-lg border border-zinc-700 bg-zinc-800 p-1"
+          className="flex gap-1 rounded-lg border border-zinc-700 bg-surface-card p-1"
           title="Stable = native Prahari content. Imported = upstream rules (SigmaHQ, Splunk, Chronicle, CAR), parseable but not fixture-tested. Beta = working but partial. Community = third-party."
         >
           {(['all', 'stable', 'beta', 'imported', 'community'] as const).map((t) => {
@@ -1165,7 +1165,7 @@ export function MarketplaceView() {
                 onClick={() => setTierFilter(t)}
                 className={clsx(
                   'rounded px-2.5 py-1.5 text-xs font-medium transition-colors',
-                  tierFilter === t ? 'bg-zinc-600 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
+                  tierFilter === t ? 'bg-zinc-700 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
                 )}
               >
                 {label}
@@ -1181,7 +1181,7 @@ export function MarketplaceView() {
         <select
           value={severityFilter}
           onChange={(e) => setSeverityFilter(e.target.value)}
-          className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
+          className="rounded-lg border border-zinc-700 bg-surface-card px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
         >
           <option value="all">All severities</option>
           <option value="critical">Critical</option>
@@ -1194,7 +1194,7 @@ export function MarketplaceView() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
+            className="rounded-lg border border-zinc-700 bg-surface-card px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
           >
             <option value="all">All categories</option>
             {categoryOptions.map((c) => (
@@ -1226,7 +1226,7 @@ export function MarketplaceView() {
         <select
           value={sdkFilter}
           onChange={(e) => setSdkFilter(e.target.value as SdkFilter)}
-          className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
+          className="rounded-lg border border-zinc-700 bg-surface-card px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
           title="Filter plugins by SDK availability"
         >
           <option value="all">Any SDK</option>

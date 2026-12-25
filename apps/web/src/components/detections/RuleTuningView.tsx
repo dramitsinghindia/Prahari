@@ -54,10 +54,10 @@ const SUGGESTION_TONE: Record<TuningSuggestion, string> = {
 };
 
 const SEVERITY_TONE: Record<string, string> = {
-  critical: 'bg-red-500/15 text-red-300 border-red-500/40',
-  high: 'bg-orange-500/15 text-orange-300 border-orange-500/40',
-  medium: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
-  low: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
+  critical: 'sev-critical',
+  high: 'sev-high',
+  medium: 'sev-medium',
+  low: 'sev-low',
   info: 'bg-gray-500/15 text-gray-300 border-gray-500/40',
 };
 
@@ -242,7 +242,7 @@ export default function RuleTuningView({ initialSuggestion = 'all' }: RuleTuning
           <button
             type="button"
             onClick={() => mutate()}
-            className="rounded-lg border border-gray-700 bg-gray-800/60 px-3 py-1.5 text-sm text-gray-200 hover:bg-gray-700 transition-colors"
+            className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-sm text-gray-200 hover:bg-gray-700 transition-colors"
           >
             Refresh
           </button>
@@ -459,7 +459,7 @@ function FilterBar({
         onChange={(e) => onSearchChange(e.target.value)}
         placeholder="Search rules…"
         aria-label="Search rules"
-        className="w-56 rounded-lg border border-gray-700 bg-gray-800/60 px-3 py-1.5 text-sm text-gray-200 placeholder-gray-500 focus:border-blue-500 focus:outline-none"
+        className="w-56 rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-sm text-gray-200 placeholder-gray-500 focus:border-blue-500 focus:outline-none"
       />
 
       <label className="sr-only" htmlFor="suggestion-filter">
@@ -469,7 +469,7 @@ function FilterBar({
         id="suggestion-filter"
         value={suggestion}
         onChange={(e) => onSuggestionChange(e.target.value as SuggestionFilter)}
-        className="rounded-lg border border-gray-700 bg-gray-800/60 px-3 py-1.5 text-sm text-gray-200 focus:border-blue-500 focus:outline-none"
+        className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-sm text-gray-200 focus:border-blue-500 focus:outline-none"
       >
         {SUGGESTION_FILTERS.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -485,7 +485,7 @@ function FilterBar({
         id="severity-filter"
         value={severity}
         onChange={(e) => onSeverityChange(e.target.value as SeverityFilter)}
-        className="rounded-lg border border-gray-700 bg-gray-800/60 px-3 py-1.5 text-sm text-gray-200 focus:border-blue-500 focus:outline-none"
+        className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-sm text-gray-200 focus:border-blue-500 focus:outline-none"
       >
         {SEVERITY_FILTERS.map((s) => (
           <option key={s} value={s}>
@@ -697,7 +697,7 @@ function TuningRow({
         >
           <span
             className={clsx(
-              'inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform',
+              'inline-block h-4 w-4 transform rounded-full bg-[#ffffff] shadow-sm transition-transform',
               entry.auto_tune ? 'translate-x-4' : 'translate-x-0.5',
             )}
           />

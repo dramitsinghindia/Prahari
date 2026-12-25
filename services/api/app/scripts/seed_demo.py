@@ -1662,7 +1662,6 @@ async def _ensure_user(session, tenant: Tenant) -> User:
         role=DEMO_USER_ROLE,
         is_active=True,
         is_verified=True,
-        preferences={"theme": "dark"},
     )
     session.add(user)
     await session.flush()

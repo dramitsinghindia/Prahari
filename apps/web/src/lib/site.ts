@@ -21,13 +21,11 @@ export const DISCOVERY_KEYWORDS: readonly string[] = [
   "Prahari",
   "AI SOC",
   // Core value prop
-  "open source SOC",
-  "open-source security operations center",
+  "self-hosted SOC",
   "self-hosted SOC",
   "free SOC platform",
   "AGPL-3.0 license",
   "SIEM alternative",
-  "open source SIEM",
   // Platform capabilities
   "security operations",
   "SOC platform",
@@ -171,6 +169,5 @@ export const DISCOVERY_KEYWORDS: readonly string[] = [
   "log correlation",
   "security analytics",
   "open security",
-  "cybersecurity open source",
   "security community",
 ];

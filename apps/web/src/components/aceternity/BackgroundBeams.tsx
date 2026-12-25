@@ -31,10 +31,10 @@ export function BackgroundBeams({ className }: BackgroundBeamsProps) {
         // VelvetEdge background beams — emerald, sapphire, and a mint
         // highlight so the wash matches the hero gradient instead of the
         // legacy brand-blue palette.
-        ['M-380 -189C-380 -189 -312 216 152 343 616 470 684 875 684 875', '#064E3B'],
+        ['M-380 -189C-380 -189 -312 216 152 343 616 470 684 875 684 875', '#0E3070'],
         ['M-373 -197C-373 -197 -305 208 159 335 623 462 691 867 691 867', '#1E3A8A'],
-        ['M-366 -205C-366 -205 -298 200 166 327 630 454 698 859 698 859', '#34D399'],
-        ['M-359 -213C-359 -213 -291 192 173 319 637 446 705 851 705 851', '#064E3B'],
+        ['M-366 -205C-366 -205 -298 200 166 327 630 454 698 859 698 859', '#FFA733'],
+        ['M-359 -213C-359 -213 -291 192 173 319 637 446 705 851 705 851', '#0E3070'],
         ['M-352 -221C-352 -221 -284 184 180 311 644 438 712 843 712 843', '#1E3A8A'],
       ].map(([d, stroke], idx) => (
         <path

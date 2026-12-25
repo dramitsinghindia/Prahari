@@ -14,7 +14,7 @@ The questions on this page are the ones that come up most often in the [adoption
 
 ### What does Prahari actually do?
 
-Prahari is an open-source AI Security Operations Center. It does three things:
+Prahari is a self-hosted AI Security Operations Center. It does three things:
 
 1. **Pulls security signal in** from your existing stack — EDR, SIEM, identity providers, cloud audit logs, SaaS, network — through a click-and-connect [connector catalog](../connectors/).
 2. **Runs detection, fusion, and AI investigation** on that signal — Sigma-shaped detection rules, ML-based fusion, a LangGraph multi-agent investigation that builds a case end-to-end with full evidence and reasoning recorded to a replayable [Investigation Ledger](../concepts/cases).
@@ -28,7 +28,7 @@ First, **the agent is auditable**. Every prompt, response, tool call, evidence c
 
 Second, **the substrate is gated by a public, reproducible eval harness on every PR**. Most "AI SIEMs" claim accuracy without a way to verify it. We publish the dataset, the suites, the gates, and run them in CI on every commit. See [Benchmark](../benchmark).
 
-Third, **everything is open source under AGPL-3.0**. Self-host it, fork it, audit the code, embed it in an air-gapped network. There is no rug-pull because the only license is permissive.
+Third, **you can read what it runs**. The source is available under the AGPL-3.0, so you can self-host it, audit it, and run it on an air-gapped network.
 
 ### Is Prahari a SIEM, a SOAR, or an XDR?
 
@@ -43,7 +43,7 @@ In rough order of best-fit:
 - **Mid-market security teams** drowning in alerts they can't triage, with one or two analysts on rotation.
 - **MSSPs** running a SOC for multiple customers — see the multi-tenant + parent-tenant console.
 - **Internal SOCs at regulated enterprises** that need an auditable AI loop with hard autonomy boundaries.
-- **Open-source security engineers** who want a working substrate to build their own detection tooling on.
+- **Security engineers** who want a working substrate to build their own detection tooling on.
 
 If you have one analyst handling 50 alerts a day with no automation, Prahari will give you back time. If you have a 30-person tier-3 SOC with mature SOAR, Prahari is a force multiplier on your tier-1 / tier-2.
 

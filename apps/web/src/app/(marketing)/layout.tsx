@@ -18,7 +18,7 @@ import { Footer } from '@/components/landing/sections/Footer';
  * Before this refactor every (marketing) page imported `LandingNav`
  * and `landing/Footer` and rendered them in JSX. That meant:
  *   - 11 marketing pages plus a few standalones (`/benchmark`,
- *     `/why-open-source`, `/not-found`) had two *different* shells
+ *     `/not-found`) had two *different* shells
  *     than the landing page itself, which used `StickyNav` and
  *     `sections/Footer`. Visitors saw the nav rebuild and the footer
  *     re-label every time they crossed a route boundary (Platform vs
@@ -33,7 +33,7 @@ import { Footer } from '@/components/landing/sections/Footer';
  *   - The landing page (`apps/web/src/app/page.tsx`) renders the same
  *     pair directly because Next.js layouts don't cascade across route
  *     groups; `/` is *not* under `(marketing)`.
- *   - `/benchmark`, `/why-open-source`, and the branded `not-found.tsx`
+ *   - `/benchmark`, and the branded `not-found.tsx`
  *     also import the pair directly (they live at the app root, not
  *     inside the group).
  *   - The older `LandingNav` and `landing/Footer` files have been

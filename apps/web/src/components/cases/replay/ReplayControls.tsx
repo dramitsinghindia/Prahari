@@ -33,7 +33,7 @@ interface ReplayControlsProps {
 }
 
 const baseBtn =
-  'inline-flex items-center justify-center rounded-md border border-slate-700/70 bg-slate-800/50 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:hover:border-slate-700/70';
+  'inline-flex items-center justify-center rounded-md border border-slate-700/70 bg-surface-card px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:hover:border-slate-700/70';
 
 const accentBtn =
   'inline-flex items-center justify-center rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:border-emerald-400/60 disabled:opacity-40 disabled:hover:border-emerald-500/40';
@@ -143,7 +143,7 @@ export function ReplayControls({ controller, currentEvent }: ReplayControlsProps
           value={String(speed)}
           onChange={(e) => setSpeed(Number(e.target.value) as ReplaySpeed)}
           disabled={disabled}
-          className="rounded-md border border-slate-700/70 bg-slate-900/60 px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
+          className="rounded-md border border-slate-700/70 bg-surface-card px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
           aria-label="Replay speed"
         >
           {REPLAY_SPEEDS.map((s) => (

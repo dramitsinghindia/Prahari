@@ -156,7 +156,7 @@ export function CopilotDock() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 12 }}
             onClick={() => setOpen(true)}
-            className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-3 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-900/30 transition-colors hover:bg-emerald-400"
+            className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition-colors hover:bg-brand-700"
             aria-label="Open AI Copilot"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -340,7 +340,7 @@ export function CopilotDock() {
                   className={clsx(
                     'flex-none rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors',
                     input.trim() && !sending
-                      ? 'bg-emerald-500 text-emerald-950 hover:bg-emerald-400'
+                      ? 'bg-brand-600 text-white hover:bg-brand-700'
                       : 'bg-slate-800 text-slate-500',
                   )}
                   aria-label="Send"

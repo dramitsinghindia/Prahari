@@ -20,7 +20,7 @@ interface WavyBackgroundProps {
 
 // VelvetEdge wave strokes — emerald → mint → sapphire so the final-CTA
 // band reads as a jewel-tone gradient rather than the brand-blue legacy.
-const WAVE_STROKES = ['#064E3B', '#34D399', '#1E3A8A'] as const;
+const WAVE_STROKES = ['#0E3070', '#FFA733', '#1E3A8A'] as const;
 
 export function WavyBackground({
   children,

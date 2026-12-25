@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const fromL = FORMAT_LABELS[parsed.from];
   const toL = FORMAT_LABELS[parsed.to];
   const title = `${fromL} to ${toL} — free detection rule converter | Prahari`;
-  const description = `Convert ${fromL} detection rules to ${toL} instantly and for free, in your browser. Open source, no login. Part of Prahari.`;
+  const description = `Convert ${fromL} detection rules to ${toL} instantly and for free, in your browser. No login. Part of Prahari.`;
   const url = `${getPublicSiteUrl()}/tools/translate/${pair}`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 }
@@ -85,7 +85,7 @@ export default async function PairPage({ params }: PageProps) {
       </h1>
       <p style={{ color: "#8b93b7", fontSize: 16, marginTop: 10, maxWidth: 680 }}>
         Free, in-browser {fromL} → {toL} detection-rule converter. Paste your {fromL} rule below; the {toL} equivalent (and every
-        other dialect) is generated instantly. Deterministic, open source, no upload.
+        other dialect) is generated instantly. Deterministic, no upload.
       </p>
       <div style={{ marginTop: 24 }}>
         <TranslateTool initialFormat={parsed.from} />

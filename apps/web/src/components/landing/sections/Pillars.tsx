@@ -28,7 +28,7 @@ import { docs } from '@/lib/docs';
 import { cn } from '@/lib/utils';
 
 interface Pillar {
-  id: 'open-source' | 'graph-native' | 'agentic' | 'deploy';
+  id: 'transparent' | 'graph-native' | 'agentic' | 'deploy';
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   title: string;
   body: string;
@@ -40,9 +40,9 @@ interface Pillar {
 
 const PILLARS: ReadonlyArray<Pillar> = [
   {
-    id: 'open-source',
+    id: 'transparent',
     icon: ScrollText,
-    title: 'Open source and transparent',
+    title: 'Yours to run and inspect',
     body:
       'AGPL-3.0-licensed agent, public detection corpus, reproducible benchmark — every claim on this page maps to a file in the repo.',
     stat: String(EXECUTABLE_DETECTION_COUNT),

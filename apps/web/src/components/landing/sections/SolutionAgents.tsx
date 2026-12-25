@@ -241,7 +241,7 @@ export function SolutionAgents() {
                 // VelvetEdge funnel: triage → hunt is a sapphire → mint
                 // beam (informational handoff).
                 gradientStart="#1E3A8A"
-                gradientStop="#34D399"
+                gradientStop="#FFA733"
               />
               <AnimatedBeam
                 className="z-0"
@@ -254,7 +254,7 @@ export function SolutionAgents() {
                 // hunt → respond escalates to ruby (urgent action) so the
                 // colour signals the L2/L3 hand-off without breaking the
                 // two-jewel-tone-per-beam rule.
-                gradientStart="#34D399"
+                gradientStart="#FFA733"
                 gradientStop="#9F1239"
               />
             </>

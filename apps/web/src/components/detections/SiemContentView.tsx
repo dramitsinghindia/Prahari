@@ -115,7 +115,7 @@ export function SiemContentView() {
           type="button"
           onClick={() => void refresh()}
           disabled={refreshing}
-          className="rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-sm text-slate-200 hover:bg-slate-700 disabled:opacity-50"
+          className="rounded-md border border-slate-700 bg-surface-card px-3 py-1.5 text-sm text-slate-200 hover:bg-slate-700 disabled:opacity-50"
         >
           {refreshing ? 'Refreshing…' : 'Refresh inventory'}
         </button>

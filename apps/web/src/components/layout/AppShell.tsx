@@ -77,14 +77,10 @@ export function AppShell({ children, demoMode }: AppShellProps) {
             `metadata` export could not know the tenant for. */}
         <BrandedDocumentTitle />
         <Sidebar />
-        <div className="md:ml-60">
+        <div className="transition-[margin] duration-200 md:ml-[var(--sidebar-width)]">
           <TopBar demoOffset={demo} />
-          {/* Command-glow ambient tier (UI program Phase 1): aurora wash
-              bleeding from the top of the shell plus the blueprint grid,
-              both CSS-only pseudo-element layers behind content
-              (globals.css). Light theme runs them at whisper alpha. */}
-          <main className={`${topPadClass} console-aurora console-grid min-h-screen`}>
-            <div className="p-6">{children}</div>
+          <main className={`${topPadClass} console-aurora min-h-screen`}>
+            <div className="p-4 sm:p-6">{children}</div>
           </main>
         </div>
         {/*

@@ -377,7 +377,7 @@ function CatalogGrid({
         <section aria-labelledby="cat-popular">
           <h3
             id="cat-popular"
-            className="text-[11px] uppercase tracking-wider text-amber-300/80 font-semibold mb-2"
+            className="text-[11px] uppercase tracking-wider text-amber-300 font-semibold mb-2"
           >
             Most teams pick
           </h3>
@@ -503,7 +503,7 @@ function TroubleshootPanel({
           <p className="text-xs font-semibold uppercase tracking-wider text-red-300">
             Connection failed
           </p>
-          <p className="text-xs text-red-200/80 mt-1 break-words">
+          <p className="text-xs text-red-300 mt-1 break-words">
             {testResult.error ?? testResult.message ?? 'Unknown error'}
           </p>
         </div>
@@ -526,7 +526,7 @@ function TroubleshootPanel({
       )}
 
       {error && (
-        <p className="text-xs text-red-200/80">
+        <p className="text-xs text-red-300">
           Troubleshooter unavailable: {error}
         </p>
       )}
@@ -735,7 +735,7 @@ function OAuthPanel({
               type="button"
               onClick={handleConnect}
               disabled={connecting}
-              className="text-sm bg-emerald-500/90 hover:bg-emerald-400 text-white px-4 py-2 rounded-lg transition-colors disabled:opacity-60 flex items-center gap-2"
+              className="text-sm bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg transition-colors disabled:opacity-60 flex items-center gap-2"
             >
               {connecting && (
                 <span className="animate-spin w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full" />

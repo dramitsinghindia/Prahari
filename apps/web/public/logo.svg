@@ -2,10 +2,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64">
   <title>Prahari</title>
   <!-- A "P" hung from a Devanagari headline, with a watching eye in the bowl -->
-  <path d="M7 10H57M19 10V57M19 41H33.5A15.5 15.5 0 0 0 33.5 10" fill="none" stroke="#f0fdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="33.5" cy="25.5" r="5.5" fill="#34d399"/>
+  <path d="M7 10H57M19 10V57M19 41H33.5A15.5 15.5 0 0 0 33.5 10" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="33.5" cy="25.5" r="5.5" fill="#ff8a00"/>
   <g font-family="Inter, system-ui, sans-serif" font-weight="700" letter-spacing="-0.5">
-    <text x="74" y="42" font-size="30" fill="#f0fdf8">Prahari</text>
-    <text x="184" y="42" font-size="14" font-weight="500" fill="rgba(148,163,184,0.85)" letter-spacing="0.4">open-source</text>
+    <text x="74" y="42" font-size="30" fill="#ffffff">Prahari</text>
   </g>
 </svg>

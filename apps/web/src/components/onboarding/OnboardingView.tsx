@@ -174,7 +174,7 @@ export function OnboardingView() {
         transition={{ duration: 0.25, ease: 'easeOut' }}
         className="mb-10"
       >
-        <p className="text-xs uppercase tracking-wider text-blue-400/80 mb-2">
+        <p className="text-xs uppercase tracking-wider text-blue-300 mb-2">
           Getting started
         </p>
         <h1 className="text-3xl font-semibold text-gray-100 mb-3">
@@ -215,14 +215,14 @@ export function OnboardingView() {
               <h2 className="text-lg font-medium text-green-200 mb-1">
                 You&rsquo;re live — events are flowing
               </h2>
-              <p className="text-sm text-green-200/70">
+              <p className="text-sm text-green-300">
                 {healthyCount} connector{healthyCount === 1 ? '' : 's'} sending data. Detections,
                 cases, and the assistant are all reading from your live signal now.
               </p>
             </div>
             <Link
               href="/cases"
-              className="shrink-0 text-sm bg-green-600/90 hover:bg-green-500 text-white px-4 py-2 rounded-lg transition-colors"
+              className="shrink-0 text-sm bg-green-700 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors"
             >
               Open cases →
             </Link>

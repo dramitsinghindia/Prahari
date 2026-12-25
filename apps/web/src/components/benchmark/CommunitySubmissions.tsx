@@ -43,7 +43,7 @@ export function CommunitySubmissions() {
           </h3>
           <p className="mt-2 max-w-2xl text-sm text-gray-400">
             The dataset and the harness are AGPL-3.0 and reproducible. Any third
-            party &mdash; another open-source project, a vendor, or an
+            party &mdash; another project, a vendor, or an
             internal team &mdash; can run the same suite against the same
             200 incidents and submit a result. Accepted entries appear here.
           </p>

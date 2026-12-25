@@ -346,7 +346,7 @@ export function CommandPalette() {
                       >
                         <span className="flex-1 truncate">{item.label}</span>
                         {item.hint && (
-                          <span className="text-[11px] text-gray-600 group-aria-selected:text-blue-300/80 truncate max-w-[40%] text-right">
+                          <span className="text-[11px] text-gray-600 group-aria-selected:text-blue-300 truncate max-w-[40%] text-right">
                             {item.hint}
                           </span>
                         )}

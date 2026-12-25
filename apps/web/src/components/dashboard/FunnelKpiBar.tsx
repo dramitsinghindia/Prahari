@@ -122,8 +122,8 @@ function Tile({ label, value, delta, lowerIsBetter = false, unit, sampleCount }:
         : 'text-red-400';
 
   return (
-    <div className="bg-gray-900/60 border border-gray-800/60 rounded-xl p-4 min-w-0">
-      <p className="text-[11px] text-gray-500 font-medium uppercase tracking-wider truncate">
+    <div className="bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-4 min-w-0">
+      <p className="text-xs text-fg-muted truncate">
         {label}
       </p>
       <p
@@ -156,8 +156,8 @@ function Tile({ label, value, delta, lowerIsBetter = false, unit, sampleCount }:
 
 function LoadingTile({ label }: { label: string }) {
   return (
-    <div className="bg-gray-900/60 border border-gray-800/60 rounded-xl p-4 min-w-0">
-      <p className="text-[11px] text-gray-500 font-medium uppercase tracking-wider truncate">
+    <div className="bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-4 min-w-0">
+      <p className="text-xs text-fg-muted truncate">
         {label}
       </p>
       <div className="mt-2 h-7 w-20 rounded bg-gray-800/60 animate-pulse" />
@@ -205,7 +205,7 @@ export function FunnelKpiBar({
       <div>
         <div className="flex items-center justify-between mb-3">
           <div>
-            <h2 className="text-base font-semibold text-gray-100">
+            <h2 className="text-base font-semibold text-fg-heading">
               Operations Funnel
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -216,8 +216,8 @@ export function FunnelKpiBar({
         </div>
         <div className="rounded-xl border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-200">
           <p className="font-semibold">Funnel metrics unavailable</p>
-          <p className="mt-1 text-xs text-red-300/80">{errorMessage}</p>
-          <p className="mt-1 text-xs text-red-300/60">
+          <p className="mt-1 text-xs text-red-300">{errorMessage}</p>
+          <p className="mt-1 text-xs text-red-300">
             SWR will keep retrying every 4s; refresh the page if it persists.
           </p>
         </div>
@@ -229,7 +229,7 @@ export function FunnelKpiBar({
     return (
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-base font-semibold text-gray-100">Operations Funnel</h2>
+          <h2 className="text-base font-semibold text-fg-heading">Operations Funnel</h2>
           <span className="text-xs text-gray-500">Last {period}</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -247,7 +247,7 @@ export function FunnelKpiBar({
     <div>
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h2 className="text-base font-semibold text-gray-100">
+          <h2 className="text-base font-semibold text-fg-heading">
             Operations Funnel
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">

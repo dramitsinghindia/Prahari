@@ -205,7 +205,7 @@ export function RegulatoryClocksPanel({ caseId }: { caseId: string }) {
               onChange={(e) => setStartedAt(e.target.value)}
             />
           </label>
-          <button type="button" className="rounded bg-amber-600/80 px-3 py-1 text-white hover:bg-amber-500" onClick={start}>
+          <button type="button" className="rounded bg-amber-700 px-3 py-1 text-white hover:bg-amber-600" onClick={start}>
             Start
           </button>
           {error && <p className="text-red-300">{error}</p>}

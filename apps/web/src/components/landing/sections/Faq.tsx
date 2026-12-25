@@ -24,7 +24,7 @@
  * "what runs in production today" answer asserting beta deployments through
  * reference partners — an adopter claim nothing in this repository supports.
  * They are rewritten against the tree, and the two questions a reader of an
- * open-source SOC actually opens the page with (does it need a key, and how
+ * SOC actually opens the page with (does it need a key, and how
  * good is the model it ships with) are answered first.
  *
  * `faqJsonLd` in `apps/web/src/app/page.tsx` publishes the same pairs to
@@ -44,9 +44,9 @@ interface QA {
 
 const FAQS: ReadonlyArray<QA> = [
   {
-    q: 'Is Prahari really open source?',
+    q: 'What licence is Prahari under?',
     a:
-      'Yes — the agent, the connectors, the detection rules, the benchmark dataset, and every piece of infrastructure code are AGPL-3.0-licensed. There is no private fork.',
+      'The GNU AGPL-3.0. You may run and modify it; if you offer a modified version to others over a network, they are entitled to its source.',
   },
   {
     q: 'Do I need an API key to try it?',

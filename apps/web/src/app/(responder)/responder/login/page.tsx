@@ -106,7 +106,7 @@ function ResponderLoginInner() {
       <div className="flex-1 flex flex-col justify-center px-6 max-w-md mx-auto w-full">
         {/* Brand mark */}
         <div className="flex flex-col items-center text-center mb-12">
-          <div className="w-16 h-16 rounded-2xl bg-[#0b2a22] text-[#f0fdf8] flex items-center justify-center mb-5">
+          <div className="w-16 h-16 rounded-2xl bg-[#0b2d5b] text-[#ffffff] flex items-center justify-center mb-5">
             <Logo size={38} />
           </div>
           <h1 className="text-2xl font-semibold tracking-tight">

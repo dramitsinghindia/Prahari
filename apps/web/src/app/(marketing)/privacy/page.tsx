@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 /**
  * `/privacy` — privacy policy.
  *
- * Split into two halves: the open-source self-hosted distribution (where we
+ * Split into two halves: the self-hosted distribution (where we
  * collect nothing because we never see the bytes) and the managed waitlist
  * + marketing site at tryaisoc.com (where we do collect identity and
  * traffic data and need to say so). Last-updated date is checked into the

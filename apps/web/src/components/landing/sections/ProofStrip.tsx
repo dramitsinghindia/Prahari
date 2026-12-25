@@ -71,7 +71,7 @@ export function ProofStrip() {
           id="proof-strip-heading"
           className="font-velvet-display font-normal text-center text-xs uppercase tracking-[0.18em] text-velvet-content-tertiary"
         >
-          Built on the open-source stack you already trust
+          Built on infrastructure you already know
         </h2>
 
         <div className="relative mt-6">

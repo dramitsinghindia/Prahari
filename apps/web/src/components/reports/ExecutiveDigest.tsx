@@ -411,7 +411,7 @@ function KpiCard({
   sub?: string;
 }) {
   return (
-    <div className="rounded-lg border border-gray-700 bg-gray-800 p-4">
+    <div className="rounded-lg border border-gray-700 bg-surface-card p-4">
       <p className="text-xs text-gray-400">{label}</p>
       <p className="mt-1 text-2xl font-semibold text-white tabular-nums">{value}</p>
       {sub && <p className="mt-1 text-xs text-gray-500">{sub}</p>}

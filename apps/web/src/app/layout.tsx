@@ -19,19 +19,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: 'Prahari',
   title: {
-    default: 'Prahari — Open-Source AI Security Operations Center',
+    default: 'Prahari — Self-hosted AI Security Operations Center',
     template: '%s | Prahari',
   },
   description:
-    'Prahari is a free, self-hostable AI-powered Security Operations Center (SOC). Real-time threat detection, alert fusion, purple-team exercises, MITRE ATT&CK-aware autonomous investigation, and detection-as-code — AGPL-3.0-licensed and community-driven.',
+    'Prahari is a self-hosted AI-powered Security Operations Center (SOC). Real-time threat detection, alert fusion, purple-team exercises, MITRE ATT&CK-aware autonomous investigation, and detection-as-code — AGPL-3.0-licensed and community-driven.',
   keywords: [...DISCOVERY_KEYWORDS],
-  authors: [{ name: 'Prahari Community', url: 'https://github.com/dramitsinghindia/Prahari' }],
-  creator: 'Prahari Community',
+  authors: [{ name: 'Prahari', url: 'https://github.com/dramitsinghindia/Prahari' }],
+  creator: 'Prahari',
   publisher: 'Prahari',
   category: 'cybersecurity',
   classification: 'Security Software',
   openGraph: {
-    title: 'Prahari — Free, Open-Source AI Security Operations Center',
+    title: 'Prahari — Self-hosted AI Security Operations Center',
     description:
       'Self-hostable AI SOC with real-time threat detection, alert fusion, purple-team drills, MITRE ATT&CK investigation, and detection-as-code. AGPL-3.0-licensed.',
     type: 'website',
@@ -43,14 +43,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Prahari — open-source AI SOC platform for security operations teams',
+        alt: 'Prahari — self-hosted AI SOC platform for security operations teams',
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Prahari — Free Open-Source AI SOC Platform',
+    title: 'Prahari — Self-hosted AI SOC Platform',
     description:
       'AI-powered SOC: threat detection, alert fusion, purple team, MITRE ATT&CK mapping, detection-as-code, and eval harness in CI. Self-host for free.',
   },
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0a0d14',
+  themeColor: '#0b2d5b',
   width: 'device-width',
   initialScale: 1,
 };
@@ -98,7 +98,7 @@ const jsonLd = {
     {
       '@type': 'SoftwareApplication',
       name: 'Prahari',
-      alternateName: ['AI SOC', 'Prahari Platform', 'Open Source SOC'],
+      alternateName: ['AI SOC', 'Prahari Platform', 'Self-hosted SOC'],
       applicationCategory: 'SecurityApplication',
       applicationSubCategory: 'Security Operations Center',
       operatingSystem: 'Linux, macOS, Docker',
@@ -107,7 +107,7 @@ const jsonLd = {
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'USD',
-        description: 'Free, open-source, self-hostable',
+        description: 'Self-hosted',
       },
       url: siteUrl,
       downloadUrl: 'https://github.com/dramitsinghindia/Prahari',
@@ -138,7 +138,7 @@ const jsonLd = {
       '@type': 'WebSite',
       name: 'Prahari',
       url: siteUrl,
-      description: 'Open-source AI-powered Security Operations Center',
+      description: 'Self-hosted AI-powered Security Operations Center',
       potentialAction: {
         '@type': 'SearchAction',
         target: `${siteUrl}/search?q={search_term_string}`,
@@ -154,10 +154,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // Default to `data-theme="dark"` for SSR so that the markup React sends
+    // Default to `data-theme="light"` for SSR so that the markup React sends
     // matches what the bootstrap script will write before hydration. The
     // bootstrap script (rendered first thing inside <body>) flips this to
-    // light/system if the user previously chose so, before any pixels are
+    // dark/system if the user previously chose so, before any pixels are
     // painted — that's why we don't see a flash.
     // `font-console-vars` declares --font-inter and --font-mono, which the
     // Tailwind `sans` and `mono` stacks read. It replaces the two class names
@@ -168,7 +168,7 @@ export default function RootLayout({
     // here — a right-to-left page that paints left-to-right first and then
     // reflows is the most visible way a console announces it was translated
     // rather than built.
-    <html lang="en" dir="ltr" data-theme="dark" className="font-console-vars" suppressHydrationWarning>
+    <html lang="en" dir="ltr" data-theme="light" className="font-console-vars" suppressHydrationWarning>
       <body className="bg-surface-base text-fg-primary antialiased">
         <FontPreloads hrefs={CONSOLE_FONT_PRELOADS} />
         <script
@@ -202,10 +202,10 @@ export default function RootLayout({
                   fontSize: '0.875rem',
                 },
                 success: {
-                  iconTheme: { primary: '#22c55e', secondary: '#0a0d14' },
+                  iconTheme: { primary: '#22c55e', secondary: '#ffffff' },
                 },
                 error: {
-                  iconTheme: { primary: '#ef4444', secondary: '#0a0d14' },
+                  iconTheme: { primary: '#ef4444', secondary: '#ffffff' },
                 },
               }}
             />

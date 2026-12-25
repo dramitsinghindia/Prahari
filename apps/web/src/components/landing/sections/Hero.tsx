@@ -83,7 +83,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="inline-block h-1.5 w-1.5 rounded-full bg-velvet-emerald-mint motion-safe:shadow-[0_0_0_2px_rgba(52,211,153,0.25),0_0_8px_rgba(52,211,153,0.45)]"
               />
-              Open source
+              Self-hosted
               <span aria-hidden="true">·</span> AGPL-3.0
               <span aria-hidden="true">·</span> self-hosted
             </p>

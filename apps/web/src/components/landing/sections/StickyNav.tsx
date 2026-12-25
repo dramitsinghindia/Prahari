@@ -6,7 +6,7 @@
  * Originally written for the T6.5 landing page only, this component is now
  * the single nav used by the landing page (`apps/web/src/app/page.tsx`),
  * every page in the `(marketing)` route group, and every standalone
- * marketing surface (e.g. `/benchmark`, `/why-open-source`, the branded
+ * marketing surface (e.g. `/benchmark`, the branded
  * `not-found`). The older `LandingNav` was deleted as part of the
  * ISSUE-006 (Phases 6+) shell unification — the two had diverged into
  * subtly different link sets and footer pairings, and visitors saw the

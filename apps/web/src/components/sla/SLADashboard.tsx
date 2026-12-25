@@ -351,7 +351,7 @@ function SlaSummaryCards({
       {cards.map(({ label, value, hint }) => (
         <div
           key={label}
-          className="bg-gray-800 border border-gray-700 rounded-lg p-4"
+          className="bg-surface-card border border-gray-700 rounded-lg p-4"
         >
           <p className="text-gray-400 text-xs">{label}</p>
           <p
@@ -580,7 +580,7 @@ export function SLADashboard() {
       {!metrics && (
         <div
           role="alert"
-          className="rounded-md border border-gray-700 bg-gray-900/40 px-4 py-3 text-sm text-gray-300"
+          className="rounded-md border border-gray-700 bg-surface-card px-4 py-3 text-sm text-gray-300"
         >
           <h2 className="font-medium text-gray-200">
             {metricsError ? 'SLA metrics unavailable' : 'SLA metrics not measured yet'}

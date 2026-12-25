@@ -32,10 +32,10 @@ const TONE_CLASSES: Record<BadgeTone, string> = {
   warning: 'bg-amber-900/40 text-amber-200 border-amber-800',
   danger: 'bg-red-900/40 text-red-300 border-red-800',
   'severity-info': 'bg-slate-800 text-slate-300 border-slate-700',
-  'severity-low': 'bg-blue-900/40 text-blue-300 border-blue-800',
-  'severity-medium': 'bg-amber-900/40 text-amber-200 border-amber-800',
-  'severity-high': 'bg-orange-900/50 text-orange-300 border-orange-800',
-  'severity-critical': 'bg-red-900/60 text-red-200 border-red-700',
+  'severity-low': 'sev-low',
+  'severity-medium': 'sev-medium',
+  'severity-high': 'sev-high',
+  'severity-critical': 'sev-critical',
 };
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {

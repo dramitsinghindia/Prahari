@@ -74,10 +74,10 @@ function toneForConfidence(
 }
 
 const SEVERITY_BADGE: Record<string, string> = {
-  critical: 'bg-red-500/10 text-red-300 ring-red-500/40',
-  high: 'bg-orange-500/10 text-orange-300 ring-orange-500/40',
-  medium: 'bg-yellow-500/10 text-yellow-300 ring-yellow-500/40',
-  low: 'bg-blue-500/10 text-blue-300 ring-blue-500/40',
+  critical: 'sev-critical',
+  high: 'sev-high',
+  medium: 'sev-medium',
+  low: 'sev-low',
   info: 'bg-slate-500/10 text-slate-300 ring-slate-500/40',
 };
 

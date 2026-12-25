@@ -45,10 +45,10 @@ import { AutonomyScorecard } from '@/components/settings/AutonomyScorecard';
 
 const BLAST_TONE: Record<AutonomyBlastRadius, string> = {
   read: 'bg-emerald-500/10 text-emerald-300 ring-emerald-500/30',
-  low: 'bg-emerald-500/10 text-emerald-300 ring-emerald-500/30',
-  medium: 'bg-amber-500/10 text-amber-300 ring-amber-500/30',
-  high: 'bg-orange-500/10 text-orange-300 ring-orange-500/30',
-  critical: 'bg-red-500/10 text-red-300 ring-red-500/30',
+  low: 'sev-low',
+  medium: 'sev-medium',
+  high: 'sev-high',
+  critical: 'sev-critical',
   custom: 'bg-blue-500/10 text-blue-300 ring-blue-500/30',
   unknown: 'bg-gray-500/10 text-gray-300 ring-gray-500/30',
 };
@@ -163,9 +163,9 @@ export function AutonomyPolicyPanel() {
           {/* Said here as well as on the card, because this is the block that
               explains the sliders and a reader who stops at it would otherwise
               leave believing the thresholds govern a vendor call. */}
-          <p className="mt-3 text-[11px] text-amber-300/80">
+          <p className="mt-3 text-[11px] text-amber-300">
             These thresholds are advisory. Nothing in the response path reads{' '}
-            <code className="font-mono text-amber-200/80">
+            <code className="font-mono text-amber-300">
               prahari_autonomy_thresholds
             </code>{' '}
             today — whether a verb reaches a vendor unattended is decided by the
@@ -358,7 +358,7 @@ function ActionRow({
               onClick={onResetClick}
               disabled={resetting}
               className={clsx(
-                'rounded-lg border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs text-gray-200',
+                'rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-xs text-gray-200',
                 resetting
                   ? 'cursor-not-allowed opacity-60'
                   : 'hover:bg-gray-800',
@@ -437,7 +437,7 @@ function ActionRow({
                   setDraft(action.thresholds);
                   setReason('');
                 }}
-                className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
+                className="rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
               >
                 Discard
               </button>

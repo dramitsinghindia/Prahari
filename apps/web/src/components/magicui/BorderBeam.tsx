@@ -30,7 +30,7 @@ export function BorderBeam({
   // VelvetEdge defaults — emerald-mint head fading into sapphire tail.
   // Callers can still pass any hex (e.g. ruby for destructive surfaces)
   // since the colors flow through CSS custom properties.
-  colorFrom = '#34D399',
+  colorFrom = '#FFA733',
   colorTo = '#1E3A8A',
   delay = 0,
 }: BorderBeamProps) {

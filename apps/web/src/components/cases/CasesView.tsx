@@ -60,10 +60,10 @@ const MOCK_CASES: Case[] = Array.from({ length: 18 }, (_, i) => ({
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const SEVERITY_CONFIG = {
-  critical: { label: "Critical", className: "text-red-400 bg-red-500/10 border-red-500/20" },
-  high: { label: "High", className: "text-orange-400 bg-orange-500/10 border-orange-500/20" },
-  medium: { label: "Medium", className: "text-yellow-400 bg-yellow-500/10 border-yellow-500/20" },
-  low: { label: "Low", className: "text-blue-400 bg-blue-500/10 border-blue-500/20" },
+  critical: { label: "Critical", className: "sev-critical" },
+  high: { label: "High", className: "sev-high" },
+  medium: { label: "Medium", className: "sev-medium" },
+  low: { label: "Low", className: "sev-low" },
 };
 
 // Keyed on the six states `prahari_cases` permits. It used to name `open`,

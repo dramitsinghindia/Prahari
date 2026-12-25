@@ -206,12 +206,12 @@ export function PlaybooksGallery({ playbooks, initialFilters }: PlaybooksGallery
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search playbooks by name, tag, description…"
             aria-label="Search playbooks"
-            className="flex-1 rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:border-blue-500 focus:outline-none"
+            className="flex-1 rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:border-blue-500 focus:outline-none"
           />
         </div>
 
         <div
-          className="flex gap-1 rounded-lg border border-gray-700 bg-gray-900 p-1"
+          className="flex gap-1 rounded-lg border border-gray-700 bg-surface-card p-1"
           role="tablist"
           aria-label="Playbook source"
         >
@@ -308,9 +308,9 @@ export function PlaybooksGallery({ playbooks, initialFilters }: PlaybooksGallery
           const COLOR_MAP: Record<SeverityLevel, string> = {
             info:     'bg-blue-900/40 text-blue-300 border-blue-800',
             low:      'bg-gray-800/60 text-gray-300 border-gray-600',
-            medium:   'bg-yellow-900/40 text-yellow-300 border-yellow-800',
-            high:     'bg-orange-900/40 text-orange-300 border-orange-800',
-            critical: 'bg-red-900/60 text-red-200 border-red-700',
+            medium:   'sev-medium',
+            high:     'sev-high',
+            critical: 'sev-critical',
           };
           return (
             <FacetPill
@@ -507,9 +507,9 @@ function PlaybookRow({
   const SEVERITY_MINI: Record<SeverityLevel, string> = {
     info:     'bg-blue-900/40 text-blue-400 border-blue-800',
     low:      'bg-gray-800/60 text-gray-400 border-gray-700',
-    medium:   'bg-yellow-900/40 text-yellow-400 border-yellow-800',
-    high:     'bg-orange-900/40 text-orange-400 border-orange-800',
-    critical: 'bg-red-900/50 text-red-300 border-red-800',
+    medium:   'sev-medium',
+    high:     'sev-high',
+    critical: 'sev-critical',
   };
 
   return (

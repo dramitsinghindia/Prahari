@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/purple-team",
     "/responder",
     "/mesh",
-    "/why-open-source",
     "/marketplace",
     "/compliance",
     "/hunt",
@@ -24,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/copilot",
     "/graph",
   ];
-  // Note: Prahari is open source and self-hosted — there is no `/signup`
+  // Note: Prahari is self-hosted — there is no `/signup`
   // page. We do *not* list it here (don't ask search engines to crawl a
   // route we redirect away), but we 308 `/signup` → `/dashboard` in
   // apps/web/next.config.js so the public entry point (anonymous demo

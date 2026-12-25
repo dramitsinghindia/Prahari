@@ -41,7 +41,7 @@ export function EnabledToggle({ playbook }: { playbook: Playbook }) {
       }`}
     >
       <span
-        className={`inline-block h-3.5 w-3.5 rounded-full bg-white transition-transform ${
+        className={`inline-block h-3.5 w-3.5 rounded-full bg-[#ffffff] transition-transform ${
           playbook.enabled ? 'translate-x-4' : 'translate-x-1'
         }`}
       />

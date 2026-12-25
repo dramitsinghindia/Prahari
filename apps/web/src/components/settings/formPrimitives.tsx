@@ -115,7 +115,7 @@ export function Toggle({
       >
         <span
           className={clsx(
-            'inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform',
+            'inline-block h-5 w-5 transform rounded-full bg-[#ffffff] shadow transition-transform',
             checked ? 'translate-x-5' : 'translate-x-0.5',
           )}
         />

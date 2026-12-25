@@ -29,14 +29,13 @@ export function Logo({ size = 36, withWordmark = false, className }: LogoProps) 
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="33.5" cy="25.5" r="5.5" fill="#34D399" />
+        <circle cx="33.5" cy="25.5" r="5.5" fill="#FF8A00" />
       </svg>
       {withWordmark && (
         <span className="flex items-baseline gap-2 leading-none">
           <span className="font-velvet-display text-xl font-normal tracking-tight text-velvet-content-primary">
             Prahari
           </span>
-          <span className="text-xs font-medium text-velvet-content-tertiary">open-source</span>
         </span>
       )}
     </span>

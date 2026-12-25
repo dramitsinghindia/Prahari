@@ -28,17 +28,17 @@ interface Certificate {
 }
 
 const RISK_CONFIG: Record<RiskLevel, { label: string; className: string }> = {
-  critical: { label: 'Critical', className: 'text-red-400 bg-red-500/10 border-red-500/20' },
-  high: { label: 'High', className: 'text-orange-400 bg-orange-500/10 border-orange-500/20' },
-  medium: { label: 'Medium', className: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/20' },
-  low: { label: 'Low', className: 'text-blue-400 bg-blue-500/10 border-blue-500/20' },
+  critical: { label: 'Critical', className: 'sev-critical' },
+  high: { label: 'High', className: 'sev-high' },
+  medium: { label: 'Medium', className: 'sev-medium' },
+  low: { label: 'Low', className: 'sev-low' },
   info: { label: 'Info', className: 'text-gray-400 bg-gray-500/10 border-gray-500/20' },
 };
 
 const STATUS_COLOR: Record<Asset['status'], string> = {
   healthy: 'text-green-400 bg-green-500/10 border-green-500/20',
   warning: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-  critical: 'text-red-400 bg-red-500/10 border-red-500/20',
+  critical: 'sev-critical',
 };
 
 const CERT_STATUS_COLOR: Record<Certificate['status'], string> = {

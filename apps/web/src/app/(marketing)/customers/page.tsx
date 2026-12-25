@@ -113,7 +113,7 @@ export default function CustomersIndexPage() {
           ) : (
             <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-10">
               <p className="max-w-2xl text-sm leading-relaxed text-gray-400">
-                Prahari is an open-source project, so the deployments we know
+                Prahari is self-hosted, so the deployments we know
                 about are the ones people tell us about. If you are running it,
                 a case study is a pull request adding one file under{' '}
                 <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs text-gray-200">

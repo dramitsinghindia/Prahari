@@ -328,7 +328,7 @@ export function InvestigationLedger({
         <select
           value={resolvedRunId ?? ''}
           onChange={(e) => onSelectRun?.(e.target.value)}
-          className="rounded-md border border-slate-700/70 bg-slate-900/60 px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
+          className="rounded-md border border-slate-700/70 bg-surface-card px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
         >
           {runs.map((r) => (
             <option key={r.id} value={r.id} suppressHydrationWarning>
@@ -344,7 +344,7 @@ export function InvestigationLedger({
             <select
               value={kindFilter ?? ''}
               onChange={(e) => setKindFilter(e.target.value || null)}
-              className="rounded-md border border-slate-700/70 bg-slate-900/60 px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
+              className="rounded-md border border-slate-700/70 bg-surface-card px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
               aria-label="Filter by event kind"
             >
               <option value="">All kinds ({events?.length ?? 0})</option>
@@ -360,7 +360,7 @@ export function InvestigationLedger({
             <select
               value={agentFilter ?? ''}
               onChange={(e) => setAgentFilter(e.target.value || null)}
-              className="rounded-md border border-slate-700/70 bg-slate-900/60 px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
+              className="rounded-md border border-slate-700/70 bg-surface-card px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
               aria-label="Filter by agent"
             >
               <option value="">All agents</option>
@@ -373,14 +373,14 @@ export function InvestigationLedger({
           )}
           <button
             onClick={() => void exportLedger()}
-            className="rounded-md border border-slate-700/70 bg-slate-800/50 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600"
+            className="rounded-md border border-slate-700/70 bg-surface-card px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600"
             title="Export signed JSON for auditor handoff"
           >
             Export
           </button>
           <button
             onClick={() => void refreshEvents()}
-            className="rounded-md border border-slate-700/70 bg-slate-800/50 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600"
+            className="rounded-md border border-slate-700/70 bg-surface-card px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600"
             title="Refresh"
           >
             ↻

@@ -1,100 +1,122 @@
 @import "tailwindcss";
+@import "./palette.css";
 @config "../../tailwind.config.ts";
 @source "../../src";
 @source "../../../../packages/ui/src";
 
 /*
- * ─────────────────────── Theme tokens (WS-F1) ───────────────────────
- *
- * The console ships dark-by-default; light mode is opt-in via the user
- * preference toggle (mounted in `TopBar`) which writes either:
- *   <html data-theme="dark">
- *   <html data-theme="light">
- *   <html data-theme="system">  ← resolved into "dark" or "light" by the
- *                                  ThemeProvider before paint.
- *
- * The variables below cover the chrome surfaces a buyer encounters first
- * (body, AppShell, TopBar, Sidebar, marketing landing, dashboard welcome,
- * playbook gallery). The rest of the app is still dark-only by design —
- * see `apps/docs/docs/operations/theming.md` for the migration playbook
- * we use to roll surfaces over without a flag day.
- *
- * The tokens are referenced directly by `tailwind.config.ts` so that any
- * Tailwind utility built on these palettes (e.g. `bg-surface-card`,
- * `text-fg-secondary`, `border-surface-divider`) flips automatically
- * when `data-theme` changes.
+ * Theme tokens. The scheme is navy chrome, an orange accent, one blue for
+ * actions, and a light workspace by default. Dark is opt-in from the top bar
+ * and keeps the same navy. `palette.css` gives the raw Tailwind shades their
+ * meaning in each theme; these are the semantic names to prefer in new code.
+ * See `apps/docs/docs/operations/theming.md`.
  */
 
 :root,
 [data-theme="dark"] {
-  /* Surfaces — page bg up through hovered card */
-  --surface-base: #0a0d14;
-  --surface-raised: #11151f;
-  --surface-card: #141926;
-  --surface-hover: #1a2030;
-  --surface-subtle: #0d1119;
+  --surface-base: #071833;
+  --surface-raised: #0b2347;
+  --surface-card: #0d274f;
+  --surface-hover: #1b3762;
+  --surface-active: #2d4a72;
+  --surface-subtle: #091e3e;
+  --surface-border: rgba(148, 178, 222, 0.2);
+  --surface-divider: rgba(148, 178, 222, 0.12);
 
-  /* Landing-only gradient stops (T6.5). Mirrors
-     `docs/design/landing-page-design-tokens.md` §2.4. Hex stops match the
-     existing `brand.*` palette so a buyer-to-product transition keeps the
-     same hue family across the marketing site and the console. */
-  --landing-grad-hero: linear-gradient(to bottom right, #1d4ed8 0%, #0a0d14 80%);
-  --landing-grad-pillars: linear-gradient(to right, #3b82f6 0%, #8b5cf6 100%);
-  --landing-grad-cta: linear-gradient(to bottom right, #3b82f6 0%, #1d4ed8 100%);
+  --landing-grad-hero: linear-gradient(to bottom right, #154cb5 0%, #071833 80%);
+  --landing-grad-pillars: linear-gradient(to right, #3272fa 0%, #8b5cf6 100%);
+  --landing-grad-cta: linear-gradient(to bottom right, #3272fa 0%, #154cb5 100%);
 
-  /* Borders / dividers — slate-400 with low alpha so they tint the surface
-     instead of cutting hard lines. */
-  --surface-border: rgba(148, 163, 184, 0.12);
-  --surface-divider: rgba(148, 163, 184, 0.08);
+  --fg-primary: #eef3fb;
+  --fg-secondary: #c5d1e4;
+  --fg-muted: #a5b5cf;
+  --fg-subtle: #9dadc8;
+  --fg-inverse: #0b2d5b;
+  --fg-heading: #ffffff;
 
-  /* Foregrounds — high → muted */
-  --fg-primary: #e2e8f0;     /* slate-200,  body text default */
-  --fg-secondary: #cbd5e1;   /* slate-300,  paragraph copy */
-  --fg-muted: #9ca3af;       /* gray-400,   captions, labels */
-  --fg-subtle: #6b7280;      /* gray-500,   timestamps, helper text */
-  --fg-inverse: #0f172a;     /* slate-900,  text on light buttons */
-
-  /* Compatibility: legacy --background / --foreground used by `body`. */
   --background: var(--surface-base);
   --foreground: var(--fg-primary);
-
-  /* Selection — slightly brand-tinted for both themes. */
-  --selection-bg: rgba(59, 130, 246, 0.35);
+  --selection-bg: rgba(255, 138, 0, 0.35);
   --selection-fg: #ffffff;
-
-  /* Scrollbar — semi-transparent so the same rule works in both themes. */
-  --scrollbar-thumb: rgba(255, 255, 255, 0.1);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+  --scrollbar-thumb: rgba(165, 181, 207, 0.25);
+  --scrollbar-thumb-hover: rgba(165, 181, 207, 0.45);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 [data-theme="light"] {
-  /* Surfaces — paper-white base, slightly tinted raised/card so cards have
-     definition without a hard shadow. */
-  --surface-base: #f8fafc;       /* slate-50,  page bg */
-  --surface-raised: #ffffff;     /* card containers */
-  --surface-card: #ffffff;       /* same as raised, kept distinct so we
-                                    can introduce a subtle tint later
-                                    without touching consumers */
-  --surface-hover: #eef2f7;      /* slate-100/200, hovered rows */
-  --surface-subtle: #f1f5f9;     /* slate-100, deeper tint */
+  --surface-base: #f2f5fa;
+  --surface-raised: #ffffff;
+  --surface-card: #ffffff;
+  --surface-hover: #e9eff8;
+  --surface-active: #dbe7fe;
+  --surface-subtle: #f7f9fc;
+  --surface-border: #dbe3ee;
+  --surface-divider: #e8edf5;
 
-  --surface-border: rgba(15, 23, 42, 0.12);
-  --surface-divider: rgba(15, 23, 42, 0.06);
-
-  --fg-primary: #0f172a;         /* slate-900 */
-  --fg-secondary: #334155;       /* slate-700 */
-  --fg-muted: #64748b;           /* slate-500 */
-  --fg-subtle: #94a3b8;          /* slate-400 */
-  --fg-inverse: #f8fafc;
+  --fg-primary: #0f172a;
+  --fg-secondary: #334155;
+  --fg-muted: #4e5c77;
+  --fg-subtle: #55637d;
+  --fg-inverse: #ffffff;
+  --fg-heading: #0b2d5b;
 
   --background: var(--surface-base);
   --foreground: var(--fg-primary);
-
-  --selection-bg: rgba(37, 99, 235, 0.18);
+  --selection-bg: rgba(26, 95, 224, 0.18);
   --selection-fg: #0f172a;
+  --scrollbar-thumb: rgba(11, 45, 91, 0.22);
+  --scrollbar-thumb-hover: rgba(11, 45, 91, 0.4);
+  --card-shadow: 0 1px 3px rgba(11, 45, 91, 0.08);
+}
 
-  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
-  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.32);
+/* Navigation chrome is navy in both themes. The element also carries
+   `data-theme="dark"`, so its text takes the on-dark shades. */
+.console-chrome {
+  --surface-raised: #0b2d5b;
+  --surface-subtle: #08244b;
+  --surface-hover: #1c3c69;
+  --surface-active: #2d4a72;
+  --surface-border: #20416e;
+  --fg-muted: #c3d0e4;
+  --fg-subtle: #9fb1cd;
+}
+
+:root {
+  --accent: #ff8a00;
+  --sidebar-width: 15rem;
+}
+
+:root[data-sidebar="collapsed"] {
+  --sidebar-width: 4rem;
+}
+
+/* A translucent fill layers over a dark page; on a light one it is only grey.
+   Cards are white, and what is inset in a card is the subtle surface. */
+[data-theme="light"] :is([class^="bg-gray-900/"], [class*=" bg-gray-900/"], [class^="bg-slate-900/"], [class*=" bg-slate-900/"], [class^="bg-zinc-900/"], [class*=" bg-zinc-900/"]):not(:hover) {
+  background-color: var(--surface-card);
+}
+
+[data-theme="light"] :is([class*="border-gray-800/"], [class*="border-slate-800/"], [class*="border-zinc-800/"], [class*="border-gray-700/"], [class*="border-slate-700/"]) {
+  border-color: var(--surface-border);
+}
+
+[data-theme="light"] :is(.bg-black\/10, .bg-black\/20, .bg-black\/30, .bg-black\/40) {
+  background-color: var(--surface-subtle);
+}
+
+/* Severity tags: one solid fill per level, identical on every page. Text is
+   whichever of navy and white passes AA on it. */
+:is(.sev-critical, .sev-high, .sev-medium, .sev-low) {
+  border-color: transparent;
+  --tw-ring-color: transparent;
+  font-weight: 700;
+}
+.sev-critical { background-color: #dc2626; color: #ffffff; }
+.sev-high { background-color: #fb923c; color: #0f172a; }
+.sev-medium { background-color: #fde047; color: #0f172a; }
+.sev-low { background-color: #dbe7fe; color: #154cb5; }
+:is(.sev-critical, .sev-high, .sev-medium, .sev-low) > .rounded-full {
+  background-color: currentColor;
 }
 
 * {
@@ -106,11 +128,11 @@ html {
   /* Tells form controls (date pickers, scroll bars on Safari, etc.) which
      theme to render. The ThemeProvider keeps `data-theme` in sync, but
      `color-scheme` lets the UA chrome match without the toggle running. */
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-  color-scheme: light;
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -147,7 +169,7 @@ body {
 
 /* Focus */
 :focus-visible {
-  outline: 2px solid rgb(59, 130, 246);
+  outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -359,16 +381,16 @@ code {
  */
 
 .velvet-root {
-  --velvet-surface-base: #0f0f14;
-  --velvet-surface-raised: #181820;
-  --velvet-surface-sunken: #0a0a0e;
-  --velvet-surface-overlay: #22222e;
+  --velvet-surface-base: #071833;
+  --velvet-surface-raised: #0B2347;
+  --velvet-surface-sunken: #051226;
+  --velvet-surface-overlay: #14315C;
   --velvet-content-primary: #f0edf5;
   --velvet-content-secondary: #c8c2d6;
   --velvet-content-tertiary: #8e879e;
-  --velvet-emerald: #064e3b;
-  --velvet-emerald-light: #065f46;
-  --velvet-emerald-mint: #34d399;
+  --velvet-emerald: #0E3070;
+  --velvet-emerald-light: #154CB5;
+  --velvet-emerald-mint: #FFA733;
   --velvet-ruby: #9f1239;
   --velvet-ruby-light: #be123c;
   --velvet-ruby-soft: #fb7185;
@@ -382,7 +404,7 @@ code {
 /* Tinted text-selection on landing surfaces so the cursor caret picks up
    the emerald accent rather than the console's blue. */
 .velvet-root ::selection {
-  background: rgba(52, 211, 153, 0.32);
+  background: rgba(255, 138, 0, 0.32);
   color: #f0edf5;
 }
 
@@ -418,16 +440,16 @@ code {
   /* Brand-tinted translucent panel + border for `.surface-glass`.
      fg-primary (#e2e8f0) over this fill composited on the darkest console
      backdrop (#0a0d14) measures ≥ 12:1; fg-secondary ≥ 9:1. */
-  --surface-glass-fill: rgba(17, 22, 34, 0.72);
-  --surface-glass-border: rgba(96, 165, 250, 0.22);
+  --surface-glass-fill: rgba(13, 39, 79, 0.86);
+  --surface-glass-border: rgba(148, 178, 222, 0.24);
 }
 
 [data-theme="light"] {
   /* Light theme keeps the glass readable rather than pretty-translucent:
      a near-white fill with the same brand-tinted border family.
      fg-primary (#0f172a) over the fill ≥ 13:1. */
-  --surface-glass-fill: rgba(248, 250, 252, 0.82);
-  --surface-glass-border: rgba(37, 99, 235, 0.28);
+  --surface-glass-fill: rgba(255, 255, 255, 0.94);
+  --surface-glass-border: #dbe3ee;
 }
 
 /* Glass surface helper. Sets fill + blur + border-COLOR; consumers bring
@@ -441,53 +463,8 @@ code {
   -webkit-backdrop-filter: blur(14px);
 }
 
-/* Aurora wash — layered radial gradients bleeding from the top of the
-   container. Applied to the app shell's main column and the dashboard.
-   `isolation` + z-index:-1 keeps the layer behind content without any
-   consumer z-index bookkeeping; `pointer-events: none` keeps it inert. */
-.console-aurora {
-  position: relative;
-  isolation: isolate;
-}
-
-.console-aurora::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: min(480px, 60vh);
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(900px 420px at 18% -12%, rgba(59, 130, 246, 0.16), transparent 62%),
-    radial-gradient(720px 400px at 74% -16%, rgba(139, 92, 246, 0.12), transparent 62%),
-    radial-gradient(560px 340px at 48% -8%, rgba(34, 197, 94, 0.05), transparent 60%);
-}
-
-/* The light theme keeps the wash but at whisper level — the paper-white
-   base amplifies chroma, so the same alphas would read as a stain. */
-[data-theme="light"] .console-aurora::before {
-  background:
-    radial-gradient(900px 420px at 18% -12%, rgba(59, 130, 246, 0.08), transparent 62%),
-    radial-gradient(720px 400px at 74% -16%, rgba(139, 92, 246, 0.06), transparent 62%),
-    radial-gradient(560px 340px at 48% -8%, rgba(34, 197, 94, 0.03), transparent 60%);
-}
-
-/* Ambient blueprint grid — an SVG line pattern at ~0.07 opacity, fading
-   out by two viewport-heights so deep scrolling pages return to the flat
-   base. Pairs with (and layers under) the aurora on the same element. */
-.console-grid::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0v48' fill='none' stroke='%2360a5fa' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black, transparent 200vh);
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent 200vh);
-}
-
+/* The shell's main column is flat: the cards carry the structure. */
+.console-aurora,
 .console-grid {
   position: relative;
   isolation: isolate;

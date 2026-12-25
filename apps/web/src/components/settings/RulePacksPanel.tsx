@@ -176,7 +176,7 @@ export function RulePacksPanel() {
         </div>
 
         {childrenUnavailable ? (
-          <p data-testid="rule-packs-children-unavailable" className="text-xs text-amber-300/80">
+          <p data-testid="rule-packs-children-unavailable" className="text-xs text-amber-300">
             Could not read the tenants you manage, so assignment is unavailable
             on this page load. The packs below are unaffected.
           </p>

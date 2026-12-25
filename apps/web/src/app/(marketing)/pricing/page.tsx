@@ -108,7 +108,7 @@ const TIERS: ReadonlyArray<Tier> = [
 
 const FAQS: Array<{ q: string; a: string }> = [
   {
-    q: 'Is the open-source tier really feature-complete?',
+    q: 'Is the self-hosted tier really feature-complete?',
     a: 'Yes — every detection rule, connector, agent, playbook, and infrastructure module ships under AGPL-3.0. The managed tier exists to absorb the ops burden (keys, backups, upgrades, on-call). There is no private fork that lags behind the public one.',
   },
   {
@@ -117,7 +117,7 @@ const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: 'Can you host Prahari in a sovereign-cloud region (e.g. AWS GovCloud, Azure Germany)?',
-    a: 'Yes — the Enterprise tier covers this. We use the same Terraform modules the open-source distribution ships, pointed at the region you require. Compliance posture is what your auditor signs off on (we surface the controls; we are not yet the audited entity).',
+    a: 'Yes — the Enterprise tier covers this. We use the same Terraform modules the self-hosted distribution ships, pointed at the region you require. Compliance posture is what your auditor signs off on (we surface the controls; we are not yet the audited entity).',
   },
   {
     q: 'How is the Team tier billed?',

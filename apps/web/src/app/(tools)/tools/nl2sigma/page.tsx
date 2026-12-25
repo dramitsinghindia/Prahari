@@ -6,11 +6,11 @@ import { Nl2SigmaTool } from "./Nl2SigmaTool";
 export const metadata: Metadata = {
   title: "Natural language to Sigma rule generator | Prahari",
   description:
-    "Describe a threat in plain English and get a Sigma detection rule plus Splunk SPL, Microsoft Sentinel KQL, and Elastic ES|QL equivalents. Free, in-browser, open source.",
+    "Describe a threat in plain English and get a Sigma detection rule plus Splunk SPL, Microsoft Sentinel KQL, and Elastic ES|QL equivalents. Free, in your browser.",
   alternates: { canonical: `${getPublicSiteUrl()}/tools/nl2sigma` },
   openGraph: {
     title: "Natural language to Sigma rule generator | Prahari",
-    description: "Plain English → Sigma + SPL + KQL + ES|QL. Free & open source.",
+    description: "Plain English → Sigma + SPL + KQL + ES|QL. Free to use.",
     url: `${getPublicSiteUrl()}/tools/nl2sigma`,
   },
 };

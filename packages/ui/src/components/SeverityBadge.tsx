@@ -13,22 +13,22 @@ const SEVERITY_CONFIG: Record<string, { label: string; dot: string; badge: strin
   critical: {
     label: 'Critical',
     dot: 'bg-red-500',
-    badge: 'bg-red-500/20 text-red-400 border border-red-500/30',
+    badge: 'sev-critical border',
   },
   high: {
     label: 'High',
     dot: 'bg-orange-500',
-    badge: 'bg-orange-500/20 text-orange-400 border border-orange-500/30',
+    badge: 'sev-high border',
   },
   medium: {
     label: 'Medium',
     dot: 'bg-yellow-500',
-    badge: 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30',
+    badge: 'sev-medium border',
   },
   low: {
     label: 'Low',
     dot: 'bg-blue-500',
-    badge: 'bg-blue-500/20 text-blue-400 border border-blue-500/30',
+    badge: 'sev-low border',
   },
   info: {
     label: 'Info',
@@ -65,7 +65,7 @@ export function SeverityBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full font-medium ${sizeClass} ${config.badge} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded font-medium ${sizeClass} ${config.badge} ${className}`}
     >
       {showDot && <span className={`h-1.5 w-1.5 rounded-full ${config.dot}`} />}
       {config.label}

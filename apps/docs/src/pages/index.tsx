@@ -124,7 +124,7 @@ const COMPARE_HEADERS = [
 
 const COMPARE_ROWS: ReadonlyArray<{ feature: string; cells: CompareCell[] }> = [
   {
-    feature: 'Open-source (AGPL-3.0) and self-hostable',
+    feature: 'Self-hosted, with its source available',
     cells: [
       { kind: 'yes', label: 'Yes — AGPL-3.0' },
       { kind: 'yes', label: 'Yes — GPLv2' },
@@ -204,7 +204,7 @@ function ComparisonTable() {
     <div className="container margin-vert--xl">
       <h2 className={styles.sectionTitle}>How Prahari compares</h2>
       <p className={styles.sectionLede}>
-        Prahari is open-source and self-hostable, and every agent decision is
+        Prahari runs on your own infrastructure, and every agent decision is
         recorded in the investigation ledger. Closed-source AI SOCs run on
         vendor infrastructure and do not expose the agent loop, which makes
         them harder to review under SOC 2, ISO 27001, or DORA controls.
@@ -255,7 +255,7 @@ export default function Home(): React.JSX.Element {
   return (
     <Layout
       title={siteConfig.title}
-      description="An open-source AI SOC platform. Agent decisions are recorded in an investigation ledger and a public eval harness is run on every PR targeting main / develop. AGPL-3.0-licensed and self-hostable, with built-in UEBA, honeytokens, purple-team emulation, and SOC 2 / ISO 27001 / NIST CSF compliance reporting.">
+      description="A self-hosted AI SOC platform. Agent decisions are recorded in an investigation ledger and a public eval harness is run on every PR targeting main / develop. AGPL-3.0-licensed and self-hostable, with built-in UEBA, honeytokens, purple-team emulation, and SOC 2 / ISO 27001 / NIST CSF compliance reporting.">
       <HomepageHeader />
       <main>
         <ComparisonTable />

@@ -166,7 +166,7 @@ function StartPanel({
         action={
           <a
             href="/connectors"
-            className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white"
+            className="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white"
           >
             Connect a source
           </a>
@@ -219,7 +219,7 @@ function StartPanel({
           type="button"
           onClick={start}
           disabled={submitting || !connectorId}
-          className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
           {submitting ? 'Starting...' : 'Evaluate on my history'}
         </button>

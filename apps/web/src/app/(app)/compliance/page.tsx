@@ -83,7 +83,7 @@ export default function CompliancePage() {
           <Link
             key={fw.id}
             href={`/compliance/${fw.id}`}
-            className="block bg-gray-800 border border-gray-700 rounded-lg p-5 hover:border-blue-500 hover:bg-gray-750 transition-all group"
+            className="block bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-5 hover:border-brand-500 transition-all group"
           >
             <div className="flex items-start justify-between mb-3">
               <h2 className="text-white font-semibold text-base group-hover:text-blue-400 transition-colors">
