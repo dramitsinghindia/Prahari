@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The Windows installer runs its preflight checks.** `preflight.ps1` had no
+  byte-order mark, so Windows PowerShell 5.1 could not parse it and the disk,
+  memory and Docker checks were skipped with a warning.
+
 - **Enriching an alert no longer reloads the CA bundle for every internal
   call.** The read is synchronous and held up every other triage meanwhile.
 - **A Windows checkout keeps LF line endings.** The CRLF default changed every

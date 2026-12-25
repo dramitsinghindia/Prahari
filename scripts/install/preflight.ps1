@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Prahari preflight checks for Windows.
 

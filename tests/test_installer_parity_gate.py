@@ -352,3 +352,15 @@ def test_windows_uninstaller_tears_down_the_stack_the_installer_starts() -> None
     assert "'docker-compose.yml'" in code or '"docker-compose.yml"' in code, (
         "uninstall.ps1 never brings down the root docker-compose.yml project, which is the one install.ps1 starts."
     )
+
+
+@pytest.mark.parametrize("rel", ["install.ps1", "uninstall.ps1", "scripts/install/preflight.ps1"])
+def test_a_powershell_script_with_non_ascii_text_carries_a_bom(rel: str) -> None:
+    """Windows PowerShell 5.1 reads a script without one as ANSI.
+
+    An em dash then ends in a character PowerShell takes for a closing double
+    quote, so the first message holding one is a parse error. That is how the
+    installer came to skip its own disk and memory checks.
+    """
+    raw = (REPO / rel).read_bytes()
+    assert raw.isascii() or raw.startswith(b"\xef\xbb\xbf"), f"{rel} has non-ASCII text and no BOM"
