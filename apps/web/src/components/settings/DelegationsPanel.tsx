@@ -204,7 +204,7 @@ export function DelegationsPanel() {
         </p>
 
         {childrenUnavailable ? (
-          <p data-testid="delegations-children-unavailable" className="text-xs text-amber-300/80">
+          <p data-testid="delegations-children-unavailable" className="text-xs text-amber-300">
             Could not read the tenants you manage, so new grants are
             unavailable on this page load. Existing grants below are
             unaffected, and tenants are shown by id rather than name.

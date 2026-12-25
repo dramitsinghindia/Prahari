@@ -1,6 +1,6 @@
 import { SLADashboard } from '@/components/sla/SLADashboard';
 
-export const metadata = { title: 'SLA Tracking' };
+export const metadata = { title: 'Response Targets' };
 
 export default function SLAPage() {
   return (

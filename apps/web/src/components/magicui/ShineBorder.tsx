@@ -26,7 +26,7 @@ export function ShineBorder({
   // VelvetEdge defaults — emerald → mint → sapphire tri-stop. Per spec
   // rule 7 the consumer should not stack a third jewel tone on the same
   // card body; the tail returns to the emerald hue family on purpose.
-  colors = ['#064E3B', '#34D399', '#1E3A8A'],
+  colors = ['#0E3070', '#FFA733', '#1E3A8A'],
 }: ShineBorderProps) {
   const prefersReducedMotion = useReducedMotion();
   if (prefersReducedMotion) {

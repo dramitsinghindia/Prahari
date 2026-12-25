@@ -6,7 +6,7 @@ description: How the Prahari managed beta works — what's deployed, how a custo
 
 # Managed instance (`tryaisoc.com`)
 
-Prahari is open source and self-hostable, but for teams who want a SOC up
+Prahari is self-hosted, but for teams who want a SOC up
 and running today — without owning the infrastructure — we run a
 **managed beta** at [`tryaisoc.com`](https://tryaisoc.com). This page
 documents how it works, who it's for, and the operational shape of the
@@ -193,7 +193,7 @@ Three things follow, and the panel states each of them:
   reason. It does not read `$0.00`, because a confident zero for a tenant
   nobody measured is indistinguishable from free storage.
 
-## Operator runbook (for the Prahari community)
+## Operator runbook (for whoever runs the instance)
 
 If you're operating the managed instance yourself, the relevant
 runbooks live here:

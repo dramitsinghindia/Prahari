@@ -738,7 +738,7 @@ export function RuleEditor({ mode, ruleId }: RuleEditorProps) {
           )}
 
           {/* Editor */}
-          <div className="overflow-hidden rounded-lg border border-gray-800 bg-[#0d1117]">
+          <div data-theme="dark" className="overflow-hidden rounded-lg border border-gray-800 bg-[#081b38] text-fg-primary">
             <div className="flex items-center justify-between border-b border-gray-800 px-3 py-2 text-xs text-gray-500">
               <span>
                 {LANGS.find((l) => l.id === language)?.label ?? 'Engine'} •
@@ -790,7 +790,7 @@ export function RuleEditor({ mode, ruleId }: RuleEditorProps) {
                 onClick={handleTest}
                 disabled={testing}
                 className={clsx(
-                  'rounded-md bg-emerald-500/90 px-3 py-1.5 text-xs font-medium text-white transition-colors',
+                  'rounded-md bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white transition-colors',
                   testing ? 'opacity-60' : 'hover:bg-emerald-500',
                 )}
               >
@@ -974,7 +974,7 @@ export function RuleEditor({ mode, ruleId }: RuleEditorProps) {
               >
                 <span
                   className={clsx(
-                    'inline-block h-4 w-4 transform rounded-full bg-white transition-transform',
+                    'inline-block h-4 w-4 transform rounded-full bg-[#ffffff] transition-transform',
                     enabled ? 'translate-x-4' : 'translate-x-0.5',
                   )}
                 />

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${getPublicSiteUrl()}/tools/noise` },
   openGraph: {
     title: "Alert noise calculator | Prahari",
-    description: "Estimate FP suppression and analyst hours saved. Free & open source.",
+    description: "Estimate FP suppression and analyst hours saved. Free to use.",
     url: `${getPublicSiteUrl()}/tools/noise`,
   },
 };

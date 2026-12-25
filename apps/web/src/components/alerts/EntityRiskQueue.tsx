@@ -757,7 +757,7 @@ export function EntityRiskQueue({ onViewAlerts }: { onViewAlerts?: () => void } 
 
         {queueError ? (
           <div className="flex flex-col items-center justify-center h-32 text-gray-500 gap-1 px-4 text-center">
-            <p className="text-sm text-amber-200/80">
+            <p className="text-sm text-amber-300">
               The entity queue could not be loaded.
             </p>
             <p className="text-[11px] text-gray-600">

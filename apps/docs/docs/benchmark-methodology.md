@@ -316,7 +316,7 @@ or open a PR; the harness exists precisely to surface those.
 
 ## 8. Limitations and threats to validity {#7-limitations}
 
-Open-source honesty: there are real things this eval cannot tell you.
+There are real things this eval cannot tell you.
 
 ### 8.1 Synthetic data is not production data
 
@@ -389,6 +389,6 @@ backing telemetry is the right path for parity — see
   for the planned expansions: token + USD telemetry (T2.4), public
   scoreboard (T5.4), weekly wet-eval CI (T5.5), and public-dataset
   fidelity benchmark (T5.3).
-- Open-source agent code lives under
+- The agent code lives under
   [`services/agents/`](https://github.com/dramitsinghindia/Prahari/tree/main/services/agents) —
   every wet-eval run drives the same code.

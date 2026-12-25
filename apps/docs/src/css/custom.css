@@ -3,12 +3,18 @@
  * Using the default Infima CSS variables.
  */
 
+/* The console's scheme: navy chrome, an orange line, one blue for links. */
 :root {
-  --ifm-color-primary: #2563eb;
-  --ifm-color-primary-dark: #1d4ed8;
-  --ifm-color-primary-darker: #1e40af;
-  --ifm-color-primary-darkest: #1e3a8a;
-  --ifm-color-primary-light: #3b82f6;
+  --ifm-color-primary: #1a5fe0;
+  --ifm-color-primary-dark: #154cb5;
+  --ifm-color-primary-darker: #123c8e;
+  --ifm-color-primary-darkest: #0b2d5b;
+  --ifm-color-primary-light: #3272fa;
+  --ifm-heading-color: #0b2d5b;
+  --ifm-navbar-background-color: #0b2d5b;
+  --ifm-navbar-link-color: #dbe7fe;
+  --ifm-navbar-link-hover-color: #ff8a00;
+  --ifm-footer-background-color: #08244b;
   --ifm-color-primary-lighter: #60a5fa;
   --ifm-color-primary-lightest: #93c5fd;
   --ifm-code-font-size: 95%;
@@ -16,6 +22,10 @@
 }
 
 [data-theme='dark'] {
+  --ifm-background-color: #071833;
+  --ifm-background-surface-color: #0b2347;
+  --ifm-heading-color: #ffffff;
+  --ifm-footer-background-color: #051226;
   --ifm-color-primary: #60a5fa;
   --ifm-color-primary-dark: #3b82f6;
   --ifm-color-primary-darker: #2563eb;
@@ -24,4 +34,25 @@
   --ifm-color-primary-lighter: #bfdbfe;
   --ifm-color-primary-lightest: #dbeafe;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+.navbar {
+  border-top: 3px solid #ff8a00;
+}
+
+/* The bar is navy in both themes, so what sits on it is light in both. */
+.navbar__title,
+.navbar__toggle,
+.navbar .clean-btn {
+  color: #ffffff;
+}
+
+.navbar__link--active {
+  color: #ffa733;
+}
+
+/* The mobile drawer takes the page's own surface. */
+.navbar-sidebar .menu__link,
+.navbar-sidebar .clean-btn {
+  color: var(--ifm-font-color-base);
 }

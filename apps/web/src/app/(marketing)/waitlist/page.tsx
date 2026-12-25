@@ -434,7 +434,7 @@ function SuccessCard() {
       </h2>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-300">
         We&apos;ll be in touch within 5 business days. In the meantime,
-        the entire substrate is open-source —{' '}
+        the whole platform can be self-hosted —{' '}
         <a
           href="https://github.com/dramitsinghindia/Prahari"
           target="_blank"

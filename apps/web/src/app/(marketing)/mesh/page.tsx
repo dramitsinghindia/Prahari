@@ -54,7 +54,7 @@ export default async function MeshPage() {
       <p style={{ color: "#8b93b7", fontSize: 18, marginTop: 12, maxWidth: 680 }}>
         Every Prahari install can make every other install smarter — without revealing its data. Instances opt in to gossip{" "}
         <strong>hashed</strong> IOC sightings and <strong>aggregate</strong> verdict signatures through a lightweight,
-        open-source hub. No raw indicators, no entities, no tenant data ever leave your perimeter.
+        self-hosted hub. No raw indicators, no entities, no tenant data ever leave your perimeter.
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 16, marginTop: 36 }}>
@@ -87,7 +87,7 @@ export default async function MeshPage() {
       <section style={{ marginTop: 40 }}>
         <h2 style={{ fontSize: 22, fontWeight: 700 }}>Trust the code, not a promise</h2>
         <p style={{ color: "#8b93b7", fontSize: 15, marginTop: 8, maxWidth: 680 }}>
-          The mesh is opt-in, the hub is open source, and <code>mesh preview</code> shows exactly what would leave your
+          The mesh is opt-in, you can run the hub yourself, and <code>mesh preview</code> shows exactly what would leave your
           instance before you enable it. Read the{" "}
           <a href="https://github.com/dramitsinghindia/Prahari/blob/main/docs/architecture/mesh.md" style={{ color: "#c4cae0" }}>
             threat model

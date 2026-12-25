@@ -8,7 +8,7 @@ import { CONNECTOR_COUNT } from '@/data/connectorCount';
  * `/about` — short, opinionated company page.
  *
  * Buyers in regulated procurement need three pieces of information before
- * they can route an open-source project past their committee: who builds
+ * they can route a project past their committee: who builds
  * it, what licence governs it, and how to verify both. The page is
  * intentionally short and links straight to the source of truth (GitHub,
  * LICENSE, SECURITY.md, MAINTAINERS.md) rather than reiterating it.
@@ -17,12 +17,12 @@ import { CONNECTOR_COUNT } from '@/data/connectorCount';
 export const metadata: Metadata = {
   title: 'About — Prahari',
   description:
-    'Prahari is an AGPL-3.0-licensed open-source AI Security Operations Center maintained by an independent community. Self-host the full stack or join the managed waitlist.',
+    'Prahari is an AGPL-3.0-licensed self-hosted AI Security Operations Center. Self-host the full stack or join the managed waitlist.',
   alternates: { canonical: '/about' },
   openGraph: {
-    title: 'About Prahari — open-source AI SOC',
+    title: 'About Prahari — self-hosted AI SOC',
     description:
-      'Independent, AGPL-3.0-licensed, community-maintained. No private fork, no enterprise binary, no closed components.',
+      'A self-hosted AI SOC: detection, triage with its evidence shown, and governed response.',
     type: 'article',
   },
 };
@@ -69,7 +69,7 @@ export default function AboutPage() {
             product.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-gray-400">
-            We build an open-source AI Security Operations Center. The
+            We build a self-hosted AI Security Operations Center. The
             agent loop, the {CONNECTOR_COUNT}
             {/* Explicit space token: when a JSX text node wraps to a new
                 line immediately after an expression like {CONNECTOR_COUNT},

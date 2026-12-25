@@ -412,7 +412,7 @@ async def provision_from_waitlist(
         role="tenant_admin",
         is_active=False,
         is_verified=False,
-        preferences={"theme": "dark", "first_login_via": "managed-invite"},
+        preferences={"first_login_via": "managed-invite"},
     )
     db.add(admin_user)
     await db.flush()

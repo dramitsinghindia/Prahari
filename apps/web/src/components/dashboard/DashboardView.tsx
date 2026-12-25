@@ -24,6 +24,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { LiveFeedPanel } from './LiveFeedPanel';
+import { NeedsAttention } from './NeedsAttention';
 import { SOCMetricsDashboard } from './SOCMetricsDashboard';
 import { DashboardWelcome } from './DashboardWelcome';
 import { FunnelKpiBar } from './FunnelKpiBar';
@@ -43,15 +44,15 @@ const RechartsArea = dynamic(
           <AreaChart data={props.data}>
             <defs>
               <linearGradient id="alertGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.2} />
-                <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--color-brand-500)" stopOpacity={0.2} />
+                <stop offset="95%" stopColor="var(--color-brand-500)" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
-            <XAxis dataKey="time" tick={{ fill: '#6b7280', fontSize: 10 }} tickLine={false} axisLine={false} interval={3} />
-            <YAxis tick={{ fill: '#6b7280', fontSize: 10 }} tickLine={false} axisLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--surface-border)" />
+            <XAxis dataKey="time" tick={{ fill: 'var(--fg-subtle)', fontSize: 10 }} tickLine={false} axisLine={false} interval={3} />
+            <YAxis tick={{ fill: 'var(--fg-subtle)', fontSize: 10 }} tickLine={false} axisLine={false} />
             <Tooltip content={<CustomTooltip />} />
-            <Area type="monotone" dataKey="count" stroke="#3b82f6" fill="url(#alertGrad)" strokeWidth={2} name="Alerts" />
+            <Area type="monotone" dataKey="count" stroke="var(--color-brand-500)" fill="url(#alertGrad)" strokeWidth={2} name="Alerts" />
           </AreaChart>
         </ResponsiveContainer>
       );
@@ -73,7 +74,7 @@ const RechartsPie = dynamic(
                 <Cell key={i} fill={entry.color} />
               ))}
             </Pie>
-            <Tooltip formatter={(value, name) => [value, name]} contentStyle={{ background: '#111827', border: '1px solid #374151', borderRadius: '8px', fontSize: '12px' }} />
+            <Tooltip formatter={(value, name) => [value, name]} contentStyle={{ background: 'var(--surface-card)', border: '1px solid var(--surface-border)', borderRadius: '8px', fontSize: '12px' }} />
           </PieChart>
         </ResponsiveContainer>
       );
@@ -90,11 +91,11 @@ const RechartsBar = dynamic(
       return (
         <ResponsiveContainer width="100%" height={180}>
           <BarChart data={props.data} layout="vertical">
-            <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" horizontal={false} />
-            <XAxis type="number" tick={{ fill: '#6b7280', fontSize: 10 }} tickLine={false} axisLine={false} />
-            <YAxis type="category" dataKey="tactic" tick={{ fill: '#9ca3af', fontSize: 10 }} tickLine={false} axisLine={false} width={100} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--surface-border)" horizontal={false} />
+            <XAxis type="number" tick={{ fill: 'var(--fg-subtle)', fontSize: 10 }} tickLine={false} axisLine={false} />
+            <YAxis type="category" dataKey="tactic" tick={{ fill: 'var(--fg-muted)', fontSize: 10 }} tickLine={false} axisLine={false} width={100} />
             <Tooltip content={<CustomTooltip />} />
-            <Bar dataKey="count" fill="#8b5cf6" radius={[0, 4, 4, 0]} name="Alerts" />
+            <Bar dataKey="count" fill="var(--color-brand-500)" radius={[0, 4, 4, 0]} name="Alerts" />
           </BarChart>
         </ResponsiveContainer>
       );
@@ -202,57 +203,37 @@ interface MetricCardProps {
   sparkline?: number[];
 }
 
-const COLOR_MAP = {
-  red: 'text-red-400',
-  orange: 'text-orange-400',
-  yellow: 'text-yellow-400',
-  green: 'text-green-400',
-  blue: 'text-blue-400',
-  purple: 'text-purple-400',
-  gray: 'text-gray-400',
-};
-
-/**
- * Command-glow hover accent per tile color. Static class strings on
- * purpose — Tailwind only ships classes it can see at build time.
- */
-const GLOW_MAP: Record<NonNullable<MetricCardProps['color']>, string> = {
-  red: 'hover:shadow-glow-critical-sm',
-  orange: 'hover:shadow-glow-high-sm',
-  yellow: 'hover:shadow-glow-medium-sm',
-  green: 'hover:shadow-glow-info-sm',
-  blue: 'hover:shadow-glow-brand-sm',
-  purple: 'hover:shadow-glow-brand-sm',
-  gray: '',
+/** The dot says what kind of number it is; the number itself stays readable. */
+const DOT_MAP: Record<NonNullable<MetricCardProps['color']>, string> = {
+  red: 'bg-severity-critical',
+  orange: 'bg-severity-high',
+  yellow: 'bg-severity-medium',
+  green: 'bg-status-live',
+  blue: 'bg-brand-500',
+  purple: 'bg-violet-500',
+  gray: 'bg-gray-500',
 };
 
 export function MetricCard({ label, value, sub, color = 'blue', trend, href, hero, sparkline }: MetricCardProps) {
   const cardClass = clsx(
-    'relative overflow-hidden bg-gray-900/60 border border-gray-800/60 rounded-xl p-5',
-    'transition-shadow duration-200',
-    GLOW_MAP[color],
-    hero && 'border-blue-500/25 shadow-glow-brand-sm flex flex-col justify-between',
+    'relative overflow-hidden rounded-lg border border-surface-border bg-surface-card p-4 shadow-[var(--card-shadow)]',
+    hero && 'flex h-full flex-col justify-between',
   );
   const numeric = typeof value === 'number' && Number.isFinite(value);
   const inner = (
     <>
-      {/* Hero beam sweep — decorative sliver crossing the top edge. CSS
-          keyframe (reduced-motion kills it); aria-hidden because it carries
-          no information the numeral doesn't. */}
-      {hero && (
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px overflow-visible">
-          <span className="animate-beam-sweep absolute top-0 h-px w-1/4 bg-gradient-to-r from-transparent via-blue-400/80 to-transparent" />
-        </span>
-      )}
       <div>
-        <p className="text-xs text-gray-500 font-medium uppercase tracking-wider mb-2">{label}</p>
-        <p className={clsx('font-bold', COLOR_MAP[color], hero ? 'text-5xl' : 'text-3xl')}>
+        <p className="mb-1.5 flex items-center gap-2 text-xs text-fg-muted">
+          <span aria-hidden="true" className={clsx('h-2 w-2 shrink-0 rounded-full', DOT_MAP[color])} />
+          {label}
+        </p>
+        <p className={clsx('font-bold tabular-nums text-fg-primary', hero ? 'text-4xl' : 'text-3xl')}>
           {numeric ? <NumberTicker value={value} /> : value}
         </p>
-        {sub && <p className="text-xs text-gray-500 mt-1">{sub}</p>}
+        {sub && <p className="mt-1.5 text-xs text-fg-muted">{sub}</p>}
       </div>
       {sparkline && sparkline.length >= 2 && (
-        <div className={clsx('mt-3', COLOR_MAP[color])}>
+        <div className="mt-3 text-brand-500">
           <Sparkline
             points={sparkline}
             fill
@@ -276,7 +257,7 @@ export function MetricCard({ label, value, sub, color = 'blue', trend, href, her
   );
   if (href) {
     return (
-      <Link href={href} className={clsx(cardClass, 'block hover:border-gray-500/70 transition-colors')}>
+      <Link href={href} className={clsx(cardClass, 'block transition-colors hover:border-brand-500')}>
         {inner}
       </Link>
     );
@@ -390,10 +371,10 @@ type WidgetId =
 
 const DEFAULT_WIDGET_ORDER: WidgetId[] = [
   'welcome',
-  'funnel-kpis',
-  'efficiency-and-pipeline',
   'top-metrics',
   'charts-row',
+  'funnel-kpis',
+  'efficiency-and-pipeline',
   'bottom-row',
   'soc-performance',
 ];
@@ -457,7 +438,9 @@ function DraggableWidget({ id, dragState, onDragStart, onDragOver, onDrop, onDra
         onDrop(id);
       }}
       className={clsx(
-        'relative group transition-opacity',
+        // A widget can render nothing (the welcome card after its first use);
+        // its handle alone must not hold a row open.
+        'relative group transition-opacity has-[>button:only-child]:hidden',
         isDragging && 'opacity-40',
         isOver && 'ring-2 ring-blue-500/60 ring-offset-2 ring-offset-gray-950 rounded-xl',
       )}
@@ -692,10 +675,10 @@ export function DashboardView() {
 
   const SEVERITY_CHART_DATA = metrics
     ? [
-        { name: 'Critical', value: metrics.alerts.critical, color: '#ef4444' },
-        { name: 'High', value: metrics.alerts.high, color: '#f97316' },
-        { name: 'Medium', value: metrics.alerts.medium, color: '#eab308' },
-        { name: 'Low', value: metrics.alerts.low, color: '#3b82f6' },
+        { name: 'Critical', value: metrics.alerts.critical, color: '#dc2626' },
+        { name: 'High', value: metrics.alerts.high, color: '#fb923c' },
+        { name: 'Medium', value: metrics.alerts.medium, color: '#fde047' },
+        { name: 'Low', value: metrics.alerts.low, color: '#3272fa' },
         { name: 'Info', value: metrics.alerts.info ?? 0, color: '#64748b' },
       ]
     : [];
@@ -725,7 +708,7 @@ export function DashboardView() {
         {/* Section header */}
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-xl font-semibold text-gray-100">Security Operations Center</h2>
+            <h2 className="text-xl font-bold text-fg-heading">Security Operations Center</h2>
             <p className="text-sm text-gray-500 mt-0.5">
               Entity-risk alerting, confidence-scored triage, and{' '}
               {metrics ? activeSourceCount : '—'}
@@ -734,27 +717,20 @@ export function DashboardView() {
           </div>
         </div>
         {metrics ? (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-6">
-            {/* Bento layout (UI program Phase 1): the hero tile holds the
-                queue-defining number at 2×2 with the real alert-volume
-                sparkline (the same series the volume chart plots); the four
-                summary tiles rail alongside; the severity strip closes the
-                grid at full remaining width. */}
+          <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
             {/* No `trend` props here. The three that used to sit on these cards
                 were literals (+12% / -3% / -8%), not deltas the API returns —
                 /metrics/dashboard has no period-over-period comparison. The
                 funnel strip above does publish real deltas. */}
-            <div className="col-span-2 row-span-2">
-              <MetricCard
-                label="Active Alerts"
-                value={metrics.alerts.active ?? metrics.alerts.total}
-                sub={`${metrics.alerts.total} in last ${periodLabel}`}
-                color="blue"
-                href="/alerts?unresolved_only=true"
-                hero
-                sparkline={trendData.map((d) => d.count)}
-              />
-            </div>
+            <MetricCard
+              label="Active Alerts"
+              value={metrics.alerts.active ?? metrics.alerts.total}
+              sub={`${metrics.alerts.total} in last ${periodLabel}`}
+              color="blue"
+              href="/alerts?unresolved_only=true"
+              sparkline={trendData.map((d) => d.count)}
+            />
             <MetricCard
               label="Critical Active"
               value={metrics.alerts.criticalActive ?? metrics.alerts.critical}
@@ -802,13 +778,14 @@ export function DashboardView() {
               color="purple"
               href="/connectors"
             />
-            {/* Severity trend strip — the same aggregate the pie below
-                plots, in scannable one-line form. Real counts only; an
-                all-zero window says so in words (TrendStrip's contract). */}
-            <div className="col-span-2 sm:col-span-4 rounded-xl border border-gray-800/60 bg-gray-900/60 p-4">
-              <p className="mb-2 text-xs font-medium uppercase tracking-wider text-gray-500">
-                Severity distribution ({periodLabel})
-              </p>
+          </div>
+          <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-3">
+            <div className="xl:col-span-2">
+              <NeedsAttention />
+            </div>
+            <div className="rounded-lg border border-surface-border bg-surface-card p-4 shadow-[var(--card-shadow)]">
+              <h3 className="text-base font-semibold text-fg-heading">Severity distribution</h3>
+              <p className="mb-3 text-xs text-fg-muted">Alerts in the last {periodLabel}</p>
               <TrendStrip
                 ariaLabel="Alert severity distribution"
                 emptyMessage={`No alerts in the last ${periodLabel}`}
@@ -820,7 +797,10 @@ export function DashboardView() {
                   { key: 'info', label: 'Info', value: metrics.alerts.info ?? 0, colorClass: 'bg-gray-500' },
                 ]}
               />
+              <p className="mb-3 mt-6 text-xs text-fg-muted">Share by severity</p>
+              <RechartsPie data={SEVERITY_CHART_DATA} />
             </div>
+          </div>
           </div>
         ) : (
           <PanelUnavailable
@@ -835,10 +815,10 @@ export function DashboardView() {
     ),
 
     'charts-row': (
-      <div className="grid grid-cols-3 gap-4">
-        <div className="col-span-2 bg-gray-900/60 border border-gray-800/60 rounded-xl p-5">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2 bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-medium text-gray-300">Alert Volume ({periodLabel})</h3>
+            <h3 className="text-base font-semibold text-fg-heading">Alert Volume ({periodLabel})</h3>
             <span className="text-xs text-gray-500">Last {periodLabel}</span>
           </div>
           {trendData.length > 0 ? (
@@ -855,40 +835,14 @@ export function DashboardView() {
             />
           )}
         </div>
-        <div className="bg-gray-900/60 border border-gray-800/60 rounded-xl p-5">
-          <h3 className="text-sm font-medium text-gray-300 mb-4">Severity Breakdown</h3>
-          {metrics ? (
-            <>
-              <RechartsPie data={SEVERITY_CHART_DATA} />
-              <div className="space-y-1.5 mt-2">
-                {SEVERITY_CHART_DATA.map((d) => (
-                  <div key={d.name} className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full" style={{ background: d.color }} />
-                      <span className="text-gray-400">{d.name}</span>
-                    </div>
-                    <span className="text-gray-300 font-medium">{d.value}</span>
-                  </div>
-                ))}
-              </div>
-            </>
-          ) : (
-            <PanelUnavailable
-              error={metricsError}
-              pending={metricsPending}
-              onRetry={retryMetrics}
-              emptyTitle="No severity data"
-              emptyDescription="Severity counts appear once the API returns alert metrics."
-            />
-          )}
-        </div>
+        <LiveFeedPanel />
       </div>
     ),
 
     'bottom-row': (
-      <div className="grid grid-cols-3 gap-4">
-        <div className="bg-gray-900/60 border border-gray-800/60 rounded-xl p-5">
-          <h3 className="text-sm font-medium text-gray-300 mb-4">Top MITRE ATT&CK Tactics</h3>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-5">
+          <h3 className="text-base font-semibold text-fg-heading mb-4">Top MITRE ATT&CK Tactics</h3>
           {topMitre.length > 0 ? (
             <RechartsBar data={topMitre} />
           ) : (
@@ -909,8 +863,8 @@ export function DashboardView() {
             />
           )}
         </div>
-        <div className="bg-gray-900/60 border border-gray-800/60 rounded-xl p-5">
-          <h3 className="text-sm font-medium text-gray-300 mb-4">Connected Sources</h3>
+        <div className="bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-5">
+          <h3 className="text-base font-semibold text-fg-heading mb-4">Connected Sources</h3>
           {sources.length === 0 ? (
             <PanelUnavailable
               error={metricsError}
@@ -953,7 +907,6 @@ export function DashboardView() {
           </div>
           )}
         </div>
-        <LiveFeedPanel />
       </div>
     ),
 
@@ -961,7 +914,7 @@ export function DashboardView() {
       <div className="pt-2">
         <div className="flex items-center justify-between mb-3">
           <div>
-            <h2 className="text-base font-semibold text-gray-100">SOC Performance</h2>
+            <h2 className="text-base font-semibold text-fg-heading">SOC Performance</h2>
             <p className="text-xs text-gray-500 mt-0.5">
               Outcome metrics, agent calibration, and technique coverage. Auto-computed every 30s.
             </p>
@@ -978,10 +931,10 @@ export function DashboardView() {
         {metricsErrorMessage && (
           <div className="rounded-xl border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-200">
             <p className="font-semibold">Dashboard metrics unavailable</p>
-            <p className="mt-1 text-xs text-red-300/80">
+            <p className="mt-1 text-xs text-red-300">
               {metricsErrorMessage}
             </p>
-            <p className="mt-1 text-xs text-red-300/60">
+            <p className="mt-1 text-xs text-red-300">
               Panels below are blank rather than showing placeholder figures.
               Retrying every 4s.
             </p>

@@ -1271,7 +1271,7 @@ playbook can be reviewed alongside its coverage delta.
 ## Community benchmark scoreboard
 
 The dataset and the harness are AGPL-3.0-licensed and fully reproducible. Any third
-party — another open-source project, a vendor, or an internal team — can run
+party — another project, a vendor, or an internal team — can run
 the same suite against the same 200 incidents and submit a result:
 
 ```bash
@@ -1292,7 +1292,7 @@ Submission rules:
 
 | Capability                                     | Prahari | Open-source SIEM/HIDS | Commercial SIEM | Closed-source AI SOC |
 |-----------------------------------------------|:-----:|:---------------------:|:---------------:|:---------------------:|
-| Open-source (AGPL-3.0)                              |  yes  |          yes          |       no        |          no           |
+| Source available (AGPL-3.0)                          |  yes  |          yes          |       no        |          no           |
 | Self-hostable                                  |  yes  |          yes          |       yes       |          no           |
 | Agent decisions step-by-step auditable         |  yes  |          n/a          |       n/a       |          no           |
 | Public, reproducible regression harness        |  yes  |          no           |       no        |          no           |

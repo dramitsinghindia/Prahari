@@ -186,7 +186,7 @@ export function ScimTokensPanel() {
               Copy this now. It is stored as a digest and cannot be shown again
               — if it is lost, rotate.
             </p>
-            <p className="mt-1 text-xs text-amber-300/80">{revealed.name}</p>
+            <p className="mt-1 text-xs text-amber-300">{revealed.name}</p>
             <div className="mt-3 flex items-center gap-2">
               <code className="block flex-1 truncate rounded bg-gray-950 px-3 py-2 font-mono text-sm text-amber-100 ring-1 ring-amber-500/30">
                 {revealed.token}
@@ -194,14 +194,14 @@ export function ScimTokensPanel() {
               <button
                 type="button"
                 onClick={() => copy(revealed.token)}
-                className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
+                className="rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
               >
                 Copy
               </button>
               <button
                 type="button"
                 onClick={() => setRevealed(null)}
-                className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
+                className="rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
               >
                 Dismiss
               </button>

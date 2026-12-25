@@ -8,10 +8,10 @@ interface Props {
 }
 
 const ACTION_STYLES: Record<string, string> = {
-  CREATED: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  DELETED: 'bg-red-50 text-red-700 border-red-200',
-  UPDATED: 'bg-amber-50 text-amber-700 border-amber-200',
-  ATTRIBUTES_MODIFIED: 'bg-sky-50 text-sky-700 border-sky-200',
+  CREATED: 'bg-emerald-950/40 text-emerald-300 border-emerald-800',
+  DELETED: 'bg-red-950/40 text-red-300 border-red-800',
+  UPDATED: 'bg-amber-950/40 text-amber-300 border-amber-800',
+  ATTRIBUTES_MODIFIED: 'bg-sky-950/40 text-sky-300 border-sky-800',
 };
 
 export function FimSummaryCards({ summary }: Props) {
@@ -35,7 +35,7 @@ export function FimSummaryCards({ summary }: Props) {
       {/* By-action breakdown */}
       {summary.by_action.length > 0 && (
         <div>
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-fg-muted">
             Events by Action
           </h3>
           <div className="flex flex-wrap gap-2">
@@ -44,7 +44,7 @@ export function FimSummaryCards({ summary }: Props) {
                 key={a.action}
                 className={clsx(
                   'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium',
-                  ACTION_STYLES[a.action] ?? 'bg-gray-50 text-gray-700 border-gray-200',
+                  ACTION_STYLES[a.action] ?? 'bg-surface-subtle text-fg-secondary border-surface-border',
                 )}
               >
                 {a.action}
@@ -60,20 +60,20 @@ export function FimSummaryCards({ summary }: Props) {
       {/* Top paths */}
       {summary.top_paths.length > 0 && (
         <div>
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-fg-muted">
             Top File Paths
           </h3>
-          <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+          <div className="overflow-hidden rounded-lg border border-surface-border bg-surface-card">
             {summary.top_paths.map((p, i) => (
               <div
                 key={p.target_path}
                 className={clsx(
                   'flex items-center justify-between px-3 py-2 text-sm',
-                  i !== summary.top_paths.length - 1 && 'border-b border-gray-100',
+                  i !== summary.top_paths.length - 1 && 'border-b border-surface-border',
                 )}
               >
-                <span className="truncate font-mono text-xs text-gray-700">{p.target_path}</span>
-                <span className="ml-4 shrink-0 rounded bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-600">
+                <span className="truncate font-mono text-xs text-fg-secondary">{p.target_path}</span>
+                <span className="ml-4 shrink-0 rounded bg-surface-hover px-2 py-0.5 text-xs font-semibold text-fg-muted">
                   {p.count.toLocaleString()}
                 </span>
               </div>
@@ -95,10 +95,10 @@ function KpiCard({
   note?: string;
 }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
-      <p className="text-xs font-medium text-gray-500">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
-      {note && <p className="mt-0.5 text-xs text-gray-400">{note}</p>}
+    <div className="rounded-xl border border-surface-border bg-surface-card px-4 py-3 shadow-sm">
+      <p className="text-xs font-medium text-fg-muted">{label}</p>
+      <p className="mt-1 text-2xl font-bold text-fg-primary">{value}</p>
+      {note && <p className="mt-0.5 text-xs text-fg-subtle">{note}</p>}
     </div>
   );
 }

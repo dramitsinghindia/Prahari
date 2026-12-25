@@ -1015,7 +1015,7 @@ function IntegrationsPanel() {
                     <button
                       type="button"
                       onClick={() => onTest(c)}
-                      className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
+                      className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
                     >
                       Test
                     </button>
@@ -1217,14 +1217,14 @@ function ApiKeysPanel() {
                 <button
                   type="button"
                   onClick={() => copy(createdSecret)}
-                  className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
+                  className="rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
                 >
                   Copy
                 </button>
                 <button
                   type="button"
                   onClick={() => setCreatedSecret(null)}
-                  className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
+                  className="rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-gray-200 hover:bg-gray-800"
                 >
                   Dismiss
                 </button>
@@ -2019,7 +2019,7 @@ function AboutPanel() {
     <div>
       <PanelHeader
         title="About Prahari"
-        description="Open-source SOC platform — community-built, AGPL-3.0 licensed."
+        description="AI Security Operations Center, licensed under the AGPL-3.0. Built on AiSOC; see Credits in the README."
       />
       <div className="grid gap-4 px-6 py-5 sm:grid-cols-2">
         <InfoTile
@@ -2046,7 +2046,7 @@ function AboutPanel() {
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <a
-            className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
+            className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
             href="https://github.com/dramitsinghindia/Prahari"
             target="_blank"
             rel="noreferrer"
@@ -2054,7 +2054,7 @@ function AboutPanel() {
             GitHub →
           </a>
           <a
-            className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
+            className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
             href="https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md"
             target="_blank"
             rel="noreferrer"
@@ -2062,7 +2062,7 @@ function AboutPanel() {
             Changelog →
           </a>
           <a
-            className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
+            className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
             href="https://github.com/dramitsinghindia/Prahari/blob/main/SECURITY.md"
             target="_blank"
             rel="noreferrer"

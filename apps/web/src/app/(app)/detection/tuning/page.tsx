@@ -2,7 +2,7 @@ import RuleNoisePanel from '@/components/detections/RuleNoisePanel';
 import RuleTuningView from '@/components/detections/RuleTuningView';
 
 export const metadata = {
-  title: 'Detection Tuning',
+  title: 'Noisy Rules',
 };
 
 export default function DetectionTuningPage() {

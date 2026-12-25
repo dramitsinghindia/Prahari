@@ -38,9 +38,9 @@ export function AnimatedBeam({
   // VelvetEdge default — faint mint stroke for the static base path so it
   // reads as "absent" against surface-base, plus an emerald → sapphire
   // comet so the moving accent stays inside the two-jewel-tone rule.
-  pathColor = 'rgba(52,211,153,0.18)',
+  pathColor = 'rgba(255, 138, 0,0.18)',
   pathOpacity = 1,
-  gradientStart = '#34D399',
+  gradientStart = '#FFA733',
   gradientStop = '#1E3A8A',
   reverse = false,
 }: AnimatedBeamProps) {

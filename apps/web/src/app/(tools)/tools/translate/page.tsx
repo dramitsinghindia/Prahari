@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${getPublicSiteUrl()}/tools/translate` },
   openGraph: {
     title: "Detection rule translator — Sigma ↔ SPL ↔ KQL ↔ ES|QL | Prahari",
-    description: "Translate detection rules across every major SIEM dialect, in your browser. Free & open source.",
+    description: "Translate detection rules across every major SIEM dialect, in your browser. Free to use.",
     url: `${getPublicSiteUrl()}/tools/translate`,
   },
 };

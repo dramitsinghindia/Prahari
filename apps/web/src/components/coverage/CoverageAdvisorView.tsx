@@ -86,7 +86,7 @@ export default function CoverageAdvisorView() {
   return (
     <div className="space-y-8 p-6 max-w-7xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold text-white">Coverage Gap Advisor</h1>
+        <h1 className="text-2xl font-bold text-white">Weak Coverage</h1>
         <p className="text-gray-400 mt-1">
           MITRE ATT&amp;CK techniques your detection rules reference, ranked by how much enabled
           coverage each one has.

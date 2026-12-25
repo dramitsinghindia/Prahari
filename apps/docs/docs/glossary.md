@@ -10,7 +10,7 @@ alphabetized within each group.
 
 ## Core platform
 
-**Prahari** — Open-source AI Security Operations Center. The agent itself is
+**Prahari** — Self-hosted AI Security Operations Center. The agent itself is
 AGPL-3.0-licensed and self-hostable, with a public eval harness gating every PR
 that touches the substrate.
 

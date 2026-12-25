@@ -25,10 +25,10 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 
 const RISK_STYLE: Record<ApprovalRequest['risk_level'], string> = {
-  critical: 'bg-red-500/10 text-red-300 border-red-500/30',
-  high: 'bg-orange-500/10 text-orange-300 border-orange-500/30',
-  medium: 'bg-yellow-500/10 text-yellow-300 border-yellow-500/30',
-  low: 'bg-blue-500/10 text-blue-300 border-blue-500/30',
+  critical: 'sev-critical',
+  high: 'sev-high',
+  medium: 'sev-medium',
+  low: 'sev-low',
 };
 
 const RISK_ORDER: ReadonlyArray<ApprovalRequest['risk_level']> = [

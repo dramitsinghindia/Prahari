@@ -73,9 +73,9 @@ test('insights use the console theme, spacing and route title', async ({ page },
   await page.goto('/dashboards/soc-insights');
   const grid = page.getByTestId('soc-insights-tiles');
   await expect(grid.locator(':scope > div')).toHaveCount(7);
-  await expect(page.getByRole('banner').getByText('SOC Insights', { exact: true })).toBeVisible();
+  await expect(page.getByRole('banner').getByText('Performance Trends', { exact: true })).toBeVisible();
 
-  const heading = page.getByRole('main').getByRole('heading', { level: 1, name: 'SOC Insights' });
+  const heading = page.getByRole('main').getByRole('heading', { level: 1, name: 'Performance Trends' });
   const mainBox = await page.getByRole('main').boundingBox();
   const headingBox = await heading.boundingBox();
   expect(headingBox!.x - mainBox!.x).toBe(24);

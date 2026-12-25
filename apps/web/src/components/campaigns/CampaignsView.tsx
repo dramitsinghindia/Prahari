@@ -136,7 +136,7 @@ export function CampaignsView() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold text-fg-primary">Campaigns</h1>
+        <h1 className="text-xl font-semibold text-fg-primary">Attack Stories</h1>
         <p className="mt-0.5 text-sm text-fg-muted">
           Attack stories with two or more linked alerts in the last 30 days, newest activity first.
         </p>

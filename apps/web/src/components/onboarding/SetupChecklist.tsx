@@ -170,7 +170,7 @@ export function SetupChecklist({ compact = false }: { compact?: boolean }) {
       </ol>
 
       {result && (
-        <div className="mt-4 rounded-lg border border-slate-700/60 bg-slate-800/30 p-4">
+        <div className="mt-4 rounded-lg border border-slate-700/60 bg-surface-card p-4">
           <p className="text-sm text-slate-300">{result.note}</p>
           <ul className="mt-3 space-y-1.5">
             {result.scenarios.map((scenario) => (

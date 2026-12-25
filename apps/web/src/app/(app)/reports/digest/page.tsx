@@ -1,6 +1,6 @@
 import { ExecutiveDigest } from '@/components/reports/ExecutiveDigest';
 
-export const metadata = { title: 'Executive Digest' };
+export const metadata = { title: 'Weekly Report' };
 
 export default function ExecutiveDigestPage() {
   return (

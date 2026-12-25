@@ -351,7 +351,7 @@ function SlaSummaryCards({
       {cards.map(({ label, value, hint }) => (
         <div
           key={label}
-          className="bg-gray-800 border border-gray-700 rounded-lg p-4"
+          className="bg-surface-card border border-gray-700 rounded-lg p-4"
         >
           <p className="text-gray-400 text-xs">{label}</p>
           <p
@@ -558,7 +558,7 @@ export function SLADashboard() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">SLA Tracking</h1>
+          <h1 className="text-2xl font-bold text-white">Response Targets</h1>
           <p className="text-gray-400 text-sm mt-1">
             MTTD / MTTR / MTTC metrics vs configured targets
           </p>
@@ -580,7 +580,7 @@ export function SLADashboard() {
       {!metrics && (
         <div
           role="alert"
-          className="rounded-md border border-gray-700 bg-gray-900/40 px-4 py-3 text-sm text-gray-300"
+          className="rounded-md border border-gray-700 bg-surface-card px-4 py-3 text-sm text-gray-300"
         >
           <h2 className="font-medium text-gray-200">
             {metricsError ? 'SLA metrics unavailable' : 'SLA metrics not measured yet'}

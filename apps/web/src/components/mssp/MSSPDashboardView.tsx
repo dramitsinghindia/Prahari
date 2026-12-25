@@ -69,10 +69,10 @@ function formatTimestamp(value: string | null): string {
 }
 
 const SEVERITY_STYLES: Record<string, string> = {
-  critical: 'bg-red-500/20 text-red-300',
-  high: 'bg-orange-500/20 text-orange-300',
-  medium: 'bg-amber-500/20 text-amber-300',
-  low: 'bg-sky-500/20 text-sky-300',
+  critical: 'sev-critical',
+  high: 'sev-high',
+  medium: 'sev-medium',
+  low: 'sev-low',
   info: 'bg-gray-500/20 text-gray-300',
 };
 
@@ -280,7 +280,7 @@ export default function MSSPDashboardView() {
 
   const header = (
     <div>
-      <h1 className="text-2xl font-bold text-white">Managed portfolio</h1>
+      <h1 className="text-2xl font-bold text-white">Managed Customers</h1>
       <p className="text-gray-400 mt-1">
         {portfolio?.org_name ? (
           <>

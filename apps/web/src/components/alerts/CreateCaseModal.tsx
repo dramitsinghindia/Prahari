@@ -195,7 +195,7 @@ export function CreateCaseModal({ open, onClose, alert }: CreateCaseModalProps) 
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
                   placeholder="Short case title"
                 />
               </div>
@@ -208,7 +208,7 @@ export function CreateCaseModal({ open, onClose, alert }: CreateCaseModalProps) 
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   rows={3}
-                  className="w-full resize-none rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  className="w-full resize-none rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
                   placeholder="Why is this alert being promoted?"
                 />
               </div>
@@ -220,7 +220,7 @@ export function CreateCaseModal({ open, onClose, alert }: CreateCaseModalProps) 
                   id="case-severity"
                   value={severity}
                   onChange={(e) => setSeverity(e.target.value as CaseSeverity)}
-                  className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
                 >
                   <option value="critical">Critical</option>
                   <option value="high">High</option>
@@ -239,7 +239,7 @@ export function CreateCaseModal({ open, onClose, alert }: CreateCaseModalProps) 
                 value={selectedCase?.id ?? ''}
                 onChange={(e) => setSelectedCaseId(e.target.value)}
                 disabled={casesLoading || Boolean(casesError) || submitting}
-                className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none disabled:opacity-60"
+                className="w-full rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none disabled:opacity-60"
               >
                 <option value="">
                   {casesLoading ? 'Loading cases…' : 'Select a case…'}

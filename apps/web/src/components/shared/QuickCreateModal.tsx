@@ -105,7 +105,7 @@ export function QuickCreateModal({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
               placeholder="Short, specific title"
               autoFocus
             />
@@ -119,7 +119,7 @@ export function QuickCreateModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              className="w-full resize-none rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+              className="w-full resize-none rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
               placeholder={descriptionPlaceholder}
             />
           </div>
@@ -131,7 +131,7 @@ export function QuickCreateModal({
               id="quick-create-severity"
               value={severity}
               onChange={(e) => setSeverity(e.target.value as QuickCreateSeverity)}
-              className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-700 bg-surface-card px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
             >
               <option value="critical">Critical</option>
               <option value="high">High</option>

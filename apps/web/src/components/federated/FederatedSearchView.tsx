@@ -451,7 +451,7 @@ export function FederatedSearchView() {
   return (
     <div className="space-y-5">
       <header>
-        <h1 className="text-xl font-semibold text-gray-100">Federated search</h1>
+        <h1 className="text-xl font-semibold text-gray-100">Search Your SIEMs</h1>
         <p className="mt-1 text-sm text-gray-500">
           One query, fanned out in parallel to every SIEM this tenant has connected,
           using that tenant&apos;s own stored credentials. Each backend answers

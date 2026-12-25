@@ -3,14 +3,14 @@
   <title>On-call status shortcut</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0a0d14"/>
-      <stop offset="100%" stop-color="#11151f"/>
+      <stop offset="0%" stop-color="#071833"/>
+      <stop offset="100%" stop-color="#0b2347"/>
     </linearGradient>
   </defs>
   <rect width="96" height="96" rx="20" ry="20" fill="url(#bg)"/>
   <!-- Bell with pulse -->
   <path d="M48 22 Q34 22 34 38 L34 52 L28 60 L68 60 L62 52 L62 38 Q62 22 48 22 Z"
-        fill="#1e2533"
+        fill="#20416e"
         stroke="#f59e0b"
         stroke-width="2"
         stroke-linejoin="round"/>

@@ -3,15 +3,15 @@
   <title>My cases shortcut</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0a0d14"/>
-      <stop offset="100%" stop-color="#11151f"/>
+      <stop offset="0%" stop-color="#071833"/>
+      <stop offset="100%" stop-color="#0b2347"/>
     </linearGradient>
   </defs>
   <rect width="96" height="96" rx="20" ry="20" fill="url(#bg)"/>
   <!-- Folder/case icon with stacked tabs -->
   <path d="M22 32 L40 32 L46 38 L74 38 L74 70 Q74 74 70 74 L26 74 Q22 74 22 70 Z"
-        fill="#1e2533"
-        stroke="#3b82f6"
+        fill="#20416e"
+        stroke="#3272fa"
         stroke-width="2"
         stroke-linejoin="round"/>
   <line x1="30" y1="48" x2="66" y2="48" stroke="#cbd5f5" stroke-width="2" stroke-linecap="round"/>

@@ -128,7 +128,7 @@ export default function AiEstateView() {
   return (
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-100">AI estate</h1>
+        <h1 className="text-2xl font-bold text-gray-100">AI Tools in Use</h1>
         <p className="text-sm text-gray-500 mt-1">
           What Prahari has observed running, not what was registered. The interesting row is the one nobody
           declared.

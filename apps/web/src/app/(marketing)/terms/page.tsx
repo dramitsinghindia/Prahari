@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 /**
  * `/terms` — terms of service.
  *
- * The AGPL-3.0 licence already covers the open-source distribution; this page
+ * The AGPL-3.0 licence already covers the self-hosted distribution; this page
  * adds the additional terms that govern the marketing site, the managed
  * waitlist, and (when it ships) the managed tier itself. Same
  * last-updated convention as /privacy.
@@ -12,7 +12,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Terms — Prahari',
   description:
-    'Terms of service for Prahari: AGPL-3.0 licence governs the open-source distribution; additional terms cover the marketing site, the managed waitlist, and the (waitlisted) managed tier.',
+    'Terms of service for Prahari: AGPL-3.0 licence governs the self-hosted distribution; additional terms cover the marketing site, the managed waitlist, and the (waitlisted) managed tier.',
   alternates: { canonical: '/terms' },
   openGraph: {
     title: 'Prahari terms of service',
@@ -26,7 +26,7 @@ const LAST_UPDATED = '2026-06-28';
 
 const SECTIONS: Array<{ heading: string; body: string[] }> = [
   {
-    heading: 'Open-source distribution',
+    heading: 'Self-hosted distribution',
     body: [
       'The Prahari source tree is released under the AGPL-3.0 licence — the canonical version lives at github.com/dramitsinghindia/Prahari/blob/main/LICENSE. The licence text is the binding instrument. These terms do not modify, restrict, or replace it.',
     ],
@@ -51,15 +51,15 @@ const SECTIONS: Array<{ heading: string; body: string[] }> = [
     ],
   },
   {
-    heading: 'No warranty for the open-source distribution',
+    heading: 'No warranty for the self-hosted distribution',
     body: [
-      'The AGPL-3.0 licence already disclaims warranties; we restate the headline here for the operator who skims: the open-source distribution is provided WITHOUT WARRANTY OF ANY KIND, including fitness for a particular purpose, merchantability, and non-infringement. Run it through your own risk-management process before pointing it at a regulated workload.',
+      'The AGPL-3.0 licence already disclaims warranties; we restate the headline here for the operator who skims: the self-hosted distribution is provided WITHOUT WARRANTY OF ANY KIND, including fitness for a particular purpose, merchantability, and non-infringement. Run it through your own risk-management process before pointing it at a regulated workload.',
     ],
   },
   {
     heading: 'Disputes',
     body: [
-      'Disputes about the open-source distribution: governed by the AGPL-3.0 licence text. Disputes about the marketing site and the managed waitlist: governed by Singapore law; raise the matter with the maintainers first — GitHub Discussions, or private vulnerability reporting for anything sensitive — before any formal action.',
+      'Disputes about the self-hosted distribution: governed by the AGPL-3.0 licence text. Disputes about the marketing site and the managed waitlist: governed by Singapore law; raise the matter with the maintainers first — GitHub Discussions, or private vulnerability reporting for anything sensitive — before any formal action.',
     ],
   },
 ];

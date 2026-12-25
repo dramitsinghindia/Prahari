@@ -357,7 +357,9 @@ describe("WCAG 2.1 AA — high-traffic surfaces", () => {
     pathnameMock.mockReturnValue("/alerts");
     const { container } = render(
       <ThemeProvider>
-        <Sidebar />
+        <TenantProvider>
+          <Sidebar />
+        </TenantProvider>
       </ThemeProvider>
     );
     const results = await axe(container, axeOptions);

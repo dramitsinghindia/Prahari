@@ -18,6 +18,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { Command } from 'cmdk';
 import { AnimatePresence, motion } from 'framer-motion';
 import toast from 'react-hot-toast';
+import { NAV_PAGES } from '@/lib/navigation';
 import { SHOW_SHORTCUTS_EVENT } from './ShortcutOverlay';
 
 /** Window event the alerts view listens on for palette-driven tab flips. */
@@ -66,21 +67,6 @@ function writeRecent(path: string) {
     // localStorage may be unavailable (private mode) — fail silent.
   }
 }
-
-const NAV_ITEMS: { label: string; href: string; keywords: string[] }[] = [
-  { label: 'Dashboard',       href: '/dashboard',    keywords: ['home', 'overview', 'metrics'] },
-  { label: 'Alerts',          href: '/alerts',       keywords: ['notifications', 'incidents'] },
-  { label: 'Cases',           href: '/cases',        keywords: ['investigations', 'tickets'] },
-  { label: 'Campaigns',       href: '/campaigns',    keywords: ['attack story', 'chain', 'multi-day'] },
-  { label: 'Hunt',            href: '/hunt',         keywords: ['threat hunting', 'search', 'kql', 'esql'] },
-  { label: 'Explore',         href: '/explore',      keywords: ['data explorer', 'lake', 'sql', 'bi', 'query', 'identity', 'intel'] },
-  { label: 'Detection Rules', href: '/detection',    keywords: ['rules', 'detections', 'sigma'] },
-  { label: 'Threat Intel',    href: '/threat-intel', keywords: ['ioc', 'feeds', 'cti'] },
-  { label: 'Attack Graph',    href: '/graph',        keywords: ['graph', 'paths', 'cytoscape'] },
-  { label: 'AI Copilot',      href: '/copilot',      keywords: ['assistant', 'chat', 'ai'] },
-  { label: 'Connectors',      href: '/connectors',   keywords: ['integrations', 'sources'] },
-  { label: 'Settings',        href: '/settings',     keywords: ['preferences', 'profile', 'tenant'] },
-];
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -132,11 +118,11 @@ export function CommandPalette() {
     const navGroup: PaletteGroup = {
       id: 'navigation',
       heading: 'Navigation',
-      items: NAV_ITEMS.map((item) => ({
+      items: NAV_PAGES.map((item) => ({
         id: `nav:${item.href}`,
         label: item.label,
-        hint: item.href,
-        keywords: item.keywords,
+        hint: item.description,
+        keywords: [...item.keywords, item.href],
         perform: () => navigate(item.href),
       })),
     };
@@ -247,7 +233,7 @@ export function CommandPalette() {
           items: recent
             .filter((href) => href !== pathname)
             .map((href) => {
-              const match = NAV_ITEMS.find((item) => href.startsWith(item.href));
+              const match = NAV_PAGES.find((item) => href.startsWith(item.href));
               return {
                 id: `recent:${href}`,
                 label: match ? match.label : href,
@@ -342,11 +328,11 @@ export function CommandPalette() {
                         onSelect={() => {
                           void item.perform();
                         }}
-                        className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm text-gray-300 cursor-pointer aria-selected:bg-blue-600/15 aria-selected:text-blue-200"
+                        className="normal-case tracking-normal group flex items-center gap-3 rounded-md px-3 py-2 text-sm text-gray-300 cursor-pointer aria-selected:bg-blue-600/15 aria-selected:text-blue-200"
                       >
                         <span className="flex-1 truncate">{item.label}</span>
                         {item.hint && (
-                          <span className="text-[11px] text-gray-600 group-aria-selected:text-blue-300/80 truncate max-w-[40%] text-right">
+                          <span className="text-[11px] text-gray-600 group-aria-selected:text-blue-300 truncate max-w-[40%] text-right">
                             {item.hint}
                           </span>
                         )}

@@ -263,7 +263,7 @@ export function AuditLogView() {
       {/* Filters */}
       <form
         onSubmit={handleSearch}
-        className="flex flex-wrap gap-3 bg-gray-800/50 p-4 rounded-lg border border-gray-700 shadow-sm"
+        className="flex flex-wrap gap-3 bg-surface-card p-4 rounded-lg border border-gray-700 shadow-sm"
       >
         <input
           type="text"
@@ -309,7 +309,7 @@ export function AuditLogView() {
       </form>
 
       {/* Table */}
-      <div className="bg-gray-800/50 rounded-lg border border-gray-700 shadow-sm overflow-hidden">
+      <div className="bg-surface-card rounded-lg border border-gray-700 shadow-sm overflow-hidden">
         {error && !data && (
           <div className="p-4">
             <ErrorState
@@ -416,7 +416,7 @@ export function AuditLogView() {
                     <td className="px-4 py-3 text-gray-400">
                       {event.actor_ip ?? '—'}
                     </td>
-                    <td className="px-4 py-3 text-indigo-500 text-xs">
+                    <td className="px-4 py-3 text-indigo-400 text-xs">
                       {expandedId === event.id ? '▲ hide' : '▼ show'}
                     </td>
                   </tr>

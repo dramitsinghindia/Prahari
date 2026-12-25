@@ -3,24 +3,24 @@
   <title>Prahari Responder triage queue (mobile)</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="720" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0a0d14"/>
-      <stop offset="100%" stop-color="#11151f"/>
+      <stop offset="0%" stop-color="#071833"/>
+      <stop offset="100%" stop-color="#0b2347"/>
     </linearGradient>
     <linearGradient id="card" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#161b27"/>
-      <stop offset="100%" stop-color="#11151f"/>
+      <stop offset="100%" stop-color="#0b2347"/>
     </linearGradient>
   </defs>
   <rect width="540" height="720" fill="url(#bg)"/>
 
   <!-- Status bar -->
-  <rect x="0" y="0" width="540" height="48" fill="#0a0d14"/>
+  <rect x="0" y="0" width="540" height="48" fill="#071833"/>
   <text x="32" y="32" font-family="-apple-system, system-ui, sans-serif" font-size="18" font-weight="600" fill="#cbd5f5">9:41</text>
   <circle cx="488" cy="24" r="6" fill="#22c55e"/>
   <text x="500" y="29" font-family="-apple-system, system-ui, sans-serif" font-size="14" fill="#cbd5f5">5G</text>
 
   <!-- Header -->
-  <rect x="0" y="48" width="540" height="80" fill="#0a0d14" stroke="#1f2937" stroke-width="1"/>
+  <rect x="0" y="48" width="540" height="80" fill="#071833" stroke="#1f2937" stroke-width="1"/>
   <text x="32" y="92" font-family="-apple-system, system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">Triage Queue</text>
   <text x="32" y="114" font-family="-apple-system, system-ui, sans-serif" font-size="14" fill="#64748b">12 alerts · 3 awaiting approval</text>
 
@@ -52,21 +52,21 @@
   <text x="40" y="390" font-family="-apple-system, system-ui, sans-serif" font-size="12" fill="#cbd5f5">Investigation running · 3/7 steps complete</text>
 
   <!-- Medium alert card -->
-  <rect x="20" y="424" width="500" height="92" rx="12" fill="url(#card)" stroke="#3b82f6" stroke-width="1"/>
-  <rect x="20" y="424" width="6" height="92" rx="3" fill="#3b82f6"/>
-  <text x="40" y="452" font-family="-apple-system, system-ui, sans-serif" font-size="11" font-weight="700" fill="#3b82f6" letter-spacing="0.5">P2 · MEDIUM</text>
+  <rect x="20" y="424" width="500" height="92" rx="12" fill="url(#card)" stroke="#3272fa" stroke-width="1"/>
+  <rect x="20" y="424" width="6" height="92" rx="3" fill="#3272fa"/>
+  <text x="40" y="452" font-family="-apple-system, system-ui, sans-serif" font-size="11" font-weight="700" fill="#3272fa" letter-spacing="0.5">P2 · MEDIUM</text>
   <text x="40" y="478" font-family="-apple-system, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff">Suspicious S3 bucket policy change</text>
   <text x="40" y="498" font-family="-apple-system, system-ui, sans-serif" font-size="13" fill="#94a3b8">aws-prod · 22 min ago</text>
 
   <!-- Medium alert card 2 -->
-  <rect x="20" y="536" width="500" height="92" rx="12" fill="url(#card)" stroke="#3b82f6" stroke-width="1"/>
-  <rect x="20" y="536" width="6" height="92" rx="3" fill="#3b82f6"/>
-  <text x="40" y="564" font-family="-apple-system, system-ui, sans-serif" font-size="11" font-weight="700" fill="#3b82f6" letter-spacing="0.5">P2 · MEDIUM</text>
+  <rect x="20" y="536" width="500" height="92" rx="12" fill="url(#card)" stroke="#3272fa" stroke-width="1"/>
+  <rect x="20" y="536" width="6" height="92" rx="3" fill="#3272fa"/>
+  <text x="40" y="564" font-family="-apple-system, system-ui, sans-serif" font-size="11" font-weight="700" fill="#3272fa" letter-spacing="0.5">P2 · MEDIUM</text>
   <text x="40" y="590" font-family="-apple-system, system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff">LOLBAS execution: certutil.exe</text>
   <text x="40" y="610" font-family="-apple-system, system-ui, sans-serif" font-size="13" fill="#94a3b8">Host CORP-DEV-12 · 31 min ago</text>
 
   <!-- Bottom tab bar -->
-  <rect x="0" y="652" width="540" height="68" fill="#0a0d14" stroke="#1f2937" stroke-width="1"/>
+  <rect x="0" y="652" width="540" height="68" fill="#071833" stroke="#1f2937" stroke-width="1"/>
   <!-- Triage tab (active) -->
   <rect x="20" y="668" width="120" height="40" rx="10" fill="rgba(59,130,246,0.15)"/>
   <text x="80" y="694" font-family="-apple-system, system-ui, sans-serif" font-size="13" font-weight="600" fill="#60a5fa" text-anchor="middle">Triage</text>

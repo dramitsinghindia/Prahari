@@ -5,7 +5,7 @@
 
   Three things this file must not do, each of which it previously did:
 
-    * name the commercial parent ("Built by Cyble"). This is the open-source
+    * name the commercial parent ("Built by Cyble"). This is the
       project's card; a self-hoster sharing a link to their own deployment
       must not advertise somebody else's company.
     * promise "Free forever". AGPL-3.0 is a licence, not a pricing commitment, and
@@ -18,12 +18,12 @@
   to render an SVG og:image.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <title>Prahari - open-source AI Security Operations Center</title>
+  <title>Prahari - self-hosted AI Security Operations Center</title>
   <defs>
     <linearGradient id="ogBg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#05080f"/>
-      <stop offset="55%" stop-color="#0b1220"/>
-      <stop offset="100%" stop-color="#0a0d14"/>
+      <stop offset="0%" stop-color="#051226"/>
+      <stop offset="55%" stop-color="#0b2347"/>
+      <stop offset="100%" stop-color="#071833"/>
     </linearGradient>
     <radialGradient id="ogGlowLeft" cx="220" cy="160" r="320" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="rgba(5,150,105,0.45)"/>
@@ -46,15 +46,15 @@
   <!-- Mark on the left -->
   <g transform="translate(98 172) scale(4.2)">
     <!-- A "P" hung from a Devanagari headline, with a watching eye in the bowl -->
-    <path d="M7 10H57M19 10V57M19 41H33.5A15.5 15.5 0 0 0 33.5 10" fill="none" stroke="#f0fdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="33.5" cy="25.5" r="5.5" fill="#34d399"/>
+    <path d="M7 10H57M19 10V57M19 41H33.5A15.5 15.5 0 0 0 33.5 10" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33.5" cy="25.5" r="5.5" fill="#ff8a00"/>
   </g>
 
   <!-- Wordmark + tagline -->
   <g font-family="Inter, system-ui, sans-serif" fill="#f8fafc">
     <text x="430" y="248" font-size="116" font-weight="800" letter-spacing="-3.5">Prahari</text>
-    <text x="432" y="298" font-size="22" font-weight="500" fill="#94a3b8" letter-spacing="3.6">OPEN SOURCE &#183; AGPL-3.0 LICENSED</text>
-    <text x="432" y="372" font-size="34" font-weight="600" fill="#a7f3d0">AI Security Operations Center</text>
+    <text x="432" y="298" font-size="22" font-weight="500" fill="#94a3b8" letter-spacing="3.6">SELF-HOSTED &#183; EVIDENCE-BACKED</text>
+    <text x="432" y="372" font-size="34" font-weight="600" fill="#ffa733">AI Security Operations Center</text>
     <text x="432" y="414" font-size="22" font-weight="400" fill="#94a3b8">Alert fusion &#183; agent triage &#183; replayable investigation ledger</text>
   </g>
 

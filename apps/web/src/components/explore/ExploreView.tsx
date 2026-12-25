@@ -85,7 +85,7 @@ export function ExploreView() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6 p-6">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-slate-100">Data Explorer</h1>
+        <h1 className="text-2xl font-semibold text-slate-100">Search All Data</h1>
         <p className="text-sm text-slate-400">
           One investigation surface across events, identity, config and intel — no SIEM context-switch.
         </p>
@@ -101,7 +101,7 @@ export function ExploreView() {
             className={
               source === s.id
                 ? 'rounded-lg border border-sky-500 bg-sky-500/10 px-3 py-2 text-sm font-medium text-sky-300'
-                : 'rounded-lg border border-slate-700 bg-slate-800/40 px-3 py-2 text-sm text-slate-300 hover:border-slate-500'
+                : 'rounded-lg border border-slate-700 bg-surface-card px-3 py-2 text-sm text-slate-300 hover:border-slate-500'
             }
           >
             {s.label}
@@ -120,13 +120,13 @@ export function ExploreView() {
 
 function PivotCard({ source }: { source: SourceDef }) {
   return (
-    <div className="rounded-xl border border-slate-700 bg-slate-800/40 p-6">
+    <div className="rounded-xl border border-slate-700 bg-surface-card p-6">
       <h2 className="text-lg font-medium text-slate-100">{source.label}</h2>
       <p className="mt-1 text-sm text-slate-400">{source.description}</p>
       {source.pivotHref ? (
         <a
           href={source.pivotHref}
-          className="mt-4 inline-block rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-500"
+          className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
         >
           Open {source.label}
         </a>
@@ -330,13 +330,13 @@ function EventsExplorer() {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="e.g. show critical events in the last 24 hours"
-            className="min-w-[16rem] flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500"
+            className="min-w-[16rem] flex-1 rounded-lg border border-slate-700 bg-surface-card px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500"
           />
           <select
             aria-label="Time range"
             value={hours}
             onChange={(e) => setHours(Number(e.target.value))}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100"
+            className="rounded-lg border border-slate-700 bg-surface-card px-3 py-2 text-sm text-slate-100"
           >
             {TIME_RANGES.map((range) => (
               <option key={range.hours} value={range.hours}>
@@ -347,7 +347,7 @@ function EventsExplorer() {
           <button
             type="submit"
             disabled={running}
-            className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-500 disabled:opacity-50"
+            className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50"
           >
             {running ? 'Running…' : 'Ask'}
           </button>

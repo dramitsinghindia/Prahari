@@ -126,10 +126,10 @@ function chipLabelFor(type: string): string {
 }
 
 const SEVERITY_CONFIG: Record<AlertSeverity, string> = {
-  critical: 'text-red-400 bg-red-500/10 border-red-500/20',
-  high: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
-  medium: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/20',
-  low: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+  critical: 'sev-critical',
+  high: 'sev-high',
+  medium: 'sev-medium',
+  low: 'sev-low',
   info: 'text-slate-400 bg-slate-500/10 border-slate-500/20',
 };
 

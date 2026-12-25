@@ -402,7 +402,7 @@ export function ConnectorInstanceList({
   if (failed) {
     return (
       <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-gray-800/60 bg-gray-900/40 px-4 py-12 text-center">
-        <p className="text-sm text-amber-200/80">The connector list could not be loaded.</p>
+        <p className="text-sm text-amber-300">The connector list could not be loaded.</p>
         <p className="text-[11px] text-gray-600">
           Treat this as unknown rather than as an empty estate — see the message above, and
           retry from there.

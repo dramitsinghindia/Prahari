@@ -64,9 +64,9 @@ export function ErrorState({
         </svg>
       </div>
       <h3 className="text-base font-semibold text-red-200">{title}</h3>
-      <p className="mx-auto mt-1 max-w-md text-sm text-red-300/70">{description}</p>
+      <p className="mx-auto mt-1 max-w-md text-sm text-red-300">{description}</p>
       {detail && (
-        <pre className="mx-auto mt-4 max-w-xl overflow-x-auto rounded-md bg-black/30 px-3 py-2 text-left font-mono text-xs text-red-300/80">
+        <pre className="mx-auto mt-4 max-w-xl overflow-x-auto rounded-md bg-black/30 px-3 py-2 text-left font-mono text-xs text-red-300">
           {detail}
         </pre>
       )}

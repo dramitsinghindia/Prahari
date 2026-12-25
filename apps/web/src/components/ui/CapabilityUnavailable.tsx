@@ -78,19 +78,19 @@ export function CapabilityUnavailable({
       role="status"
     >
       <p className="font-medium text-amber-200">{capability} is not part of this deployment</p>
-      <p className="mt-2 max-w-xl text-amber-200/70">
+      <p className="mt-2 max-w-xl text-amber-300">
         {capability} is backed by {service}, which runs in the{' '}
         <code className="rounded bg-amber-500/10 px-1 py-0.5 font-mono text-[12px]">`full`</code>{' '}
         profile and is not part of this deployment. This is not a report that there is nothing to
         show — nothing was read.
       </p>
-      <p className="mt-2 max-w-xl text-amber-200/60">
+      <p className="mt-2 max-w-xl text-amber-300">
         Bring it up with{' '}
         <code className="rounded bg-amber-500/10 px-1 py-0.5 font-mono text-[12px]">make up-full</code>
         , then reload this page.
       </p>
       {status !== undefined && (
-        <p className="mt-3 font-mono text-[11px] text-amber-300/50">HTTP {status}</p>
+        <p className="mt-3 font-mono text-[11px] text-amber-300">HTTP {status}</p>
       )}
     </div>
   );

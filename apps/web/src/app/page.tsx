@@ -78,9 +78,6 @@ const BenchmarkBand = nextDynamic(
 const DeployOptions = nextDynamic(
   () => import('@/components/landing/sections/DeployOptions').then((m) => m.DeployOptions),
 );
-const OpenSourceMoment = nextDynamic(
-  () => import('@/components/landing/sections/OpenSourceMoment').then((m) => m.OpenSourceMoment),
-);
 const HonestLimits = nextDynamic(
   () => import('@/components/landing/sections/HonestLimits').then((m) => m.HonestLimits),
 );
@@ -103,11 +100,11 @@ export const metadata: Metadata = {
   // Use `absolute` so the root layout's `template: '%s | Prahari'` does not
   // append a redundant " | Prahari" to a title that already leads with the
   // brand.
-  title: { absolute: 'Prahari — open-source AI Security Operations Center' },
+  title: { absolute: 'Prahari — self-hosted AI Security Operations Center' },
   description: `Prahari is an AGPL-3.0-licensed, agentic SOC: four specialised agents (Detect, Triage, Hunt, Respond), ${CONNECTOR_COUNT} first-party connectors, ${EXECUTABLE_DETECTION_COUNT} executable detection rules and a replayable decision ledger. One command brings up the whole pipeline with a local model and a live CISA feed — no API keys of any kind.`,
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Prahari — open-source AI Security Operations Center',
+    title: 'Prahari — self-hosted AI Security Operations Center',
     description: `Four agents, ${CONNECTOR_COUNT} connectors, ${EXECUTABLE_DETECTION_COUNT} executable detections and a replayable ledger. Runs the whole pipeline with no API keys. AGPL-3.0-licensed, self-hosted.`,
     url: siteUrl,
     siteName: 'Prahari',
@@ -118,13 +115,13 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: `Prahari — open-source AI SOC with four specialised agents and ${CONNECTOR_COUNT} connectors`,
+        alt: `Prahari — self-hosted AI SOC with four specialised agents and ${CONNECTOR_COUNT} connectors`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Prahari — open-source AI Security Operations Center',
+    title: 'Prahari — self-hosted AI Security Operations Center',
     description: `Four agents. ${CONNECTOR_COUNT} connectors. ${EXECUTABLE_DETECTION_COUNT} executable detections. A replayable decision ledger. No API keys required. AGPL-3.0-licensed.`,
     images: ['/og-image.png'],
   },
@@ -171,11 +168,11 @@ const faqJsonLd = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Is Prahari really open source?',
+      name: 'What licence is Prahari under?',
       acceptedAnswer: {
         '@type': 'Answer',
         text:
-          'Yes — the agent, the connectors, the detection rules, the benchmark dataset, and every piece of infrastructure code are AGPL-3.0-licensed. There is no private fork.',
+          'The GNU AGPL-3.0. You may run and modify it; if you offer a modified version to others over a network, they are entitled to its source.',
       },
     },
     {
@@ -290,7 +287,6 @@ export default function HomePage() {
         <ConnectorsMarquee />
         <BenchmarkBand />
         <DeployOptions />
-        <OpenSourceMoment />
         <HonestLimits />
         <PricingTeaser />
         <Faq />

@@ -121,7 +121,7 @@ export function DetectionCoveragePanel() {
                 {summary.activeRules.toLocaleString()}
               </p>
               {summary.inactiveRules > 0 && (
-                <p className="text-[11px] text-amber-300/80">
+                <p className="text-[11px] text-amber-300">
                   {`${summary.inactiveRules.toLocaleString()} disabled`}
                 </p>
               )}

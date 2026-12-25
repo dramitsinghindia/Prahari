@@ -304,7 +304,7 @@ function EffectiveControl({ effective }: { effective?: AutonomyEffective | null 
           : `Without a human it executes up to ${effective.max_automatic_impact.replace('_', ' ')} impact, and only where the action's own contract allows it.`}
       </p>
       {effective.thresholds_are_advisory ? (
-        <p className="mt-2 text-[11px] text-amber-300/80">{effective.advisory_note}</p>
+        <p className="mt-2 text-[11px] text-amber-300">{effective.advisory_note}</p>
       ) : null}
       {effective.unimplemented_actions.length > 0 ? (
         <p className="mt-2 text-[11px] text-gray-500">

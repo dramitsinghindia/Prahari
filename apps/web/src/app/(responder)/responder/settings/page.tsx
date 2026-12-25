@@ -535,7 +535,7 @@ export default function ResponderSettingsPage() {
                       >
                         <span
                           className={clsx(
-                            'absolute top-0.5 w-5 h-5 rounded-full bg-white transition-transform',
+                            'absolute top-0.5 w-5 h-5 rounded-full bg-[#ffffff] transition-transform',
                             enabled ? 'translate-x-5' : 'translate-x-0.5',
                           )}
                         />

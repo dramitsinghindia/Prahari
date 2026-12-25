@@ -9,6 +9,7 @@ import { authApi, type AuthUser } from '@/lib/api';
 import { TimeWindowSelector } from './TimeWindowSelector';
 import { TenantSwitcher } from './TenantSwitcher';
 import { RoleBadge } from './RoleBadge';
+import { pageForPath } from '@/lib/navigation';
 import { useTenant } from './TenantProvider';
 
 /** Two uppercase initials from whatever identity fields the account has. */
@@ -19,37 +20,6 @@ function initialsFor(user: AuthUser | null): string {
   const letters = parts.length >= 2 ? parts[0][0] + parts[1][0] : source.slice(0, 2);
   return letters.toUpperCase();
 }
-
-// Order matters: longer/more specific paths first so startsWith() picks
-// the right label for nested routes (e.g. /detection/catalog before /detection).
-const routeLabels: Record<string, { title: string; description: string }> = {
-  '/detection/catalog': { title: 'Detection Catalog', description: 'Curated rule packs and templates' },
-  '/settings/rbac': { title: 'Roles & Permissions', description: 'Access control and team management' },
-  '/settings/mfa': { title: 'Two-factor authentication', description: 'Your second factor, and whether this tenant requires one' },
-  '/settings/users': { title: 'Users', description: 'Member and role management' },
-  '/dashboards/soc-insights': { title: 'SOC Insights', description: 'Operational performance and trends' },
-  '/dashboards/operations': { title: 'SOC operations', description: 'Detection pipeline health and throughput' },
-  '/dashboard': { title: 'Dashboard', description: 'SOC overview and metrics' },
-  '/alerts': { title: 'Alerts', description: 'Security alerts and incidents' },
-  '/cases': { title: 'Cases', description: 'Incident case management' },
-  '/campaigns': { title: 'Campaigns', description: 'Attack stories that span alerts, hosts and days' },
-  '/hunt': { title: 'Threat Hunting', description: 'Proactive threat hunts and queries' },
-  '/detection': { title: 'Detection Rules', description: 'SIEM detection rules and tuning' },
-  '/threat-intel': { title: 'Threat Intelligence', description: 'IOC lookup and threat feeds' },
-  '/graph': { title: 'Attack Graph', description: 'Visualize relationships across alerts and assets' },
-  '/copilot': { title: 'AI Copilot', description: 'AI-assisted investigation and triage' },
-  '/playbooks': { title: 'Playbooks', description: 'Automated response and SOAR workflows' },
-  '/marketplace': { title: 'Marketplace', description: 'Plugins, integrations, and content packs' },
-  '/honeytokens': { title: 'Honeytokens', description: 'Deception assets and trip-wire alerts' },
-  '/ai-estate': { title: 'AI Estate', description: 'Observed AI apps, agents, MCP servers, keys and grants' },
-  '/purple-team': { title: 'Purple Team', description: 'Adversary emulation and detection coverage' },
-  '/connectors': { title: 'Connectors', description: 'Security tool integrations' },
-  '/compliance': { title: 'Compliance', description: 'Frameworks, controls, and evidence' },
-  '/sla': { title: 'SLA Tracking', description: 'Response time targets and breach risk' },
-  '/audit': { title: 'Audit Log', description: 'Platform activity and security events' },
-  '/settings': { title: 'Settings', description: 'Platform configuration' },
-  '/': { title: 'Dashboard', description: 'SOC overview and metrics' },
-};
 
 interface TopBarProps {
   /**
@@ -121,13 +91,6 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
     setShortcut(isMac ? '⌘K' : 'Ctrl K');
   }, []);
 
-  // Match the most specific path first. Object insertion order is preserved
-  // and routeLabels lists nested routes (e.g. /detection/catalog) before
-  // their parents so startsWith() picks the deepest match.
-  const routeKey = Object.keys(routeLabels).find(
-    (key) => key !== '/' && (pathname === key || pathname.startsWith(`${key}/`))
-  ) || (pathname === '/' ? '/' : null);
-
   // Derive a sensible title for unknown routes from the URL itself instead
   // of silently falling back to "Alerts", which used to make every page
   // look like the alerts page.
@@ -142,7 +105,8 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
     return { title, description: '' };
   })();
 
-  const routeInfo = routeKey ? routeLabels[routeKey] : fallbackFromPath;
+  const page = pageForPath(pathname);
+  const routeInfo = page ? { title: page.label, description: page.description } : fallbackFromPath;
 
   const openPalette = () => {
     // Synthesize the same keystroke the palette listens for. Keeps a single
@@ -175,23 +139,23 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
 
   return (
     <header
-      className={`fixed left-60 right-0 h-16 flex items-center justify-between px-6 bg-surface-raised/90 backdrop-blur-sm border-b border-surface-border z-20 ${
+      className={`fixed left-0 md:left-[var(--sidebar-width)] right-0 h-16 flex items-center justify-between gap-4 pl-14 pr-4 md:px-6 bg-surface-raised border-t-[3px] border-t-accent border-b border-b-surface-border shadow-[var(--card-shadow)] transition-[left] duration-200 z-20 ${
         demoOffset ? 'top-9' : 'top-0'
       }`}
     >
       {/* Page title */}
-      <div>
-        <h1 className="text-base font-semibold text-fg-primary leading-tight">{routeInfo.title}</h1>
-        <p className="text-xs text-fg-subtle">{routeInfo.description}</p>
+      <div className="min-w-0 shrink-0 max-w-[16rem]">
+        <h1 className="truncate text-lg font-bold text-fg-heading leading-tight">{routeInfo.title}</h1>
+        <p className="hidden sm:block truncate text-xs text-fg-subtle">{routeInfo.description}</p>
       </div>
 
       {/* Center: command palette launcher */}
-      <div className="flex-1 max-w-lg mx-8">
+      <div className="hidden sm:block flex-1 min-w-0 max-w-md">
         <button
           type="button"
           onClick={openPalette}
           aria-label="Open command palette"
-          className="group relative flex w-full items-center gap-3 rounded-lg border border-surface-border bg-surface-card/60 px-3 py-2 text-left text-sm text-fg-muted transition-all hover:border-brand-500/40 hover:bg-surface-card focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+          className="group relative flex w-full items-center gap-3 rounded border border-surface-border bg-surface-subtle px-3 py-2 text-left text-sm text-fg-muted transition-all hover:border-brand-500/40 hover:bg-surface-card focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
         >
           <svg
             className="h-4 w-4 text-fg-subtle transition-colors group-hover:text-fg-secondary"
@@ -207,7 +171,7 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
             />
           </svg>
           <span className="flex-1 truncate text-fg-muted group-hover:text-fg-secondary">
-            Search alerts, cases, rules, or run a command…
+            Search or run a command…
           </span>
           <kbd className="pointer-events-none rounded bg-surface-hover px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-fg-secondary">
             {shortcut}
@@ -216,7 +180,7 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
       </div>
 
       {/* Right: time window, tenant, role badge, clock, theme toggle, notifications, user */}
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         {/*
           v1.5 W4: Global time-window selector. Lives next to the tenant
           switcher in the TopBar so every page reads from the same context.
@@ -247,10 +211,10 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
         </div>
 
         {/* Divider between v1.5 console context and existing top-bar chrome. */}
-        <div className="hidden lg:block h-6 w-px bg-surface-border" aria-hidden />
+        <div className="hidden 2xl:block h-6 w-px bg-surface-border" aria-hidden />
 
         {/* Clock */}
-        <div className="text-right hidden lg:block">
+        <div className="text-right whitespace-nowrap hidden 2xl:block">
           <p className="text-sm font-mono text-fg-secondary" suppressHydrationWarning>{timeStr}</p>
           <p className="text-xs text-fg-subtle" suppressHydrationWarning>{dateStr}</p>
         </div>
@@ -274,10 +238,6 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
           >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
           </svg>
-          <span
-            aria-hidden
-            className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full ring-2 ring-surface-raised"
-          />
         </Link>
 
         {/*

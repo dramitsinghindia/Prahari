@@ -33,10 +33,10 @@ interface DetectionListResponse {
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 const LEVEL_COLORS: Record<string, string> = {
-  critical:      'bg-red-900/40 text-red-300 border-red-700/60',
-  high:          'bg-orange-900/40 text-orange-300 border-orange-700/60',
-  medium:        'bg-yellow-900/40 text-yellow-300 border-yellow-700/60',
-  low:           'bg-blue-900/40 text-blue-300 border-blue-700/60',
+  critical:      'sev-critical',
+  high:          'sev-high',
+  medium:        'sev-medium',
+  low:           'sev-low',
   informational: 'bg-zinc-700/60 text-zinc-400 border-zinc-600',
 };
 
@@ -293,7 +293,7 @@ export function DetectionCatalog() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-100">Detection Catalog</h1>
+          <h1 className="text-2xl font-bold text-zinc-100">Rule Library</h1>
           <p className="mt-1 text-sm text-zinc-400">
             Browse and install community Sigma detection rules for your SOC.
           </p>
@@ -312,7 +312,7 @@ export function DetectionCatalog() {
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             placeholder="Search rules…"
-            className="flex-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
+            className="flex-1 rounded-lg border border-zinc-700 bg-surface-card px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
           />
           <button
             onClick={handleSearch}
@@ -325,7 +325,7 @@ export function DetectionCatalog() {
         <select
           value={productFilter}
           onChange={(e) => handleFilterChange(e.target.value, levelFilter, sortBy)}
-          className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
+          className="rounded-lg border border-zinc-700 bg-surface-card px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
         >
           <option value="all">All Products</option>
           {PRODUCTS.map((p) => (
@@ -336,7 +336,7 @@ export function DetectionCatalog() {
         <select
           value={levelFilter}
           onChange={(e) => handleFilterChange(productFilter, e.target.value, sortBy)}
-          className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
+          className="rounded-lg border border-zinc-700 bg-surface-card px-3 py-2 text-sm text-zinc-300 focus:border-zinc-500 focus:outline-none"
         >
           <option value="all">All Levels</option>
           <option value="critical">Critical</option>
@@ -346,14 +346,14 @@ export function DetectionCatalog() {
           <option value="informational">Informational</option>
         </select>
 
-        <div className="flex gap-1 rounded-lg border border-zinc-700 bg-zinc-800 p-1">
+        <div className="flex gap-1 rounded-lg border border-zinc-700 bg-surface-card p-1">
           {(['install_count', 'rating', 'name'] as const).map((s) => (
             <button
               key={s}
               onClick={() => handleFilterChange(productFilter, levelFilter, s)}
               className={clsx(
                 'rounded px-2.5 py-1.5 text-xs font-medium transition-colors',
-                sortBy === s ? 'bg-zinc-600 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
+                sortBy === s ? 'bg-zinc-700 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
               )}
             >
               {s === 'install_count' ? 'Popular' : s === 'rating' ? 'Top Rated' : 'Name'}

@@ -809,7 +809,7 @@ function NextStepsSection({
 function RuleLineageSection({ lineage }: { lineage: RuleLineage }) {
   const confColor = {
     high: 'text-emerald-400 ring-emerald-500/20 bg-emerald-500/10',
-    medium: 'text-amber-400 ring-amber-500/20 bg-amber-500/10',
+    medium: 'sev-medium',
     low: 'text-orange-400 ring-orange-500/20 bg-orange-500/10',
   }[lineage.confidence];
 

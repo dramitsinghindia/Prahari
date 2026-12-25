@@ -23,7 +23,7 @@ export function Hero() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-velvet-emerald-mint/30 bg-velvet-emerald/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-velvet-emerald-mint">
-            Open-source · AGPL-3.0 · community-maintained
+            Self-hosted · evidence shown
           </span>
 
           <h1 className="font-velvet-display font-normal mt-6 text-balance text-5xl leading-[1.05] tracking-tight text-velvet-content-primary md:text-6xl lg:text-7xl">
@@ -221,21 +221,21 @@ function SignalMap() {
   // critical, warning amber for stretched (each is the spec's semantic
   // meaning). idp uses the sapphire surface to signal "informational".
   const nodeFill: Record<string, string> = {
-    edge: '#181820',
-    host: '#181820',
+    edge: '#0B2347',
+    host: '#0B2347',
     'host-warn': '#3F1D0E',
     'host-crit': '#4A0E1B',
     idp: '#1E3A8A',
   };
   const nodeStroke: Record<string, string> = {
     edge: '#3A3A48',
-    host: '#34D399',
+    host: '#FFA733',
     'host-warn': '#FBBF24',
     'host-crit': '#FB7185',
     idp: '#93C5FD',
   };
   const edgeStroke: Record<string, string> = {
-    normal: 'rgba(52,211,153,0.5)',
+    normal: 'rgba(255, 138, 0,0.5)',
     warn: 'rgba(251,191,36,0.7)',
     crit: 'rgba(251,113,133,0.85)',
   };

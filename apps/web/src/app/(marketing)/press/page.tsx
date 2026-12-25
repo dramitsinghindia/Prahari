@@ -13,7 +13,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Press — Prahari',
   description:
-    'Press, analyst, and speaking enquiries for Prahari — the open-source AI Security Operations Center. Direct email and links to the public artefacts you can quote without asking.',
+    'Press, analyst, and speaking enquiries for Prahari — the self-hosted AI Security Operations Center. Direct email and links to the public artefacts you can quote without asking.',
   alternates: { canonical: '/press' },
   openGraph: {
     title: 'Prahari — press kit',

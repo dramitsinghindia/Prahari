@@ -2,10 +2,10 @@
 <!-- Full bleed. Android may crop to the centred 80%, so the mark stays inside it. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <title>Prahari maskable icon</title>
-  <rect width="512" height="512" fill="#0b2a22"/>
+  <rect width="512" height="512" fill="#0b2d5b"/>
   <g transform="translate(115.2 108.6) scale(4.4)">
     <!-- A "P" hung from a Devanagari headline, with a watching eye in the bowl -->
-    <path d="M7 10H57M19 10V57M19 41H33.5A15.5 15.5 0 0 0 33.5 10" fill="none" stroke="#f0fdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="33.5" cy="25.5" r="5.5" fill="#34d399"/>
+    <path d="M7 10H57M19 10V57M19 41H33.5A15.5 15.5 0 0 0 33.5 10" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33.5" cy="25.5" r="5.5" fill="#ff8a00"/>
   </g>
 </svg>

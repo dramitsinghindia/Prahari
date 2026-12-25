@@ -17,7 +17,7 @@ const DOCS_URL = process.env.DOCS_URL || "https://dramitsinghindia.github.io";
 const DOCS_BASE_URL = process.env.DOCS_BASE_URL || "/Prahari/";
 
 const SITE_DESCRIPTION =
-  "Prahari is an open-source, self-hostable AI Security Operations Center: alert fusion, agent-assisted triage, MITRE ATT&CK investigation, and a replayable decision ledger. AGPL-3.0 licensed.";
+  "Prahari is a self-hosted AI Security Operations Center: alert fusion, agent-assisted triage, MITRE ATT&CK investigation, and a replayable decision ledger. AGPL-3.0 licensed.";
 
 /** Absolute URL for an asset under `static/`, for tags that require one. */
 const absoluteUrl = (assetPath: string): string =>
@@ -26,7 +26,7 @@ const absoluteUrl = (assetPath: string): string =>
 const config: Config = {
   title: "Prahari",
   tagline:
-    "Open-source AI SOC platform. Agent decisions are recorded in an investigation ledger and a public eval harness runs in CI. AGPL-3.0-licensed and self-hostable.",
+    "Self-hosted AI SOC platform. Agent decisions are recorded in an investigation ledger and a public eval harness runs in CI. AGPL-3.0-licensed and self-hostable.",
   // Was `img/favicon.ico`, which held SVG bytes — a browser asking for an ICO
   // got a document it could not decode. The PNG is rendered from `logo.svg`
   // by `apps/web/scripts/render-og-images.mjs`.
@@ -44,11 +44,11 @@ const config: Config = {
       attributes: {
         name: "keywords",
         // Terms a practitioner would search. Deliberately excludes any
-        // commercial hostname: this is the open-source project's site, and
+        // commercial hostname: this is the product documentation, and
         // a self-hoster's copy of these docs must not carry SEO for a
         // hosted offering. Also excludes competitor product names.
         content:
-          "Prahari, AI SOC, open source SOC, autonomous SOC, MITRE ATT&CK, Sigma rules, purple team, alert fusion, alert triage automation, detection engineering, detection as code, SOAR, security automation, self-hosted SOC, threat hunting, incident response, OCSF, MCP server, LangGraph, SOC automation",
+          "Prahari, AI SOC, self-hosted SOC, autonomous SOC, MITRE ATT&CK, Sigma rules, purple team, alert fusion, alert triage automation, detection engineering, detection as code, SOAR, security automation, self-hosted SOC, threat hunting, incident response, OCSF, MCP server, LangGraph, SOC automation",
       },
     },
     // Only tags Docusaurus does not already emit itself. It sets og:image,
@@ -66,7 +66,7 @@ const config: Config = {
       tagName: "meta",
       attributes: {
         property: "og:image:alt",
-        content: "Prahari — open-source AI Security Operations Center",
+        content: "Prahari — self-hosted AI Security Operations Center",
       },
     },
     // Points automated readers at the machine-first index. Generated and
@@ -106,7 +106,7 @@ const config: Config = {
               {
                 "@type": "SoftwareApplication",
                 name: "Prahari",
-                alternateName: ["AI SOC", "Open Source SOC"],
+                alternateName: ["AI SOC", "Self-hosted SOC"],
                 applicationCategory: "SecurityApplication",
                 applicationSubCategory: "Security Operations Center",
                 operatingSystem: "Linux, macOS, Docker",
@@ -117,7 +117,7 @@ const config: Config = {
                   "@type": "Offer",
                   price: "0",
                   priceCurrency: "USD",
-                  description: "Free and open source under the AGPL-3.0 licence; self-hostable.",
+                  description: "Self-hosted, under the AGPL-3.0 licence.",
                 },
                 url: `${DOCS_URL}${DOCS_BASE_URL}`,
                 downloadUrl: "https://github.com/dramitsinghindia/Prahari",

@@ -8,10 +8,10 @@ import { format } from 'date-fns';
 import { casesApi, getActiveTenantId, type RelatedCase } from '@/lib/api';
 
 const SEVERITY_STYLE: Record<RelatedCase['severity'], string> = {
-  critical: 'bg-red-500/15 text-red-300',
-  high: 'bg-orange-500/15 text-orange-300',
-  medium: 'bg-yellow-500/15 text-yellow-300',
-  low: 'bg-blue-500/15 text-blue-300',
+  critical: 'sev-critical',
+  high: 'sev-high',
+  medium: 'sev-medium',
+  low: 'sev-low',
   info: 'bg-slate-500/15 text-slate-300',
 };
 

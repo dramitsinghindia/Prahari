@@ -128,14 +128,14 @@ export function CaseResolutionEditor({
         onChange={(event) => edit(event.target.value)}
         rows={5}
         placeholder="Final summary, root cause, remediation…"
-        className="w-full resize-none rounded-md border border-slate-700/70 bg-slate-900/40 px-2 py-1.5 text-xs text-slate-100 placeholder-slate-600 focus:border-emerald-500/40 focus:outline-none"
+        className="w-full resize-none rounded-md border border-slate-700/70 bg-surface-card px-2 py-1.5 text-xs text-slate-100 placeholder-slate-600 focus:border-emerald-500/40 focus:outline-none"
       />
       <div className="flex items-center justify-end">
         <button
           type="button"
           onClick={() => void save()}
           disabled={!dirty || saving}
-          className="rounded-md bg-emerald-500 px-2.5 py-1.5 text-xs font-semibold text-emerald-950 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+          className="rounded-md bg-brand-600 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
         >
           {saving ? "Saving…" : "Save resolution"}
         </button>

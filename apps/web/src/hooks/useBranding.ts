@@ -20,7 +20,7 @@ export const DEFAULT_BRANDING: Branding = {
   support_email: null,
   support_url: null,
   sender_name: 'Prahari',
-  footer_text: 'Prahari — open-source AI Security Operations Center.',
+  footer_text: 'Prahari — self-hosted AI Security Operations Center.',
   logo_url: null,
   org_id: null,
   is_white_labelled: false,

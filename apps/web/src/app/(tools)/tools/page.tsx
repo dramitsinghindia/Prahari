@@ -6,7 +6,7 @@ import { getPublicSiteUrl } from "../../../lib/site";
 export const metadata: Metadata = {
   title: "Free SOC tools — detection translator, ATT&CK coverage grader, noise calculator | Prahari",
   description:
-    "Free, open-source tools for security analysts: translate detection rules across Sigma/SPL/KQL/ES|QL, grade your ATT&CK coverage, generate Sigma from plain English, and calculate alert-noise savings. Runs in your browser.",
+    "Free tools for security analysts: translate detection rules across Sigma/SPL/KQL/ES|QL, grade your ATT&CK coverage, generate Sigma from plain English, and calculate alert-noise savings. Runs in your browser.",
   alternates: { canonical: `${getPublicSiteUrl()}/tools` },
 };
 
@@ -38,7 +38,7 @@ export default function ToolsIndex() {
     <main>
       <h1 style={{ fontSize: 34, fontWeight: 800, margin: 0 }}>Free tools for security analysts</h1>
       <p style={{ color: "#8b93b7", fontSize: 17, marginTop: 12, maxWidth: 640 }}>
-        No login, no upload, no catch. Everything runs in your browser and is open source. Part of{" "}
+        No login, no upload, no catch. Everything runs in your browser. Part of{" "}
         <a href="https://github.com/dramitsinghindia/Prahari" style={{ color: "#c4cae0" }}>
           Prahari
         </a>

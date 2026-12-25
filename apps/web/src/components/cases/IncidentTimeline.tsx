@@ -137,7 +137,7 @@ export function IncidentTimelineView({ data }: { data: IncidentTimeline }) {
       ) : null}
 
       {data.sourceEventIdsTruncated && data.truncationNote ? (
-        <p className="rounded-lg border border-slate-700/60 bg-slate-800/40 px-3 py-2 text-xs text-slate-300">
+        <p className="rounded-lg border border-slate-700/60 bg-surface-card px-3 py-2 text-xs text-slate-300">
           {data.truncationNote}
         </p>
       ) : null}

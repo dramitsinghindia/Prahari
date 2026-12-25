@@ -130,7 +130,7 @@ function StageCard({ stage }: { stage: PipelineStage }) {
   const styles = statusStyles(stage.status);
   const unmeasured = new Set(stage.unmeasured ?? []);
   return (
-    <div className="bg-gray-900/60 border border-gray-800/60 rounded-xl p-4 min-w-0">
+    <div className="bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-4 min-w-0">
       <div className="flex items-center justify-between mb-1">
         <p className="text-sm font-semibold text-gray-100 truncate">
           {STAGE_LABELS[stage.stage]}
@@ -177,7 +177,7 @@ function StageCard({ stage }: { stage: PipelineStage }) {
 
 function LoadingStage({ stage }: { stage: PipelineStage['stage'] }) {
   return (
-    <div className="bg-gray-900/60 border border-gray-800/60 rounded-xl p-4 min-w-0">
+    <div className="bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-4 min-w-0">
       <div className="flex items-center justify-between mb-1">
         <p className="text-sm font-semibold text-gray-100 truncate">
           {STAGE_LABELS[stage]}
@@ -198,7 +198,7 @@ function LoadingStage({ stage }: { stage: PipelineStage['stage'] }) {
 
 function MissingStage({ stage, reason }: { stage: PipelineStage['stage']; reason: string }) {
   return (
-    <div className="bg-gray-900/60 border border-gray-800/60 rounded-xl p-4 min-w-0">
+    <div className="bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-4 min-w-0">
       <div className="flex items-center justify-between mb-1">
         <p className="text-sm font-semibold text-gray-100 truncate">{STAGE_LABELS[stage]}</p>
         <span className="h-2.5 w-2.5 rounded-full bg-gray-700 ring-2 ring-gray-700/30" role="img" aria-label="status unknown" />
@@ -229,7 +229,7 @@ export function PipelineHealth() {
     <div>
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h2 className="text-base font-semibold text-gray-100">
+          <h2 className="text-base font-semibold text-fg-heading">
             Pipeline Health
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">

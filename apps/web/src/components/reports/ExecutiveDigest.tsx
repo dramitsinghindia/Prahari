@@ -141,7 +141,7 @@ export function ExecutiveDigest() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Executive Digest</h1>
+          <h1 className="text-2xl font-bold text-white">Weekly Report</h1>
           <p className="mt-1 text-sm text-gray-400">
             Board-ready weekly snapshot of SOC posture, MTT performance, and tuning recommendations.
           </p>
@@ -411,7 +411,7 @@ function KpiCard({
   sub?: string;
 }) {
   return (
-    <div className="rounded-lg border border-gray-700 bg-gray-800 p-4">
+    <div className="rounded-lg border border-gray-700 bg-surface-card p-4">
       <p className="text-xs text-gray-400">{label}</p>
       <p className="mt-1 text-2xl font-semibold text-white tabular-nums">{value}</p>
       {sub && <p className="mt-1 text-xs text-gray-500">{sub}</p>}

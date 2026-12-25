@@ -1,6 +1,6 @@
 import CoverageAdvisorView from '@/components/coverage/CoverageAdvisorView';
 
-export const metadata = { title: 'Coverage Gap Advisor' };
+export const metadata = { title: 'Weak Coverage' };
 
 export default function CoverageAdvisorPage() {
   return <CoverageAdvisorView />;

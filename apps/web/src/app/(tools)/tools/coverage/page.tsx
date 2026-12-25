@@ -6,11 +6,11 @@ import { CoverageTool } from "./CoverageTool";
 export const metadata: Metadata = {
   title: "MITRE ATT&CK coverage grader for Sigma rules | Prahari",
   description:
-    "Paste your Sigma detection rules and get a free MITRE ATT&CK coverage grade (A–F), a per-tactic heatmap, and your top uncovered high-prevalence techniques. In-browser, open source.",
+    "Paste your Sigma detection rules and get a free MITRE ATT&CK coverage grade (A–F), a per-tactic heatmap, and your top uncovered high-prevalence techniques. Runs in your browser.",
   alternates: { canonical: `${getPublicSiteUrl()}/tools/coverage` },
   openGraph: {
     title: "MITRE ATT&CK coverage grader | Prahari",
-    description: "Grade your detection coverage A–F and see your top uncovered techniques. Free & open source.",
+    description: "Grade your detection coverage A–F and see your top uncovered techniques. Free to use.",
     url: `${getPublicSiteUrl()}/tools/coverage`,
   },
 };

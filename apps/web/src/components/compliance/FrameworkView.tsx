@@ -180,7 +180,7 @@ export function FrameworkView({ framework }: Props) {
         ].map(({ label, value, color }) => (
           <div
             key={label}
-            className="bg-gray-800 border border-gray-700 rounded-lg p-3 text-center"
+            className="bg-surface-card border border-gray-700 rounded-lg p-3 text-center"
           >
             <div className={`text-2xl font-bold ${color}`}>{value}</div>
             <div className="text-gray-400 text-xs mt-1">{label}</div>
@@ -189,7 +189,7 @@ export function FrameworkView({ framework }: Props) {
       </div>
 
       {/* Progress bar */}
-      <div className="bg-gray-800 border border-gray-700 rounded-lg p-4">
+      <div className="bg-surface-card border border-gray-700 rounded-lg p-4">
         <div className="flex justify-between text-sm mb-2">
           <span className="text-gray-300">Evidence collected</span>
           <span className="text-white font-semibold">{summary.pct}%</span>
@@ -271,7 +271,7 @@ export function FrameworkView({ framework }: Props) {
               return (
                 <div
                   key={cwev.control.id}
-                  className="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden"
+                  className="bg-surface-card border border-gray-700 rounded-lg overflow-hidden"
                 >
                   <button
                     onClick={() =>

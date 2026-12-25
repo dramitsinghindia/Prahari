@@ -85,7 +85,7 @@ export function StartHero() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-200">
-            Open-source · AGPL-3.0 · self-hostable
+            Runs on your own infrastructure
           </span>
 
           <h1 className="mt-6 text-balance text-5xl font-bold leading-[1.05] tracking-tight text-white md:text-6xl lg:text-7xl">

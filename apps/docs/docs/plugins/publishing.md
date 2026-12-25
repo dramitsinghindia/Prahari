@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # Publishing Plugins
 
-Share your plugin with the Prahari community via the marketplace.
+Share your plugin with other Prahari users via the marketplace.
 
 ## Steps
 

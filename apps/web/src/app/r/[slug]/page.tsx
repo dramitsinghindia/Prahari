@@ -85,7 +85,7 @@ export default async function ReplayPage({ params }: PageProps) {
         <footer style={{ marginTop: 48, borderTop: "1px solid #232b4d", paddingTop: 20, color: "#64748b", fontSize: 13 }}>
           Entity names, IPs, and identities are redacted. This is a read-only snapshot of an{" "}
           <a href="https://github.com/dramitsinghindia/Prahari" style={{ color: "#8b93b7" }}>
-            open-source Prahari
+            Prahari
           </a>{" "}
           investigation. Reproduce the demo with <code>npx @prahari/lite triage --demo</code>.
         </footer>

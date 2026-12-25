@@ -40,7 +40,7 @@ export function OperationsDashboard() {
   return (
     <div className="space-y-5">
       <header>
-        <h1 className="text-xl font-semibold text-gray-100">SOC operations</h1>
+        <h1 className="text-xl font-semibold text-gray-100">System Health</h1>
         <p className="mt-1 text-sm text-gray-500">
           Whether the detection pipeline is working, independent of whether it is
           finding anything. Every panel is driven by a live API response; a panel

@@ -43,7 +43,7 @@ export default function ToolsLayout({ children }: { children: ReactNode }) {
       </header>
       <div style={{ maxWidth: 980, margin: "0 auto", padding: "40px 24px 64px" }}>{children}</div>
       <footer style={{ borderTop: "1px solid #232b4d", padding: "24px", textAlign: "center", color: "#6b7394", fontSize: 13 }}>
-        Free & open source · part of{" "}
+        Free to use · part of{" "}
         <a href="https://github.com/dramitsinghindia/Prahari" style={{ color: "#8b93b7" }}>
           Prahari
         </a>

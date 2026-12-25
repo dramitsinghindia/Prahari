@@ -413,7 +413,7 @@ export function BYOKCard({
         <p className="text-sm font-medium text-amber-200">
           BYOK panel unavailable
         </p>
-        <p className="mt-1 text-xs text-amber-300/70">
+        <p className="mt-1 text-xs text-amber-300">
           {extractApiDetail(error, 'Could not load tenant LLM credential.')}
         </p>
       </section>
@@ -446,14 +446,14 @@ export function BYOKCard({
               type="button"
               onClick={onTestClick}
               disabled={testing || submitting}
-              className="rounded-md border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-gray-800 disabled:opacity-50"
+              className="rounded-md border border-gray-700 bg-surface-card px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-gray-800 disabled:opacity-50"
             >
               {testing ? 'Testing…' : 'Test'}
             </button>
             <button
               type="button"
               onClick={() => setEditing(true)}
-              className="rounded-md border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-gray-800"
+              className="rounded-md border border-gray-700 bg-surface-card px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-gray-800"
             >
               Edit
             </button>
@@ -544,7 +544,7 @@ export function BYOKCard({
           </KeyValue>
         </dl>
         {confirmingDelete ? (
-          <p className="mt-4 text-xs text-amber-300/80">
+          <p className="mt-4 text-xs text-amber-300">
             Click <span className="font-semibold">Confirm remove</span> again
             to delete this credential. The platform will fall back to the
             pod-level LLM defaults.
@@ -693,7 +693,7 @@ export function BYOKCard({
               type="button"
               onClick={onDiscoverClick}
               disabled={discovering || submitting || !baseUrl.trim()}
-              className="shrink-0 rounded-md border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-gray-800 disabled:opacity-50"
+              className="shrink-0 rounded-md border border-gray-700 bg-surface-card px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-gray-800 disabled:opacity-50"
             >
               {discovering ? 'Listing models…' : 'List models from endpoint'}
             </button>
@@ -723,7 +723,7 @@ export function BYOKCard({
                 'text-xs',
                 shownDiscovery.outcome === 'ok' && discoveredModels.length > 0
                   ? 'text-gray-400'
-                  : 'text-amber-300/80',
+                  : 'text-amber-300',
               )}
             >
               {shownDiscovery.outcome === 'ok' && discoveredModels.length > 0
@@ -775,7 +775,7 @@ export function BYOKCard({
           type="button"
           onClick={onCancel}
           disabled={submitting}
-          className="rounded-md border border-gray-700 bg-gray-900 px-4 py-2 text-sm font-medium text-gray-200 hover:bg-gray-800 disabled:opacity-50"
+          className="rounded-md border border-gray-700 bg-surface-card px-4 py-2 text-sm font-medium text-gray-200 hover:bg-gray-800 disabled:opacity-50"
         >
           Cancel
         </button>

@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 // lets the page contribute a real <title> ("Honeytokens | Prahari" via the root
 // layout's title template) instead of falling through to the global default.
 export const metadata: Metadata = {
-  title: 'Honeytokens',
+  title: 'Decoy Traps',
   description: 'Generate, deploy, and monitor honeytokens with first-touch alerting.',
 };
 

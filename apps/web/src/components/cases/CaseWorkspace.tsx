@@ -172,10 +172,10 @@ function buildDemoCase(id: string): Case {
 // ─── Style maps ───────────────────────────────────────────────────────────────
 
 const SEVERITY_BADGE: Record<CaseSeverity, string> = {
-  critical: "bg-red-500/15 text-red-300 ring-red-500/30",
-  high: "bg-orange-500/15 text-orange-300 ring-orange-500/30",
-  medium: "bg-yellow-500/15 text-yellow-300 ring-yellow-500/30",
-  low: "bg-blue-500/15 text-blue-300 ring-blue-500/30",
+  critical: "sev-critical",
+  high: "sev-high",
+  medium: "sev-medium",
+  low: "sev-low",
 };
 
 // Keyed on the six states the database actually permits. These used to name
@@ -809,7 +809,7 @@ export function CaseWorkspace({ caseId }: { caseId: string }) {
         action={
           <Link
             href="/cases"
-            className="rounded-md border border-slate-700/70 bg-slate-800/50 px-3 py-1.5 text-sm font-medium text-slate-200 hover:border-slate-600"
+            className="rounded-md border border-slate-700/70 bg-surface-card px-3 py-1.5 text-sm font-medium text-slate-200 hover:border-slate-600"
           >
             Back to cases
           </Link>
@@ -896,7 +896,7 @@ export function CaseWorkspace({ caseId }: { caseId: string }) {
               value={caseRecord.status}
               onChange={(e) => void updateStatus(e.target.value as CaseStatus)}
               disabled={statusUpdating}
-              className="rounded-md border border-slate-700/70 bg-slate-900/60 px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
+              className="rounded-md border border-slate-700/70 bg-surface-card px-2 py-1.5 text-xs text-slate-200 focus:border-emerald-500/40 focus:outline-none"
             >
               {[caseRecord.status, ...(STATUS_TARGETS[caseRecord.status] ?? [])].map((s) => (
                 <option key={s} value={s}>
@@ -1204,11 +1204,11 @@ export function CaseWorkspace({ caseId }: { caseId: string }) {
                       if (e.key === "Enter") void addTask();
                     }}
                     placeholder="Add task and press ↵"
-                    className="flex-1 rounded-md border border-slate-700/70 bg-slate-900/40 px-2 py-1.5 text-xs text-slate-100 placeholder-slate-600 focus:border-emerald-500/40 focus:outline-none"
+                    className="flex-1 rounded-md border border-slate-700/70 bg-surface-card px-2 py-1.5 text-xs text-slate-100 placeholder-slate-600 focus:border-emerald-500/40 focus:outline-none"
                   />
                   <button
                     onClick={() => void addTask()}
-                    className="rounded-md bg-emerald-500 px-2.5 py-1.5 text-xs font-semibold text-emerald-950 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+                    className="rounded-md bg-brand-600 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
                     disabled={tasksUnavailable || taskCreatePending || !newTask.trim()}
                   >
                     Add
@@ -1249,7 +1249,7 @@ export function CaseWorkspace({ caseId }: { caseId: string }) {
                     onChange={(e) => comments.setDraft(e.target.value)}
                     rows={4}
                     placeholder="Drop your findings, IOCs, or next steps…"
-                    className="w-full resize-none rounded-md border border-slate-700/70 bg-slate-900/40 px-2 py-1.5 text-xs text-slate-100 placeholder-slate-600 focus:border-emerald-500/40 focus:outline-none"
+                    className="w-full resize-none rounded-md border border-slate-700/70 bg-surface-card px-2 py-1.5 text-xs text-slate-100 placeholder-slate-600 focus:border-emerald-500/40 focus:outline-none"
                   />
                   <div className="flex items-center justify-end gap-2">
                     <button
@@ -1261,7 +1261,7 @@ export function CaseWorkspace({ caseId }: { caseId: string }) {
                     <button
                       onClick={() => void comments.post()}
                       disabled={!comments.draft.trim()}
-                      className="rounded-md bg-emerald-500 px-2.5 py-1.5 text-xs font-semibold text-emerald-950 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+                      className="rounded-md bg-brand-600 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
                     >
                       Post
                     </button>
@@ -1381,7 +1381,7 @@ function InvestigationPanel({
         </span>
         <button
           onClick={onViewReport}
-          className="rounded-md border border-slate-700/70 bg-slate-800/50 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600"
+          className="rounded-md border border-slate-700/70 bg-surface-card px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600"
         >
           View full report
         </button>
@@ -1692,10 +1692,10 @@ function AttackPathPanel({ caseId }: { caseId: string }) {
 // "yes, this is one campaign, not three independent things."
 
 const CHAIN_SEVERITY_STYLES: Record<string, string> = {
-  critical: "bg-rose-500/15 text-rose-300 ring-rose-500/30",
-  high: "bg-orange-500/15 text-orange-300 ring-orange-500/30",
-  medium: "bg-amber-500/15 text-amber-300 ring-amber-500/30",
-  low: "bg-sky-500/15 text-sky-300 ring-sky-500/30",
+  critical: "sev-critical",
+  high: "sev-high",
+  medium: "sev-medium",
+  low: "sev-low",
   info: "bg-slate-500/15 text-slate-300 ring-slate-500/30",
 };
 

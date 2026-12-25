@@ -148,6 +148,12 @@ const nextConfig = {
         destination: '/dashboard',
         permanent: true,
       },
+      // Retired page; still linked from older posts.
+      {
+        source: '/why-open-source',
+        destination: '/about',
+        permanent: true,
+      },
     ];
   },
 

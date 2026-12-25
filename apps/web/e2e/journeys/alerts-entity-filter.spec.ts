@@ -295,12 +295,12 @@ test("all-type deep links and saved entity presets restore through navigation hi
   await expect(page).toHaveURL((url) => url.searchParams.get("entity_value") === RESERVED_USER && url.searchParams.get("entity_type") === "user");
 
   await page.getByRole("link", { name: "SOC Operations", exact: true }).click();
-  await expect(page.getByRole("main").getByRole("heading", { name: "SOC operations", exact: true })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("heading", { name: "System Health", exact: true })).toBeVisible();
   await page.goBack();
   await expectRows(page, ["reserved user high"]);
   await expect(page.getByLabel("Entity value", { exact: true })).toHaveValue(RESERVED_USER);
   await page.goForward();
-  await expect(page.getByRole("main").getByRole("heading", { name: "SOC operations", exact: true })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("heading", { name: "System Health", exact: true })).toBeVisible();
   await page.goBack();
   await expectRows(page, ["reserved user high"]);
 });

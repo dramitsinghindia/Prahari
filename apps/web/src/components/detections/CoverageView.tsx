@@ -279,7 +279,7 @@ function Legend() {
         5-9
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <span className="h-3 w-3 rounded border border-white/10 bg-emerald-500/80" />
+        <span className="h-3 w-3 rounded border border-white/10 bg-emerald-700" />
         10+
       </span>
     </div>
@@ -460,7 +460,7 @@ function buildMatrix(
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
 function intensityClass(count: number): string {
-  if (count >= 10) return 'bg-emerald-500/80';
+  if (count >= 10) return 'bg-emerald-700';
   if (count >= 5) return 'bg-emerald-500/55';
   if (count >= 2) return 'bg-emerald-500/35';
   return 'bg-emerald-500/15';

@@ -449,7 +449,7 @@ export function DetectionProposalsView() {
                       href={p.github_pr_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
+                      className="inline-flex items-center gap-1 rounded-md bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300 hover:bg-brand-700/20"
                     >
                       <svg
                         className="h-3.5 w-3.5"

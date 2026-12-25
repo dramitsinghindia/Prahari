@@ -112,7 +112,7 @@ beforeEach(() => {
 describe('ExploreView', () => {
   it('renders the source tabs and the events explorer by default', () => {
     render(<ExploreView />);
-    expect(screen.getByRole('heading', { name: /Data Explorer/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Search All Data/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Events (lake)', pressed: true })).toBeInTheDocument();
     expect(screen.getByLabelText(/Ask in plain English/i)).toBeInTheDocument();
   });

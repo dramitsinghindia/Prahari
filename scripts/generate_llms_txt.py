@@ -87,7 +87,7 @@ STATIC_DIR = REPO_ROOT / "apps" / "docs" / "static"
 LLMS_TXT = STATIC_DIR / "llms.txt"
 LLMS_FULL_TXT = STATIC_DIR / "llms-full.txt"
 
-# The open-source front door. These mirror the values `deploy-docs.yml` passes
+# The public front door. These mirror the values `deploy-docs.yml` passes
 # as DOCS_URL / DOCS_BASE_URL. They are stated here rather than read from the
 # environment on purpose: the committed artefact must be the one the public
 # site serves, and an env-dependent generator would make `--check` pass or
@@ -280,13 +280,13 @@ def render_llms_txt(
 
 {GENERATED_BANNER}
 
-> Prahari is an open-source, self-hostable AI Security Operations Center. It ingests
+> Prahari is a self-hosted AI Security Operations Center. It ingests
 > security telemetry from {connectors} first-party connectors, normalises it to OCSF,
 > correlates it into alerts, and runs LLM agents that triage and investigate them.
 > Every agent decision is written to an investigation ledger, so the reasoning
 > behind a verdict can be replayed step by step. AGPL-3.0 licensed. Current version {ver}.
 
-Prahari is built and maintained by the Prahari community. It is a complete SOC
+Prahari is a complete SOC
 platform rather than a single tool: ingestion, detection, correlation, agent
 triage, case management, response actions, and the evaluation harness that
 grades the agents all live in one monorepo.
@@ -390,8 +390,8 @@ def render_llms_full_txt(
 
 {GENERATED_BANNER}
 
-> Prahari is an open-source, self-hostable AI Security Operations Center, AGPL-3.0
-> licensed and maintained by the Prahari community. Version {ver}.
+> Prahari is a self-hosted AI Security Operations Center, AGPL-3.0
+> licensed. Version {ver}.
 > Repository: {REPO_URL}. Documentation: {d}/.
 
 This file exists so an automated reader can answer questions about Prahari

@@ -4,7 +4,7 @@
  * FIM events table (UI program Phase 2).
  *
  * This was the console's clearest quality cliff: a light-themed
- * (`bg-white`) hand-rolled table inside a dark product, with a bare div
+ * (`bg-surface-card`) hand-rolled table inside a dark product, with a bare div
  * for its empty state. It now rides the shared primitives — the
  * virtualized grid (sticky header, density toggle, keyboard rows) and
  * `EmptyState` — which also brings it into the surface/fg token system.
@@ -49,7 +49,7 @@ function buildColumns(): VirtualColumn<FimEvent>[] {
     width: '130px',
     sortValue: (e) => e.event_time,
     accessor: (e) => (
-      <span title={e.event_time} className="whitespace-nowrap text-gray-500">
+      <span title={e.event_time} className="whitespace-nowrap text-fg-muted">
         {formatDistanceToNow(new Date(e.event_time), { addSuffix: true })}
       </span>
     ),
@@ -63,7 +63,7 @@ function buildColumns(): VirtualColumn<FimEvent>[] {
       <span
         className={clsx(
           'rounded-full border px-2 py-0.5 text-xs font-semibold',
-          ACTION_BADGE[e.action] ?? 'border-gray-600/40 bg-gray-500/10 text-gray-300',
+          ACTION_BADGE[e.action] ?? 'border-gray-600/40 bg-gray-500/10 text-fg-subtle',
         )}
       >
         {e.action}
@@ -95,17 +95,17 @@ function buildColumns(): VirtualColumn<FimEvent>[] {
       e.process_name ? (
         <span className="font-mono text-xs">
           {e.process_name}
-          {e.pid != null && <span className="ml-1 text-gray-500">({e.pid})</span>}
+          {e.pid != null && <span className="ml-1 text-fg-muted">({e.pid})</span>}
         </span>
       ) : (
-        <span className="text-gray-500">—</span>
+        <span className="text-fg-muted">—</span>
       ),
   },
   {
     key: 'user',
     header: 'User',
     width: '120px',
-    accessor: (e) => e.username ?? <span className="text-gray-500">—</span>,
+    accessor: (e) => e.username ?? <span className="text-fg-muted">—</span>,
   },
   {
     key: 'sha256',
@@ -113,11 +113,11 @@ function buildColumns(): VirtualColumn<FimEvent>[] {
     width: '140px',
     accessor: (e) =>
       e.sha256 ? (
-        <span title={e.sha256} className="font-mono text-xs text-gray-500">
+        <span title={e.sha256} className="font-mono text-xs text-fg-muted">
           {e.sha256.slice(0, 12)}…
         </span>
       ) : (
-        <span className="text-gray-500">—</span>
+        <span className="text-fg-muted">—</span>
       ),
   },
   ];
@@ -151,7 +151,7 @@ export function FimEventsTable({ events, total, page, pageSize, onPageChange }: 
       />
 
       {/* Pagination */}
-      <div className="flex items-center justify-between text-sm text-gray-400">
+      <div className="flex items-center justify-between text-sm text-fg-subtle">
         <span>
           Showing {(page - 1) * pageSize + 1}–
           {Math.min(page * pageSize, total)} of {total.toLocaleString()} events
@@ -162,7 +162,7 @@ export function FimEventsTable({ events, total, page, pageSize, onPageChange }: 
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
           />
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-fg-muted">
             Page {page} / {totalPages}
           </span>
           <PaginationButton
@@ -192,8 +192,8 @@ function PaginationButton({
       className={clsx(
         'rounded px-3 py-1 text-xs font-medium transition',
         disabled
-          ? 'cursor-not-allowed text-gray-600'
-          : 'bg-gray-800 text-gray-300 hover:bg-gray-700',
+          ? 'cursor-not-allowed text-fg-muted'
+          : 'bg-gray-800 text-fg-subtle hover:bg-gray-700',
       )}
     >
       {label}

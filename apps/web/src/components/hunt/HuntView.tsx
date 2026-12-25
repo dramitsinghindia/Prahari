@@ -208,10 +208,10 @@ const DEMO_SAVED: SavedSearch[] = [
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const SEVERITY_BADGE: Record<AlertSeverity, string> = {
-  critical: 'bg-red-500/15 text-red-300 ring-red-500/30',
-  high: 'bg-orange-500/15 text-orange-300 ring-orange-500/30',
-  medium: 'bg-yellow-500/15 text-yellow-300 ring-yellow-500/30',
-  low: 'bg-blue-500/15 text-blue-300 ring-blue-500/30',
+  critical: 'sev-critical',
+  high: 'sev-high',
+  medium: 'sev-medium',
+  low: 'sev-low',
   info: 'bg-slate-500/15 text-slate-300 ring-slate-500/30',
 };
 
@@ -305,7 +305,7 @@ function NLHero({ value, onChange, onSubmit, pending }: NLHeroProps) {
             'flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
             pending || !trimmed
               ? 'cursor-not-allowed bg-slate-800 text-slate-500'
-              : 'bg-emerald-500 text-emerald-950 hover:bg-emerald-400',
+              : 'bg-brand-600 text-white hover:bg-brand-700',
           )}
         >
           {pending ? (
@@ -1014,7 +1014,7 @@ export function HuntView() {
           <div className="flex items-center gap-2 text-xs">
             <button
               onClick={() => setHeroDismissed(false)}
-              className="rounded-md border border-slate-700/70 bg-slate-800/50 px-2.5 py-1 text-xs text-slate-200 transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
+              className="rounded-md border border-slate-700/70 bg-surface-card px-2.5 py-1 text-xs text-slate-200 transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
             >
               ✦ Ask another question
             </button>
@@ -1039,7 +1039,7 @@ export function HuntView() {
                   : 'No query ran'}
             </span>
             {sampleNotice && (
-              <p className="mt-1 text-[11px] leading-snug text-amber-300/80">{sampleNotice}</p>
+              <p className="mt-1 text-[11px] leading-snug text-amber-300">{sampleNotice}</p>
             )}
           </div>
         </div>
@@ -1172,7 +1172,7 @@ export function HuntView() {
                     'flex items-center gap-2 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors',
                     running || !query.trim()
                       ? 'cursor-not-allowed bg-slate-800 text-slate-500'
-                      : 'bg-emerald-500 text-emerald-950 hover:bg-emerald-400',
+                      : 'bg-brand-600 text-white hover:bg-brand-700',
                   )}
                 >
                   {running ? (
@@ -1187,7 +1187,7 @@ export function HuntView() {
               </div>
             </div>
 
-            <div className="bg-[#0d1117]">
+            <div data-theme="dark" className="bg-[#081b38] text-fg-primary">
               <MonacoEditor
                 height="280px"
                 language={LANGS.find((l) => l.id === language)?.monaco ?? 'plaintext'}

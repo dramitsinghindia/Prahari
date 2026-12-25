@@ -636,13 +636,13 @@ export function CopilotView() {
         <button
           onClick={startNew}
           disabled={sending}
-          className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-emerald-500 px-3 py-2 text-sm font-semibold text-emerald-950 shadow-sm transition-colors hover:bg-emerald-400"
+          className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
         >
           New chat
         </button>
         <select
           aria-label="Recent conversations"
-          className="min-w-0 flex-1 truncate rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-200 lg:hidden"
+          className="min-w-0 flex-1 truncate rounded-lg border border-slate-700 bg-surface-card px-2 py-2 text-sm text-slate-200 lg:hidden"
           disabled={sending || conversations.length === 0}
           value={recent.find((c) => c.id === selectedId)?.id ?? ''}
           onChange={(event) => void openConversation(event.target.value)}
@@ -916,7 +916,7 @@ export function CopilotView() {
               className={clsx(
                 'flex-none rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
                 input.trim() && !sending && history === null
-                  ? 'bg-emerald-500 text-emerald-950 hover:bg-emerald-400'
+                  ? 'bg-brand-600 text-white hover:bg-brand-700'
                   : 'bg-slate-800 text-slate-500',
               )}
             >

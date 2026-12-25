@@ -210,7 +210,7 @@ describe('RuleTuningView', () => {
     render(<RuleTuningView />);
 
     // Header still renders so analysts have context during cold load.
-    expect(screen.getByText(/Detection Tuning/i)).toBeInTheDocument();
+    expect(screen.getByText('Noisy Rules')).toBeInTheDocument();
     // No rules yet.
     expect(
       screen.queryByText('Suspicious PowerShell encoded command'),
