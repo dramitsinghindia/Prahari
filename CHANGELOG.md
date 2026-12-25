@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Threat-intelligence similarity uses IBM's Granite embedding model**, in
+  place of one from the Beijing Academy of Artificial Intelligence. The image
+  carries it, 190 MB larger, so an air-gapped site needs no download. Existing
+  entries are rebuilt in the background at the first start.
+
 ### Added
 
 - **Reporting deadlines for Indian regulators and for DORA.** A case can carry
@@ -15,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **One-click log retention for CERT-In (180 days) and DPDP (one year).**
 
 ### Fixed
+
+- **Threat-intelligence similarity search works, and says when it cannot.** It
+  called a method the Qdrant client had removed. With no model it stored zeros
+  and reported nothing; `/health` now carries `similarity_model`. No page in the
+  console uses this search yet.
 
 - **A reporting deadline shows the right time.** The case page printed the
   browser's local time and labelled it UTC, five and a half hours out in India.

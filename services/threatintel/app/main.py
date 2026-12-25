@@ -176,6 +176,16 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     except Exception as exc:
         logger.warning("Qdrant init failed", error=str(exc))
 
+    async def _reembed() -> None:
+        # Not awaited here: a large store takes minutes and the feeds can start.
+        try:
+            await qdrant_store.reembed_stale()
+        except Exception as exc:
+            logger.warning("Threat-intel vectors not rebuilt; the next start tries again", error=str(exc))
+
+    app.state.qdrant_store = qdrant_store
+    app.state.reembed = asyncio.create_task(_reembed())
+
     # ── Pipeline ──────────────────────────────────────────────────────────────
     pipeline = ThreatIntelPipeline(
         bloom=bloom,
@@ -345,6 +355,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     app.state.mark_not_ready()
 
     # ── Shutdown ──────────────────────────────────────────────────────────────
+    app.state.reembed.cancel()
     scheduler.stop()
     if kafka_producer:
         await kafka_producer.stop()
@@ -416,6 +427,9 @@ async def health() -> dict:
         "status": "ok",
         "redis": redis_ok,
         "vector_store": vector_ok,
+        # None until something has been embedded. False: indicators are stored
+        # and listed, and similarity search has no model.
+        "similarity_model": app.state.qdrant_store.embedding_ready if hasattr(app.state, "qdrant_store") else None,
         "scheduler": app.state.scheduler._scheduler.running if hasattr(app.state, "scheduler") else False,
         "airgap": airgap_status(),
     }

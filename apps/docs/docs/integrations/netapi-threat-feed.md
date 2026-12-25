@@ -172,7 +172,9 @@ dominate, and neither is the download:
   RTT), not a measurement of a live Redis.
 - **Embedding.** Every indicator is embedded for the Qdrant vector store.
   *Measured* at 1.9–2.4 ms per indicator at the pipeline's 1,000-item batch
-  size, using the model the service actually loads (`BAAI/bge-small-en-v1.5`).
+  size, with the embedding model used before 25 December 2026. Its replacement,
+  IBM's Granite Embedding Small English R2, took the same time per entry as that
+  one side by side on one machine; these lists have not been measured again.
 
 | List | Indicators | Redis round-trips (counted) | ≈ seconds (arithmetic) | Embedding (measured) |
 | --- | --- | --- | --- | --- |

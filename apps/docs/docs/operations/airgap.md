@@ -234,6 +234,17 @@ a customer-managed Azure OpenAI deployment under a corporate domain),
 add that host to `PRAHARI_AIRGAP_ALLOWLIST` at the operator level — BYOK
 respects the same allowlist.
 
+## Similarity search over threat intelligence
+
+The threat-intel image carries its embedding model, IBM's Granite Embedding
+Small English R2 (Apache-2.0), so nothing is downloaded when it runs.
+`services/threatintel/app/storage/embedding.py` pins the files by commit and
+SHA-256, and records how they were checked against IBM's own weights.
+
+`/health` reports `similarity_model`: `true` once it has been used, `false` if it
+could not be loaded, and `null` before the first indicator arrives. Without it,
+indicators are still stored, listed and looked up; only similarity search stops.
+
 ## Plugging in a local threat-intel mirror
 
 The threat-intel service ships clients for AlienVault OTX, CISA KEV,

@@ -20,7 +20,7 @@ import asyncio
 import time
 
 import pytest
-from app.storage import qdrant as qdrant_module
+from app.storage import embedding
 from app.storage.qdrant import QdrantStore
 
 
@@ -35,7 +35,7 @@ class _SlowModel:
         self.seconds = seconds
         self.calls = 0
 
-    def embed(self, texts: list[str]):
+    def embed(self, texts: list[str], **_kwargs):
         self.calls += 1
         time.sleep(self.seconds)
         return [[0.1] * 384 for _ in texts]
@@ -44,7 +44,7 @@ class _SlowModel:
 @pytest.mark.asyncio
 async def test_the_event_loop_keeps_running_while_an_embed_is_in_flight(monkeypatch) -> None:
     model = _SlowModel(seconds=0.5)
-    monkeypatch.setattr(qdrant_module, "_EMBEDDING_MODEL", model)
+    monkeypatch.setattr(embedding, "_model", model)
 
     store = QdrantStore(client=None)  # type: ignore[arg-type]
 
@@ -78,7 +78,7 @@ async def test_the_event_loop_keeps_running_while_an_embed_is_in_flight(monkeypa
 
 
 @pytest.mark.asyncio
-async def test_the_model_is_loaded_once_and_reused(monkeypatch) -> None:
+async def test_the_model_is_loaded_once_and_reused(monkeypatch, tmp_path) -> None:
     """`TextEmbedding()` reads an ONNX model off disk; the old code paid that per call."""
     loads = 0
     model = _SlowModel(seconds=0.0)
@@ -88,7 +88,11 @@ async def test_the_model_is_loaded_once_and_reused(monkeypatch) -> None:
         loads += 1
         return model
 
-    monkeypatch.setattr(qdrant_module, "_EMBEDDING_MODEL", None)
+    for name in embedding.FILES:
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).touch()
+    monkeypatch.setenv(embedding.PATH_VARIABLE, str(tmp_path))
+    monkeypatch.setattr(embedding, "_model", None)
     import fastembed  # noqa: PLC0415 - patched per test, not at import time
 
     monkeypatch.setattr(fastembed, "TextEmbedding", _fake_text_embedding)
@@ -100,20 +104,3 @@ async def test_the_model_is_loaded_once_and_reused(monkeypatch) -> None:
 
     assert loads == 1, f"the embedding model was constructed {loads} times"
     assert model.calls == 3
-
-
-@pytest.mark.asyncio
-async def test_an_unavailable_model_still_returns_vectors_rather_than_raising(monkeypatch) -> None:
-    """Unchanged behaviour: embeddings degrade to zeros, ingestion continues."""
-
-    class _Broken:
-        def embed(self, _texts):
-            raise RuntimeError("onnxruntime is not installed")
-
-    monkeypatch.setattr(qdrant_module, "_EMBEDDING_MODEL", _Broken())
-
-    store = QdrantStore(client=None)  # type: ignore[arg-type]
-    vectors = await store._embed(["a", "b"])
-
-    assert len(vectors) == 2
-    assert all(all(component == 0.0 for component in vector) for vector in vectors)

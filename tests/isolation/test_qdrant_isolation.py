@@ -8,16 +8,37 @@ Qdrant. The live-container replay lands with Phase 3's integration tier.
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
-from unittest.mock import AsyncMock, MagicMock
+from types import ModuleType
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
 _QDRANT_PATH = Path(__file__).resolve().parents[2] / "services" / "threatintel" / "app" / "storage" / "qdrant.py"
-_spec = importlib.util.spec_from_file_location("prahari_qdrant_store_under_test", _QDRANT_PATH)
-assert _spec and _spec.loader
-_qdrant = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_qdrant)
+
+
+def _load(name: str, path: Path) -> ModuleType:
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+# The store imports its neighbour as `app.storage.embedding`, and several
+# services have an `app`. Provided for the length of the import and taken away.
+_embedding = _load("prahari_embedding_under_test", _QDRANT_PATH.with_name("embedding.py"))
+_storage = ModuleType("app.storage")
+_storage.embedding = _embedding  # type: ignore[attr-defined]
+with patch.dict(sys.modules, {"app": ModuleType("app"), "app.storage": _storage, "app.storage.embedding": _embedding}):
+    _qdrant = _load("prahari_qdrant_store_under_test", _QDRANT_PATH)
+
+
+@pytest.fixture(autouse=True)
+def _model(monkeypatch):
+    monkeypatch.setattr(_embedding, "_model", MagicMock(embed=lambda texts, **_: [[1.0] * 384 for _ in texts]))
+
 
 QdrantStore = _qdrant.QdrantStore
 tenant_scope_filter = _qdrant.tenant_scope_filter
@@ -56,13 +77,13 @@ def test_tenant_filter_can_exclude_shared():
 @pytest.mark.asyncio
 async def test_search_as_A_cannot_include_B_in_its_filter():
     client = MagicMock()
-    client.search = AsyncMock(return_value=[])
+    client.query_points = AsyncMock(return_value=MagicMock(points=[]))
     store = QdrantStore(client)
 
     await store.semantic_search(" transfer to attacker", tenant_id="tenant-A")
 
-    client.search.assert_awaited_once()
-    query_filter = client.search.await_args.kwargs["query_filter"]
+    client.query_points.assert_awaited_once()
+    query_filter = client.query_points.await_args.kwargs["query_filter"]
     allowed = _match_any_values(query_filter)
     assert "tenant-A" in allowed
     assert "tenant-B" not in allowed  # A can never read B
@@ -71,10 +92,11 @@ async def test_search_as_A_cannot_include_B_in_its_filter():
 @pytest.mark.asyncio
 async def test_search_without_tenant_is_flagged_as_privileged():
     client = MagicMock()
-    client.search = AsyncMock(return_value=[])
+    client.query_points = AsyncMock(return_value=MagicMock(points=[]))
     store = QdrantStore(client)
     await store.semantic_search("q", tenant_id=None)
-    assert client.search.await_args.kwargs["query_filter"] is None
+    conditions = client.query_points.await_args.kwargs["query_filter"].must
+    assert "tenant_id" not in {c.key for c in conditions}
 
 
 # ── Writes stamp tenant + avoid cross-tenant collisions ──────────────────────

@@ -61,6 +61,13 @@ RUN pip install --no-cache-dir --require-hashes -r /requirements.txt
 # edits that change no resolved version no longer rebuild it.
 COPY pyproject.toml poetry.lock ./
 
+# The similarity model is part of the image, so running needs no download and an
+# air-gapped site gets the same thing. The module holds the pinned commit and
+# digests and refuses anything else. Copied alone first: editing the rest of the
+# service must not fetch 190 MB again.
+COPY app/storage/embedding.py /tmp/embedding.py
+RUN python /tmp/embedding.py /opt/models/granite-embedding-small-english-r2 && rm /tmp/embedding.py
+
 COPY app ./app
 
 EXPOSE 8005

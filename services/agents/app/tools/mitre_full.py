@@ -495,15 +495,15 @@ async def semantic_technique_search(
         )
         query_vector = emb_resp.data[0].embedding
 
-        hits = await qdrant.search(
+        hits = await qdrant.query_points(
             collection_name=collection,
-            query_vector=query_vector,
+            query=query_vector,
             limit=top_k,
             with_payload=True,
         )
 
         results = []
-        for hit in hits:
+        for hit in hits.points:
             payload = hit.payload or {}
             tid = payload.get("technique_id", "")
             tech = _techniques.get(tid)
