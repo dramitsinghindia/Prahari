@@ -189,9 +189,8 @@ export default function PricingPage() {
             Free to self-host.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-400">
-            Both tiers run the same AGPL-3.0 source tree — the price tag pays
-            for the ops burden (keys, backups, upgrades, on-call), not
-            for unlocked features. The full {CONNECTOR_COUNT}-connector
+            Both tiers run the same AGPL-3.0 source tree. Enterprise pays for people
+            and support, not for unlocked features. The full {CONNECTOR_COUNT}-connector
             catalogue, every detection rule, and every playbook ship in
             the Community tier.
           </p>
