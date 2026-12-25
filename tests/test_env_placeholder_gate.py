@@ -266,9 +266,7 @@ def test_generated_secrets_ship_empty(key: str) -> None:
 
 #: Prose that states, in words, how many secrets first run generates. Each is
 #: a place a reader is told a number; none of them was derived from anything.
-_COUNTED_IN_PROSE = (
-    ("apps/docs/docs/deployment/docker.md", "generates the {word} secrets the stack needs"),
-)
+_COUNTED_IN_PROSE = (("apps/docs/docs/deployment/docker.md", "generates the {word} secrets the stack needs"),)
 
 _NUMBER_WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen").split()
 
