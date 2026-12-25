@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 // lets the page contribute a real <title> ("Purple Team | Prahari" via the root
 // layout's title template) instead of falling through to the global default.
 export const metadata: Metadata = {
-  title: 'Purple Team',
+  title: 'Attack Simulation',
   description:
     'Atomic Red Team execution, Caldera adversary emulation, ATT&CK coverage heatmap, and tabletop exercise simulator.',
 };

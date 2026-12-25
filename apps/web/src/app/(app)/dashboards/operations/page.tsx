@@ -1,7 +1,7 @@
 import { OperationsDashboard } from '@/components/dashboard/operations/OperationsDashboard';
 
 export const metadata = {
-  title: 'SOC operations',
+  title: 'System Health',
   description:
     'Connector staleness, rejected events, alert posture, detection coverage, agent spend and pending response actions — whether the pipeline is working, independent of what it is finding.',
 };

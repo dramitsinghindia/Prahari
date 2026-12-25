@@ -293,7 +293,7 @@ export function DetectionCatalog() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-100">Detection Catalog</h1>
+          <h1 className="text-2xl font-bold text-zinc-100">Rule Library</h1>
           <p className="mt-1 text-sm text-zinc-400">
             Browse and install community Sigma detection rules for your SOC.
           </p>

@@ -200,7 +200,7 @@ function Header({
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-xl font-semibold text-fg-primary">SOC Insights</h1>
+        <h1 className="text-xl font-semibold text-fg-primary">Performance Trends</h1>
         <p className="mt-1 max-w-prose text-sm text-fg-muted">
           Seven operational tiles for the SOC, refreshed every 30 seconds and
           on case changes.{' '}

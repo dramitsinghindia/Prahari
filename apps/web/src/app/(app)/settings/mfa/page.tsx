@@ -1,7 +1,7 @@
 import { MfaView } from '@/components/settings/MfaView';
 
 export const metadata = {
-  title: 'Two-factor authentication',
+  title: 'Two-Step Login',
 };
 
 export default function MfaSettingsPage() {

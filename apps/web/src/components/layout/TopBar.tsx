@@ -9,6 +9,7 @@ import { authApi, type AuthUser } from '@/lib/api';
 import { TimeWindowSelector } from './TimeWindowSelector';
 import { TenantSwitcher } from './TenantSwitcher';
 import { RoleBadge } from './RoleBadge';
+import { pageForPath } from '@/lib/navigation';
 import { useTenant } from './TenantProvider';
 
 /** Two uppercase initials from whatever identity fields the account has. */
@@ -19,53 +20,6 @@ function initialsFor(user: AuthUser | null): string {
   const letters = parts.length >= 2 ? parts[0][0] + parts[1][0] : source.slice(0, 2);
   return letters.toUpperCase();
 }
-
-// Order matters: longer/more specific paths first so startsWith() picks
-// the right label for nested routes (e.g. /detection/catalog before /detection).
-const routeLabels: Record<string, { title: string; description: string }> = {
-  '/detection/catalog': { title: 'Detection Catalog', description: 'Curated rule packs and templates' },
-  '/settings/rbac': { title: 'Roles & Permissions', description: 'Access control and team management' },
-  '/settings/mfa': { title: 'Two-factor authentication', description: 'Your second factor, and whether this tenant requires one' },
-  '/settings/users': { title: 'Users', description: 'Member and role management' },
-  '/dashboards/soc-insights': { title: 'SOC Insights', description: 'Operational performance and trends' },
-  '/dashboards/operations': { title: 'SOC operations', description: 'Detection pipeline health and throughput' },
-  '/dashboard': { title: 'Dashboard', description: 'SOC overview and metrics' },
-  '/alerts': { title: 'Alerts', description: 'Security alerts and incidents' },
-  '/cases': { title: 'Cases', description: 'Incident case management' },
-  '/campaigns': { title: 'Campaigns', description: 'Attack stories that span alerts, hosts and days' },
-  '/hunt': { title: 'Threat Hunting', description: 'Proactive threat hunts and queries' },
-  '/detection': { title: 'Detection Rules', description: 'SIEM detection rules and tuning' },
-  '/threat-intel': { title: 'Threat Intelligence', description: 'IOC lookup and threat feeds' },
-  '/graph': { title: 'Attack Graph', description: 'Visualize relationships across alerts and assets' },
-  '/copilot': { title: 'AI Copilot', description: 'AI-assisted investigation and triage' },
-  '/playbooks': { title: 'Playbooks', description: 'Automated response and SOAR workflows' },
-  '/marketplace': { title: 'Marketplace', description: 'Plugins, integrations, and content packs' },
-  '/honeytokens': { title: 'Honeytokens', description: 'Deception assets and trip-wire alerts' },
-  '/ai-estate': { title: 'AI Estate', description: 'Observed AI apps, agents, MCP servers, keys and grants' },
-  '/purple-team': { title: 'Purple Team', description: 'Adversary emulation and detection coverage' },
-  '/connectors': { title: 'Connectors', description: 'Security tool integrations' },
-  '/compliance': { title: 'Compliance', description: 'Frameworks, controls, and evidence' },
-  '/queue': { title: 'Investigation Queue', description: 'What to work on next' },
-  '/federated-search': { title: 'Federated Search', description: 'One query across your connected SIEMs' },
-  '/access-review': { title: 'Access Review', description: 'What each principal was granted and used' },
-  '/evaluate': { title: 'Evaluate on History', description: 'Measure triage against your past decisions' },
-  '/explore': { title: 'Explore', description: 'Query events, identity and configuration' },
-  '/noise-tuning': { title: 'Detection Tuning', description: 'Noisy and under-performing rules' },
-  '/shifts': { title: 'Shifts', description: 'Handover from your real open work' },
-  '/coverage-advisor': { title: 'Coverage Advisor', description: 'Techniques your rules reference' },
-  '/easm': { title: 'Attack Surface', description: 'Externally visible assets' },
-  '/fim': { title: 'File Integrity', description: 'File changes across your fleet' },
-  '/onboarding': { title: 'Get Started', description: 'Set up this deployment' },
-  '/mssp': { title: 'MSSP Dashboard', description: 'The tenants you manage' },
-  '/analytics/team': { title: 'Team Analytics', description: 'Analyst performance' },
-  '/reports/digest': { title: 'Executive Digest', description: 'Weekly posture summary' },
-  '/costs': { title: 'Cost Dashboard', description: 'Model and platform spend' },
-  '/identity': { title: 'Identity', description: 'Effective permissions' },
-  '/sla': { title: 'SLA Tracking', description: 'Response time targets and breach risk' },
-  '/audit': { title: 'Audit Log', description: 'Platform activity and security events' },
-  '/settings': { title: 'Settings', description: 'Platform configuration' },
-  '/': { title: 'Dashboard', description: 'SOC overview and metrics' },
-};
 
 interface TopBarProps {
   /**
@@ -137,13 +91,6 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
     setShortcut(isMac ? '⌘K' : 'Ctrl K');
   }, []);
 
-  // Match the most specific path first. Object insertion order is preserved
-  // and routeLabels lists nested routes (e.g. /detection/catalog) before
-  // their parents so startsWith() picks the deepest match.
-  const routeKey = Object.keys(routeLabels).find(
-    (key) => key !== '/' && (pathname === key || pathname.startsWith(`${key}/`))
-  ) || (pathname === '/' ? '/' : null);
-
   // Derive a sensible title for unknown routes from the URL itself instead
   // of silently falling back to "Alerts", which used to make every page
   // look like the alerts page.
@@ -158,7 +105,8 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
     return { title, description: '' };
   })();
 
-  const routeInfo = routeKey ? routeLabels[routeKey] : fallbackFromPath;
+  const page = pageForPath(pathname);
+  const routeInfo = page ? { title: page.label, description: page.description } : fallbackFromPath;
 
   const openPalette = () => {
     // Synthesize the same keystroke the palette listens for. Keeps a single

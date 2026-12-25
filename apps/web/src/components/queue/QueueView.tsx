@@ -735,7 +735,7 @@ function Header({
   return (
     <div className="flex items-end justify-between flex-wrap gap-3">
       <div>
-        <h1 className="text-xl font-semibold text-gray-100">Investigation Queue</h1>
+        <h1 className="text-xl font-semibold text-gray-100">Work Queue</h1>
         <p className="text-sm text-gray-500 mt-0.5">
           Ranked by SLA pressure and severity — your next move, top of the list.
         </p>

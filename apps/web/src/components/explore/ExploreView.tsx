@@ -85,7 +85,7 @@ export function ExploreView() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6 p-6">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-slate-100">Data Explorer</h1>
+        <h1 className="text-2xl font-semibold text-slate-100">Search All Data</h1>
         <p className="text-sm text-slate-400">
           One investigation surface across events, identity, config and intel — no SIEM context-switch.
         </p>

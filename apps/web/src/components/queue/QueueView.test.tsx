@@ -219,7 +219,7 @@ describe('QueueView', () => {
     render(<QueueView />);
 
     // Header still renders during loading so the analyst sees context.
-    expect(screen.getByText(/Investigation Queue/i)).toBeInTheDocument();
+    expect(screen.getByText('Work Queue')).toBeInTheDocument();
     // No queue rows yet — the data is undefined.
     expect(screen.queryByText('Suspicious PowerShell encoded command')).not.toBeInTheDocument();
   });

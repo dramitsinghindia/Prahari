@@ -448,7 +448,7 @@ export function PlaybooksView() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-white">Playbooks</h1>
+          <h1 className="text-xl font-bold text-white">Response Playbooks</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             Automated response workflows triggered by alerts and cases
           </p>

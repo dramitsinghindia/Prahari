@@ -4,319 +4,21 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { clsx } from 'clsx';
-import {
-  Activity,
-  Bell,
-  Bot,
-  Briefcase,
-  Building2,
-  CalendarClock,
-  Candy,
-  ChartColumn,
-  ClipboardCheck,
-  Coins,
-  Compass,
-  Crosshair,
-  DatabaseZap,
-  FileCheck,
-  FileText,
-  FlaskConical,
-  Globe,
-  Grid3x3,
-  History,
-  Inbox,
-  KeyRound,
-  LayoutDashboard,
-  Library,
-  Lightbulb,
-  Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Plug,
-  Radar,
-  Rocket,
-  ScanSearch,
-  ScrollText,
-  Settings,
-  Shield,
-  ShieldPlus,
-  SlidersHorizontal,
-  Smartphone,
-  Sparkles,
-  Store,
-  Swords,
-  Timer,
-  UserCheck,
-  Users,
-  Waypoints,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react';
+import { ChevronDown, Menu, PanelLeftClose, PanelLeftOpen, Shield } from 'lucide-react';
 import { LiveQueueBadge } from './LiveQueueBadge';
 import { useBrandLogo, useBranding } from '@/hooks/useBranding';
 import { useConsoleVersion } from '@/hooks/useConsoleVersion';
 import { authApi } from '@/lib/api';
 import { Logo } from '@/components/landing/Logo';
-
-interface NavItem {
-  label: string;
-  href: string;
-  icon: LucideIcon;
-  /** Hidden entirely for non-admin operators (server gates the API anyway). */
-  adminOnly?: boolean;
-  badge?: number;
-  badgeColor?: string;
-  /**
-   * Optional live-data right slot. Renders in place of the static ``badge``
-   * pill when present, so nav items that need real-time counts (e.g. the
-   * Investigation Queue) can own their own polling without bloating this
-   * component.
-   */
-  liveBadge?: React.ReactNode;
-}
-
-interface NavSection {
-  title?: string;
-  items: NavItem[];
-}
+import { NAV_GROUPS, pageForPath, type NavPage } from '@/lib/navigation';
+import { useTenant } from './TenantProvider';
 
 const SIDEBAR_STORAGE_KEY = 'prahari-sidebar';
+const GROUPS_STORAGE_KEY = 'prahari-sidebar-groups';
 
-const navSections: NavSection[] = [
-  {
-    items: [
-      {
-        label: 'Dashboard',
-        href: '/dashboard',
-        icon: LayoutDashboard,
-      },
-      {
-        label: 'SOC Insights',
-        href: '/dashboards/soc-insights',
-        icon: Lightbulb,
-      },
-      {
-        label: 'SOC Operations',
-        href: '/dashboards/operations',
-        icon: Activity,
-      },
-    ],
-  },
-  {
-    title: 'Threat Operations',
-    items: [
-      {
-        label: 'Alerts',
-        href: '/alerts',
-        icon: Bell,
-        badge: 0,
-        badgeColor: 'bg-red-500',
-      },
-      {
-        label: 'Investigation Queue',
-        href: '/queue',
-        icon: Inbox,
-        liveBadge: <LiveQueueBadge />,
-      },
-      {
-        label: 'Cases',
-        href: '/cases',
-        icon: Briefcase,
-      },
-      {
-        label: 'Campaigns',
-        href: '/campaigns',
-        icon: Swords,
-      },
-      {
-        label: 'Hunt',
-        href: '/hunt',
-        icon: Crosshair,
-      },
-      {
-        label: 'Federated Search',
-        href: '/federated-search',
-        icon: DatabaseZap,
-      },
-      {
-        label: 'Access Review',
-        href: '/access-review',
-        icon: UserCheck,
-      },
-      {
-        label: 'Evaluate on History',
-        href: '/evaluate',
-        icon: History,
-      },
-      {
-        label: 'Explore',
-        href: '/explore',
-        icon: Compass,
-      },
-      {
-        label: 'Detection Rules',
-        href: '/detection',
-        icon: Radar,
-      },
-      {
-        label: 'Detection Catalog',
-        href: '/detection/catalog',
-        icon: Library,
-      },
-      {
-        label: 'MITRE Coverage',
-        href: '/detection/coverage',
-        icon: Grid3x3,
-      },
-      {
-        label: 'Detection Tuning',
-        href: '/detection/tuning',
-        icon: SlidersHorizontal,
-      },
-      {
-        label: 'Shifts',
-        href: '/shifts',
-        icon: CalendarClock,
-      },
-    ],
-  },
-  {
-    title: 'Intelligence',
-    items: [
-      {
-        label: 'Threat Intel',
-        href: '/threat-intel',
-        icon: Globe,
-      },
-      {
-        label: 'Attack Graph',
-        href: '/graph',
-        icon: Waypoints,
-      },
-      {
-        label: 'AI Copilot',
-        href: '/copilot',
-        icon: Sparkles,
-      },
-      {
-        label: 'Coverage Advisor',
-        href: '/coverage-advisor',
-        icon: ShieldPlus,
-      },
-      {
-        label: 'EASM',
-        href: '/easm',
-        icon: ScanSearch,
-      },
-    ],
-  },
-  {
-    title: 'Automation',
-    items: [
-      {
-        label: 'Playbooks',
-        href: '/playbooks',
-        icon: Workflow,
-      },
-      {
-        label: 'Marketplace',
-        href: '/marketplace',
-        icon: Store,
-      },
-      {
-        label: 'File Integrity (FIM)',
-        href: '/fim',
-        icon: FileCheck,
-      },
-      {
-        label: 'Honeytokens',
-        href: '/honeytokens',
-        icon: Candy,
-      },
-      {
-        label: 'AI Estate',
-        href: '/ai-estate',
-        icon: Bot,
-      },
-      {
-        label: 'Purple Team',
-        href: '/purple-team',
-        icon: FlaskConical,
-      },
-    ],
-  },
-  {
-    title: 'Platform',
-    items: [
-      {
-        label: 'Get started',
-        href: '/onboarding',
-        icon: Rocket,
-      },
-      {
-        label: 'Connectors',
-        href: '/connectors',
-        icon: Plug,
-      },
-      {
-        label: 'Users',
-        href: '/settings/users',
-        icon: Users,
-        adminOnly: true,
-      },
-      {
-        label: 'Roles & Permissions',
-        href: '/settings/rbac',
-        icon: KeyRound,
-      },
-      {
-        label: 'Two-factor auth',
-        href: '/settings/mfa',
-        icon: Smartphone,
-      },
-      {
-        label: 'Compliance',
-        href: '/compliance',
-        icon: ClipboardCheck,
-      },
-      {
-        label: 'MSSP Dashboard',
-        href: '/mssp',
-        icon: Building2,
-      },
-      {
-        label: 'Team Analytics',
-        href: '/analytics/team',
-        icon: ChartColumn,
-      },
-      {
-        label: 'SLA Tracking',
-        href: '/sla',
-        icon: Timer,
-      },
-      {
-        label: 'Executive Digest',
-        href: '/reports/digest',
-        icon: FileText,
-      },
-      {
-        label: 'Cost Dashboard',
-        href: '/costs',
-        icon: Coins,
-      },
-      {
-        label: 'Audit Log',
-        href: '/audit',
-        icon: ScrollText,
-      },
-      {
-        label: 'Settings',
-        href: '/settings',
-        icon: Settings,
-      },
-    ],
-  },
-];
+/** What an analyst uses all day. The rest opens on request, and the group
+ *  holding the current page is always open. */
+const OPEN_BY_DEFAULT = ['Overview', 'Respond'];
 
 export function Sidebar() {
   // Resolved server-side from the organisation this tenant belongs to. An
@@ -374,13 +76,30 @@ export function Sidebar() {
   }, []);
   const isAdmin = meRole === 'admin';
 
-  // The deepest matching link wins, so /detection/catalog does not also light
-  // up Detection Rules.
-  const activeHref = navSections
-    .flatMap((section) => section.items)
-    .map((item) => item.href)
-    .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
-    .sort((a, b) => b.length - a.length)[0];
+  const activeHref = pageForPath(pathname)?.href;
+
+  const [openGroups, setOpenGroups] = useState<string[]>(OPEN_BY_DEFAULT);
+  useEffect(() => {
+    try {
+      const saved: unknown = JSON.parse(window.localStorage.getItem(GROUPS_STORAGE_KEY) ?? 'null');
+      if (Array.isArray(saved)) setOpenGroups(saved.filter((title) => typeof title === 'string'));
+    } catch {
+      // Unreadable or private mode: the defaults stand.
+    }
+  }, []);
+  const toggleGroup = (title: string) => {
+    const next = openGroups.includes(title) ? openGroups.filter((t) => t !== title) : [...openGroups, title];
+    setOpenGroups(next);
+    try {
+      window.localStorage.setItem(GROUPS_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // The choice lasts for this page.
+    }
+  };
+
+  const { available } = useTenant();
+  const managesTenants = available.some((tenant) => tenant.role === 'parent');
+  const visible = (page: NavPage) => (!page.adminOnly || isAdmin) && (!page.managingTenantOnly || managesTenants);
 
   return (
     <>
@@ -451,53 +170,62 @@ export function Sidebar() {
       </div>
 
       {/* Nav */}
-      <nav aria-label="Main navigation" className="flex-1 overflow-y-auto py-3 px-2 space-y-4">
-        {navSections.map((section, si) => (
-          <div key={si}>
-            {section.title && (
-              <>
-                <p className={clsx('px-3 mb-1.5 text-[11px] font-semibold text-fg-subtle uppercase tracking-wider', labelClass)}>
-                  {section.title}
-                </p>
-                {collapsed && <div aria-hidden="true" className="hidden md:block mx-3 mb-3 h-px bg-surface-border" />}
-              </>
-            )}
-            <ul className="space-y-0.5">
-              {section.items.filter((item) => !item.adminOnly || isAdmin).map((item) => {
-                const active = item.href === activeHref;
-                const Icon = item.icon;
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      aria-current={active ? 'page' : undefined}
-                      title={collapsed ? item.label : undefined}
-                      className={clsx(
-                        'relative flex items-center gap-3 px-3 py-2 rounded text-sm font-medium transition-colors duration-150',
-                        active
-                          ? 'bg-surface-active text-white before:absolute before:-left-2 before:inset-y-1.5 before:w-[3px] before:rounded-r before:bg-accent'
-                          : 'text-fg-muted hover:text-white hover:bg-surface-hover'
-                      )}
-                    >
-                      <Icon className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                      <span className={collapsed ? 'md:sr-only' : 'truncate'}>{item.label}</span>
-                      {item.liveBadge
-                        ? <span className={clsx('ml-auto', labelClass)}>{item.liveBadge}</span>
-                        : typeof item.badge === 'number' && item.badge > 0 && (
-                            <span
-                              className={clsx('ml-auto text-xs font-bold px-1.5 py-0.5 rounded-full text-white', item.badgeColor ?? 'bg-gray-600', labelClass)}
-                            >
-                              {item.badge > 99 ? '99+' : item.badge}
-                            </span>
-                          )}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+      <nav aria-label="Main navigation" className="flex-1 overflow-y-auto py-3 px-2 space-y-2">
+        {NAV_GROUPS.map((group) => {
+          const pages = group.pages.filter(visible);
+          const holdsCurrent = pages.some((page) => page.href === activeHref);
+          const open = holdsCurrent || openGroups.includes(group.title);
+          return (
+            <div key={group.title}>
+              <button
+                type="button"
+                aria-expanded={open}
+                onClick={() => toggleGroup(group.title)}
+                disabled={holdsCurrent}
+                className={clsx(
+                  'flex w-full items-center justify-between rounded px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-fg-subtle',
+                  !holdsCurrent && 'hover:bg-surface-hover hover:text-white',
+                  labelClass,
+                )}
+              >
+                {group.title}
+                <ChevronDown className={clsx('h-3.5 w-3.5 transition-transform', !open && '-rotate-90')} aria-hidden="true" />
+              </button>
+              {collapsed && <div aria-hidden="true" className="hidden md:block mx-3 my-2 h-px bg-surface-border" />}
+              {/* The icon rail has no headings to open, so it shows every page. */}
+              <ul className={clsx('space-y-0.5', !open && (collapsed ? 'hidden md:block' : 'hidden'))}>
+                {pages.map((page) => {
+                  const active = page.href === activeHref;
+                  const Icon = page.icon;
+                  return (
+                    <li key={page.href}>
+                      <Link
+                        href={page.href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={active ? 'page' : undefined}
+                        title={collapsed ? `${page.label}: ${page.description}` : page.description}
+                        className={clsx(
+                          'relative flex items-center gap-3 px-3 py-2 rounded text-sm font-medium transition-colors duration-150',
+                          active
+                            ? 'bg-surface-active text-white before:absolute before:-left-2 before:inset-y-1.5 before:w-[3px] before:rounded-r before:bg-accent'
+                            : 'text-fg-muted hover:text-white hover:bg-surface-hover',
+                        )}
+                      >
+                        <Icon className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                        <span className={collapsed ? 'md:sr-only' : 'truncate'}>{page.label}</span>
+                        {page.href === '/queue' && (
+                          <span className={clsx('ml-auto', labelClass)}>
+                            <LiveQueueBadge />
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
 
       {/* Footer */}

@@ -141,7 +141,7 @@ export function ExecutiveDigest() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Executive Digest</h1>
+          <h1 className="text-2xl font-bold text-white">Weekly Report</h1>
           <p className="mt-1 text-sm text-gray-400">
             Board-ready weekly snapshot of SOC posture, MTT performance, and tuning recommendations.
           </p>

@@ -904,7 +904,7 @@ export default function PurpleTeamPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-100">Purple Team</h1>
+          <h1 className="text-2xl font-bold text-gray-100">Attack Simulation</h1>
           <p className="text-sm text-gray-500 mt-1">
             Atomic Red Team execution, Caldera integration, ATT&amp;CK coverage heatmap, and tabletop simulator
           </p>

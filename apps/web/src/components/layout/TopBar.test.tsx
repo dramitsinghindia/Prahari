@@ -38,7 +38,7 @@ describe('TopBar', () => {
     renderTopBar();
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Cases');
-    expect(screen.getByText('Incident case management')).toBeInTheDocument();
+    expect(screen.getByText('Alerts grouped into one investigation')).toBeInTheDocument();
   });
 
   it('matches the most specific nested route first', () => {
@@ -46,12 +46,12 @@ describe('TopBar', () => {
     pathnameMock.mockReturnValue('/detection/catalog');
     renderTopBar();
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Detection Catalog');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Rule Library');
   });
 
   it.each([
-    ['/dashboards/soc-insights', 'SOC Insights'],
-    ['/dashboards/operations', 'SOC operations'],
+    ['/dashboards/soc-insights', 'Performance Trends'],
+    ['/dashboards/operations', 'System Health'],
     ['/dashboard-archive', 'Dashboard Archive'],
     ['/cases/INC-123', 'Cases'],
   ])('labels %s at route segment boundaries', (pathname, title) => {

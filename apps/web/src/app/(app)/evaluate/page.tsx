@@ -1,7 +1,7 @@
 import { ReplayEvaluationView } from '@/components/evaluations/ReplayEvaluationView';
 
 export const metadata = {
-  title: 'Evaluate on your history',
+  title: 'AI Accuracy Check',
   description:
     "Measure Prahari triage against your own analysts' past decisions, on your own closed findings.",
 };

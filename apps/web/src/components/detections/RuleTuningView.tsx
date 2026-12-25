@@ -223,7 +223,7 @@ export default function RuleTuningView({ initialSuggestion = 'all' }: RuleTuning
     <div className="space-y-8 p-6 max-w-7xl mx-auto">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Detection Tuning</h1>
+          <h1 className="text-2xl font-bold text-white">Noisy Rules</h1>
           <p className="text-gray-400 mt-1 max-w-2xl">
             Live tuning workbench for noisy or under-performing detection rules. Suggestions
             are scored from real false-positive rates, hit volume, and confidence — no more

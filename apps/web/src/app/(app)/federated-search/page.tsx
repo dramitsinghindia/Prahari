@@ -1,7 +1,7 @@
 import { FederatedSearchView } from '@/components/federated/FederatedSearchView';
 
 export const metadata = {
-  title: 'Federated search',
+  title: 'Search Your SIEMs',
   description:
     'Query every connected SIEM in one place, with a per-backend verdict for each.',
 };

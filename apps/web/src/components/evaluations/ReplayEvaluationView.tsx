@@ -473,7 +473,7 @@ export function ReplayEvaluationView() {
   return (
     <div className="space-y-6 p-6">
       <header>
-        <h1 className="text-xl font-semibold text-slate-100">Evaluate on your history</h1>
+        <h1 className="text-xl font-semibold text-slate-100">AI Accuracy Check</h1>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           Measure Prahari triage against your own analysts&apos; past decisions, on your own data,
           before trusting it. Every rate below travels with the number of cases it was computed

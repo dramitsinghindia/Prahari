@@ -129,7 +129,7 @@ export function FimDashboard() {
       {/* Header */}
       <div className="flex flex-col gap-1">
         <h1 className="text-xl font-bold text-fg-primary">
-          File Integrity Monitoring
+          File Changes
         </h1>
         <p className="text-sm text-fg-muted">
           Real-time osquery <code className="font-mono">file_events</code>{' '}

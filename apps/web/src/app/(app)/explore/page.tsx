@@ -1,7 +1,7 @@
 import { ExploreView } from '@/components/explore/ExploreView';
 
 export const metadata = {
-  title: 'Data Explorer',
+  title: 'Search All Data',
 };
 
 export default function ExplorePage() {
