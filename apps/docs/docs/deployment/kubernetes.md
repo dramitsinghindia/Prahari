@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Kubernetes Deployment
 
-The supported way to run Prahari on Kubernetes is the Helm chart shipped at [`infra/helm/prahari/`](https://github.com/dramitsinghindia/Prahari/tree/main/infra/helm/prahari) in the repo. It deploys the CORE services (api, ingest, enrichment, alert-fusion, agents, actions, connectors, threatintel, realtime, web) and the LLM gateway, with Kafka as a StatefulSet and optional bundled Postgres and Redis via subcharts. UEBA, honeytokens, purple team and the MCP server are optional components, and so are the Slack bot, the Teams bot, the escalation bridge and the osquery TLS server under `optionalServices`; all of these are off by default.
+The supported way to run Prahari on Kubernetes is the Helm chart shipped at [`infra/helm/prahari/`](https://github.com/dramitsinghindia/Prahari/tree/main/infra/helm/prahari) in the repo. It deploys the CORE services (api, ingest, enrichment, alert-fusion, agents, actions, connectors, threatintel, realtime, web, ueba) and the LLM gateway, with Kafka as a StatefulSet and optional bundled Postgres and Redis via subcharts. Honeytokens, purple team and the MCP server are optional components, and so are the Slack bot, the Teams bot, the escalation bridge and the osquery TLS server under `optionalServices`; all of these are off by default.
 
 ## Helm chart (in-repo)
 
@@ -22,8 +22,21 @@ helm repo update
 
 helm dependency update infra/helm/prahari
 
+# Name an image tag that exists. The chart defaults to its own release tag,
+# and no release has been published yet, so without this file every pod stops
+# at ImagePullBackOff. See "Container images" below.
+TAG=sha-cbef435
+{
+  echo "services:"
+  for service in api ingest enrichment alert-fusion agents actions connectors threatintel realtime web; do
+    echo "  ${service}: {image: {tag: ${TAG}}}"
+  done
+  echo "ueba: {image: {tag: ${TAG}}}"
+} > prahari-images.yaml
+
 helm install prahari infra/helm/prahari \
   --namespace prahari --create-namespace \
+  -f prahari-images.yaml \
   --set secrets.openai.apiKey=sk-... \
   --set postgresql.auth.password=changeme
 ```
@@ -79,15 +92,9 @@ The sharp edges, each learned by hitting it:
   ships a single-pod Postgres and Redis with the two-role split the RLS
   policies require — explicitly not a production shape.
 
-The image tags come from the chart's `appVersion`, so there is nothing to
-override for a working install. To pin a different release, note that every
-service lives under `services.<name>` — `--set api.image.tag=...` addresses a
-path no template reads and silently changes nothing:
-
-```bash
-  --set services.api.image.tag=v12.0.0 \
-  --set services.web.image.tag=v12.0.0
-```
+Every service lives under `services.<name>`. `--set api.image.tag=...`
+addresses a path no template reads and silently changes nothing; the working
+form is `--set services.api.image.tag=...`.
 
 Override any of the defaults in [`infra/helm/prahari/values.yaml`](https://github.com/dramitsinghindia/Prahari/blob/main/infra/helm/prahari/values.yaml). For production deployments, walk through the [Hardening Runbook](https://github.com/dramitsinghindia/Prahari/blob/main/docs/runbooks/HARDENING.md) before exposing the platform on the public internet.
 
@@ -102,7 +109,8 @@ failing on a column that does not exist.
 Ask for the migration explicitly:
 
 ```bash
-helm upgrade prahari infra/helm/prahari --set runMigrations=true
+helm upgrade prahari infra/helm/prahari --namespace prahari \
+  --reuse-values -f prahari-images.yaml --set runMigrations=true
 ```
 
 That renders
@@ -150,64 +158,43 @@ replica-level detail is in [HA deployment](../operations/ha-deployment.md).
 
 ## Container images
 
-All images are published to GHCR and Cosign-signed:
+The images are on GHCR, for amd64 and arm64, and Cosign-signed. Anyone can pull
+them without signing in. Two kinds of tag exist today:
 
-```
-ghcr.io/dramitsinghindia/prahari-core-api:v12.0.0
-ghcr.io/dramitsinghindia/prahari-agents:v12.0.0
-ghcr.io/dramitsinghindia/prahari-realtime:v12.0.0
-ghcr.io/dramitsinghindia/prahari-ingest:v12.0.0
-ghcr.io/dramitsinghindia/prahari-enrichment:v12.0.0
-ghcr.io/dramitsinghindia/prahari-web:v12.0.0
-```
+| Tag | What it is |
+| --- | --- |
+| `sha-cbef435` | The build of one commit. It does not move, so use this kind on a cluster. |
+| `latest` | The newest build. The chart pulls `IfNotPresent`, so a node keeps whichever `latest` it fetched first. |
 
-The tags above are an example pinned to a release. The current one is whatever
-the chart's `appVersion` says, and a default install needs no tag at all.
+**No release tag has been published yet.** An image with no `tag:` falls back
+to the chart's `appVersion`, which names a release, so until one is published
+every Prahari image needs a tag in your values. The file above covers every
+default service. An optional component needs its own, for example
+`--set honeytokens.image.tag=sha-cbef435` or
+`--set optionalServices.slack-bot.image.tag=sha-cbef435`, and so do the
+scheduled backup, `--set backup.image.tag=sha-cbef435`, and the other
+components listed under [Scaling](#scaling).
 
-The chart itself is published to an OCI registry from v11.3.0 onward:
+Images are built by hand with the `Publish Images` workflow, not on every
+merge. To use a newer build, take the newest `sha-` tag of `prahari-core-api`
+from **Packages** on the repository's GitHub page, write `prahari-images.yaml`
+again, and upgrade. The MCP server also needs its repository named:
+`--set mcp.image.repository=ghcr.io/dramitsinghindia/prahari-mcp`.
 
-```bash
-helm show chart oci://ghcr.io/dramitsinghindia/charts/prahari
-```
+The images keep their service's name, with two exceptions: the API is
+`prahari-core-api`, and `alert-fusion` is `prahari-fusion`.
 
-This page previously named `oci://ghcr.io/dramitsinghindia/prahari`, where no chart has
-ever been pushed: the command answered `not found`. A published command is a
-claim like any other, so `release.yml` now packages, lints and pushes the
-chart on every tag, and re-checks that its `appVersion` names images that
-exist. Until the first release carrying that job, install from a checkout as
-shown below.
+### The chart
 
-### The chart's version, and one coordinate that meant two things
+**The chart is not in a registry yet**, so install it from a checkout as shown
+above. `release.yml` packages and pushes it when a release is tagged, after
+checking that its `appVersion` names images that exist.
 
-`Chart.yaml` carries two versions. `appVersion` is the application, and is
-what every unpinned `tag:` in `values.yaml` falls back to. `version` is the
-chart's own, and it is what `--version` selects.
-
-**If you pinned `--version 5.9.2`, pull it again and check what you have.**
-v12.3.2 published chart 5.9.2 with `appVersion: v12.3.2`; v13.0.0 bumped
-`appVersion` and left the chart version alone, and `helm push` overwrote the
-existing version rather than refusing it. `charts/prahari:5.9.2` therefore names
-`v13.0.0` today and named `v12.3.2` before 29 September 2026. The replaced
-bytes are gone and cannot be restored — the coordinate is honest from 6.0.0
-onward, and 5.9.2 stays ambiguous forever.
-
-`scripts/check_chart_version.py` is what stops the next one. It refuses a
-release whose `appVersion` moved while the chart version did not, refuses a
-chart edit with no version bump, and asks GHCR whether the version about to be
-pushed already exists holding different content — comparing the unpacked
-files, because `helm package` output is not byte-reproducible. What it does
-not decide is whether a bump is a major, a minor or a patch: nothing in a diff
-knows whether a renamed `values.yaml` key breaks your values file, so that
-judgement stays with a human.
-
-`scripts/check_published_images.py` resolves every one of these against GHCR
-daily, so a name or tag that stops existing fails a build rather than a
-`helm install`. It asks whether the tag exists and whether the image behind it
-holds the version its tag names — not whether the page names the newest
-release, which is why this list can lag one and still pass. This list read `v5.2.0` until v11.1.0 — a tag no image has
-ever carried — and two of the names, `prahari-api` and `prahari-mcp`, have never
-been published at all. The API image is `prahari-core-api`; the MCP server ships
-inside it rather than as its own image.
+`Chart.yaml` carries two versions. `appVersion` is the application, and is what
+an unpinned `tag:` falls back to. `version` is the chart's own, and is what
+`--version` will select once a chart is published.
+`scripts/check_chart_version.py` refuses a release whose `appVersion` moved
+while the chart version did not, and a chart edit with no version bump.
 
 Verify a signature before deploying:
 
@@ -215,13 +202,13 @@ Verify a signature before deploying:
 cosign verify \
   --certificate-identity-regexp '^https://github.com/dramitsinghindia/Prahari' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/dramitsinghindia/prahari-core-api:v12.0.0
+  ghcr.io/dramitsinghindia/prahari-core-api:sha-cbef435
 ```
 
 ## Scaling
 
 The chart deploys `api`, `ingest`, `enrichment`, `alert-fusion`, `agents`,
-`actions`, `connectors`, `threatintel`, `web` and `realtime`. `ueba`,
+`actions`, `connectors`, `threatintel`, `web`, `realtime` and `ueba`.
 `honeytokens`, `purpleTeam` and `mcp` are off by default, as are the four
 `optionalServices`:
 

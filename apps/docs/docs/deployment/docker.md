@@ -241,9 +241,9 @@ make up
 ```
 
 `make up` refreshes the images **when the tag they name can move**. Compose's
-`pull_policy: missing` is right for a pinned release — `v12.0.0` is immutable,
+`pull_policy: missing` is right for a pinned build — a `sha-` tag does not move,
 so once it is local there is nothing to fetch — and wrong for `latest`, which
-is republished on every merge. Until this was wired, `git pull && make up` ran
+moves each time images are published. Until this was wired, `git pull && make up` ran
 brand-new compose configuration against whatever images the machine already
 had, and nothing in the output said so: a stack whose images were pulled at
 08:14 UTC stayed on them while `ghcr.io/dramitsinghindia/prahari-web:latest` had been
