@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **A whole-system check that runs on Windows.**
+  `python tests/e2e/system_check/run_system_check.py` checks containers,
+  services, refusals, the golden pipeline, the main API reads and whether the
+  language model triaged the alert. It needs neither `make` nor a shell.
+
 ### Fixed
 
 - **The Windows installer runs its preflight checks.** `preflight.ps1` had no
