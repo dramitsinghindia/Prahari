@@ -348,7 +348,7 @@
   - **Price:** `Contact us`
   - **Tagline:** `Sovereign, air-gap, or single-tenant in your VPC.`
   - **Includes:** `Everything in Team · sovereign / air-gap deploy ·
-    named onboarding · architecture review · 24×7 incident channel.`
+    custom data-residency region.`
 - **Footer link:** `See full pricing →`
 
 ---

@@ -46,9 +46,7 @@ const TIERS: ReadonlyArray<Tier> = [
     includes: [
       'Everything in Community',
       'Sovereign / air-gap deploy',
-      'Named onboarding',
-      'Architecture review',
-      '24×7 incident channel',
+      'Custom data-residency region',
     ],
     cta: { label: 'Talk to us', href: '/contact' },
   },

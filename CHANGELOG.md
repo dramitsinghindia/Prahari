@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Support promises nobody had agreed to keep.** The Enterprise plan no longer
+  offers a 24×7 incident channel, a named onboarding engineer, an architecture
+  review or private vulnerability notice.
+
 ### Security
 
 - **hono, axios and postcss-selector-parser move to patched releases.** Only

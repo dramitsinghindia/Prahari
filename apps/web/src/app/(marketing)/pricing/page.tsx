@@ -17,12 +17,12 @@ import { CONNECTOR_COUNT } from '@/data/connectorCount';
 
 export const metadata: Metadata = {
   title: 'Pricing — Prahari',
-  description: `Two tiers — Community (free, self-host the full ${CONNECTOR_COUNT}-connector stack), and Enterprise (sovereign + air-gap + 24×7). AGPL-3.0-licensed, no enterprise binary, no closed components.`,
+  description: `Two tiers — Community (free, self-host the full ${CONNECTOR_COUNT}-connector stack), and Enterprise (sovereign + air-gap). AGPL-3.0-licensed, no enterprise binary, no closed components.`,
   alternates: { canonical: '/pricing' },
   openGraph: {
     title: 'Prahari pricing — free to self-host',
     description:
-      'Community and Enterprise tiers with the procurement-side answers (residency, SLA, audit posture) up front.',
+      'Community and Enterprise tiers with the procurement-side answers (residency, audit posture) up front.',
     type: 'article',
   },
 };
@@ -57,7 +57,6 @@ const TIERS: ReadonlyArray<Tier> = [
     ],
     excludes: [
       'No paid support SLA',
-      'No private CVE pre-disclosure',
     ],
     cta: {
       label: 'Clone on GitHub',
@@ -75,10 +74,6 @@ const TIERS: ReadonlyArray<Tier> = [
       'Sovereign deploy in your VPC (AWS · GCP · Azure · BYOC)',
       'Air-gap overlay with local Ollama sidecar',
       'Custom data-residency region',
-      'Named onboarding engineer',
-      'Architecture review + tabletop exercise',
-      '24×7 incident channel',
-      'Private CVE pre-disclosure for the components you depend on',
     ],
     cta: {
       label: 'Talk to us',
@@ -189,8 +184,8 @@ export default function PricingPage() {
             Free to self-host.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-400">
-            Both tiers run the same AGPL-3.0 source tree. Enterprise pays for people
-            and support, not for unlocked features. The full {CONNECTOR_COUNT}-connector
+            Both tiers run the same AGPL-3.0 source tree. Enterprise is for
+            deployments with special requirements, not for unlocked features. The full {CONNECTOR_COUNT}-connector
             catalogue, every detection rule, and every playbook ship in
             the Community tier.
           </p>
