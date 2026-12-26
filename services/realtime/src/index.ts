@@ -937,18 +937,16 @@ app.get(
 );
 
 // --- Start ---
-// Bind to "::" so we are reachable over Fly.io's 6PN private network (IPv6).
-// Node defaults to "::" when IPv6 is available, but be explicit to match the
-// other services and avoid surprises if a future Node release changes the
-// default or the container is launched with IPv6 disabled.
+// No host: Node binds "::" where there is IPv6 and "0.0.0.0" where there is not.
+// Naming "::" crashed the service on a host with IPv6 switched off.
 // Tracing. `ingest` and `realtime` were the two uninstrumented ends of the
 // Kafka spine, so a trace started at the API stopped at the pipeline
 // boundary — exactly where the interesting latency is. No-ops unless
 // OTEL_EXPORTER_OTLP_ENDPOINT is set.
 let shutdownTelemetry: Shutdown = async () => {};
 
-server.listen(PORT, '::', () => {
-  log.info({ port: PORT, host: '::' }, 'Prahari Real-time service started');
+server.listen(PORT, () => {
+  log.info({ port: PORT, address: server.address() }, 'Prahari Real-time service started');
 
   // The listen callback is declared to return void, so an `async` one hands
   // Node a promise nobody awaits: a rejection here — an unreachable OTLP

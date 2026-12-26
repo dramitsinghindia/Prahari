@@ -115,29 +115,13 @@ class TestTheGpuOverlayDoesTheOppositeThing:
 
         assert reserving == ["ollama"], f"a device is reserved on {reserving}, and only ollama runs the model"
 
-    def test_it_touches_only_the_three_services_the_runtime_needs(self) -> None:
-        """An overlay that quietly changed other services would be a second
-        deployment shape nobody reviewed.
-
-        Three rather than one since the overlay also carries the measured GPU
-        model default: the device goes to `ollama`, the pull instruction to
-        `ollama-pull` and the routing to `litellm`. Still a closed set, so a
-        fourth service appearing here fails."""
-        services = _load(GPU_OVERLAY).get("services") or {}
-        expected = {"ollama", "ollama-pull", "litellm"}
-
-        assert set(services) == expected, f"the GPU overlay also changes {sorted(set(services) - expected)}"
-
-    def test_the_model_it_pulls_is_the_model_it_routes_to(self) -> None:
-        """The failure this prevents is silent in the worst way: the gateway
-        routes to a model nothing pulled, the provider answers 404, and triage
-        swallows that into its deterministic fallback. The stack is healthy,
-        every container is up, and the measurement is of no model at all."""
+    def test_it_touches_only_ollama(self) -> None:
+        """The pull and the routing come from the base file. This overlay used to
+        restate them, and its `ollama pull` kept the base file's `command` as a
+        second argument, which Ollama refuses."""
         services = _load(GPU_OVERLAY).get("services") or {}
 
-        pulled = (services.get("ollama-pull") or {}).get("entrypoint") or []
-
-        assert pulled and pulled[-1] == LOCAL_MODEL, "the overlay pulls something other than the chosen model"
+        assert set(services) == {"ollama"}, f"the GPU overlay also changes {sorted(set(services) - {'ollama'})}"
 
 
 #: The one expression that names the local model. Everything else derives from it.
@@ -152,12 +136,23 @@ class TestOneSettingChoosesTheLocalModel:
         services = _load(BASE).get("services") or {}
         assert services["ollama-pull"]["environment"]["PRAHARI_LLM_LOCAL_MODEL"] == LOCAL_MODEL
 
-    @pytest.mark.parametrize("path", [BASE, GPU_OVERLAY, HOST_LLM_OVERLAY], ids=lambda p: p.name)
+    @pytest.mark.parametrize("path", [BASE, HOST_LLM_OVERLAY], ids=lambda p: p.name)
     @pytest.mark.parametrize("tier", ["FAST", "DEEP"])
     def test_the_gateway_follows_it(self, path: Path, tier: str) -> None:
         env = _load(path)["services"]["litellm"]["environment"]
         key = f"PRAHARI_LLM_MODEL_{tier}"
         assert env[key] == "${" + key + ":-ollama_chat/" + LOCAL_MODEL + "}"
+
+    def test_the_model_is_loaded_before_an_alert_needs_it(self) -> None:
+        """A request that times out makes Ollama discard a half-loaded model, so
+        a slow disk never finished loading one on demand."""
+        services = _load(BASE)["services"]
+        ollama = services["ollama"]
+        assert 'ollama run "$$PRAHARI_LLM_LOCAL_MODEL"' in ollama["command"][0]
+        assert ollama["command"][0].rstrip().endswith("exec ollama serve")
+        assert ollama["environment"]["PRAHARI_LLM_LOCAL_MODEL"] == LOCAL_MODEL
+        assert ollama["environment"]["OLLAMA_KEEP_ALIVE"] == "${OLLAMA_KEEP_ALIVE:--1}"
+        assert services["litellm"]["environment"]["PRAHARI_LITELLM_REQUEST_TIMEOUT"].endswith(":-300}")
 
     def test_the_air_gapped_overlay_follows_it(self) -> None:
         services = _load(ROOT / "infra" / "compose" / "docker-compose.airgap.yml")["services"]

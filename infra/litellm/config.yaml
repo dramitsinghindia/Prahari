@@ -164,7 +164,7 @@ litellm_settings:
   # mounted file and rebuilding. 60s is not a universal number: the bundled 3B
   # model doing CPU-only inference on a long generation can exceed it, and
   # every call then times out while the Settings panel still reports the
-  # provider Live (issue #1241). The default is unchanged — the knob is new.
+  # provider Live (issue #1241). docker-compose.yml supplies 300.
   #
   # Measured against `ghcr.io/berriai/litellm:v1.102.1` (then served by the
   # since-deleted `main-stable` tag), because two

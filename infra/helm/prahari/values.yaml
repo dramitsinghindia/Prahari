@@ -814,6 +814,9 @@ ollama:
     # Megabytes of earlier prompts to remember. The engine's default is 8192,
     # which alone would reach the memory limit below.
     LLAMA_ARG_CACHE_RAM: "256"
+    # Keep the model loaded, and answer one request at a time.
+    OLLAMA_KEEP_ALIVE: "-1"
+    OLLAMA_NUM_PARALLEL: "1"
   # The first start pulls gigabytes. 90 x 10s is fifteen minutes, which
   # is a slow registry rather than a broken pod; a probe tuned for a
   # stateless service kills it mid-pull, forever.

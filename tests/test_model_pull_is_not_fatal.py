@@ -154,6 +154,7 @@ def test_a_cached_model_is_not_re_pulled(program: str) -> None:
 
     assert result.returncode == 0
     assert "already present" in result.stdout
+    assert f"ollama run {MODEL}" in result.stderr, "the model was left for the first alert to load"
     assert f"ollama pull {MODEL}" not in result.stderr, "a cached model was pulled again"
 
 
@@ -164,6 +165,7 @@ def test_a_successful_pull_says_so(program: str) -> None:
 
     assert result.returncode == 0
     assert "is ready" in result.stdout
+    assert f"ollama run {MODEL}" in result.stderr, "the model was left for the first alert to load"
     assert "could not be downloaded" not in result.stdout, "a successful pull reported a failure"
     assert result.stderr.count(f"ollama pull {MODEL}") == 1, "a successful pull was retried"
 

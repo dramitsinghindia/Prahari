@@ -34,6 +34,11 @@ services:
   ollama:
     image: ollama/ollama:0.40.26
     container_name: prahari-airgap-ollama
+    environment:
+      # Keep the model loaded; reloading it takes as long as reading it from disk.
+      OLLAMA_KEEP_ALIVE: "${OLLAMA_KEEP_ALIVE:--1}"
+      OLLAMA_NUM_PARALLEL: "${OLLAMA_NUM_PARALLEL:-1}"
+      LLAMA_ARG_CACHE_RAM: "${PRAHARI_LLM_PROMPT_CACHE_MB:-256}"
     volumes:
       - ollama_data:/root/.ollama
     ports:

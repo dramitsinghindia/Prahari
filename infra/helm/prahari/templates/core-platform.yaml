@@ -181,6 +181,9 @@ spec:
               (
                 until ollama list >/dev/null 2>&1; do sleep 2; done
                 until ollama show "$PRAHARI_LLM_LOCAL_MODEL" >/dev/null 2>&1 || ollama pull "$PRAHARI_LLM_LOCAL_MODEL"; do sleep 60; done
+                # Loaded now, because Ollama drops a half-loaded model when the
+                # request that asked for it times out.
+                ollama run "$PRAHARI_LLM_LOCAL_MODEL" "" </dev/null >/dev/null 2>&1
               ) &
               exec ollama serve
           ports:

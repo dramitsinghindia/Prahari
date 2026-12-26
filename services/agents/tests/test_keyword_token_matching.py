@@ -250,5 +250,22 @@ class TestOneVocabulary(unittest.TestCase):
         self.assertIn("ransomware", text)
 
 
+def test_the_escalation_graph_runs_on_an_alert_nobody_scored() -> None:
+    """Fusion sends ``risk_score: null`` when the vendor gave none. Comparing
+    against it raised, the worker logged ``escalation_failed``, and the attack
+    was never investigated."""
+    from app.graph import workflow
+
+    state = InvestigationState(
+        incident_id=uuid4(),
+        tenant_id=uuid4(),
+        alert_summary="ransomware behaviour on a host",
+        raw_alert={"title": "Encoded PowerShell", "risk_score": None},
+    )
+    out = asyncio.run(workflow.triage_node(state.to_dict()))
+
+    assert any("risk_score=0." in finding for finding in out["findings"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1090,7 +1090,25 @@ services:
     # README's memory figures.
     image: ollama/ollama:0.40.26
     container_name: prahari-ollama
+    # Load the model beside the server, so it is ready after a reboot too.
+    # Loading reads all of it from disk, which can outlast a request's time
+    # limit, and Ollama throws a half-loaded model away when the caller hangs up:
+    # left to the first alert, a slow disk never finishes.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        (
+          until ollama list >/dev/null 2>&1; do sleep 1; done
+          if ollama show "$$PRAHARI_LLM_LOCAL_MODEL" >/dev/null 2>&1; then
+            ollama run "$$PRAHARI_LLM_LOCAL_MODEL" "" </dev/null >/dev/null 2>&1
+          fi
+        ) &
+        exec ollama serve
     environment:
+      PRAHARI_LLM_LOCAL_MODEL: ${PRAHARI_LLM_LOCAL_MODEL:-gemma4:e4b-it-q4_K_M}
+      # Keep it loaded. Ollama's default drops it after five idle minutes, and
+      # the next alert waits for the disk again. Set 5m to give the memory back.
+      OLLAMA_KEEP_ALIVE: "${OLLAMA_KEEP_ALIVE:--1}"
       # One request at a time. Ollama otherwise reserves context for several,
       # which on a CPU adds memory and no throughput: measured on 0.6.7, the
       # default model loads in 3.6 GB with one slot and 4.7 GB without this.
@@ -1170,6 +1188,7 @@ services:
 
         if ollama show "$$model" >/dev/null 2>&1; then
           echo "prahari: $$model is already present; nothing to pull."
+          ollama run "$$model" "" </dev/null >/dev/null 2>&1 || true
           exit 0
         fi
 
@@ -1178,6 +1197,8 @@ services:
           echo "prahari: pulling $$model (attempt $$attempt/3)..."
           if ollama pull "$$model"; then
             echo "prahari: $$model is ready. AI triage will use it."
+            # Load it now rather than on the first alert; see `ollama` above.
+            ollama run "$$model" "" </dev/null >/dev/null 2>&1 || true
             exit 0
           fi
           attempt=$$((attempt + 1))
@@ -1328,16 +1349,16 @@ services:
       # seconds. 60 was a bare literal inside the mounted config, so a
       # deployment whose model needs longer — CPU-only inference on a larger
       # prompt is the case — timed out on every call and could only be fixed by
-      # editing a tracked file and restarting (issue #1241). The default is
-      # unchanged; the knob is new. Raise it with
-      # PRAHARI_LITELLM_REQUEST_TIMEOUT=300 in .env.
+      # editing a tracked file and restarting (issue #1241). 300, because the
+      # local model answers one request at a time: eight alerts at once put the
+      # last one more than three minutes back.
       #
-      # The `:-60` default is load-bearing, not cosmetic: the gateway resolves
+      # The `:-300` default is load-bearing, not cosmetic: the gateway resolves
       # this key with `get_secret`, which yields None for an unset variable,
       # and a gateway in that state serves /health/liveliness 200 while failing
       # every completion. `test_litellm_config.py` fails if the default is
       # removed.
-      PRAHARI_LITELLM_REQUEST_TIMEOUT: ${PRAHARI_LITELLM_REQUEST_TIMEOUT:-60}
+      PRAHARI_LITELLM_REQUEST_TIMEOUT: ${PRAHARI_LITELLM_REQUEST_TIMEOUT:-300}
     ports:
       - "${PRAHARI_BIND_ADDR:-127.0.0.1}:4000:4000"
     healthcheck:

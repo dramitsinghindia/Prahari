@@ -35,6 +35,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **AI triage works on a slow disk and in a burst.** The gateway gave up after 60
+  seconds and Ollama then discarded the model it was still loading, so on some
+  hosts it never finished. The model is now loaded at startup and stays loaded,
+  and the limit is 300 seconds. **An `.env` from an earlier install still says
+  `PRAHARI_LITELLM_REQUEST_TIMEOUT=60`**; change it to 300.
+- **An attack with no vendor risk score is investigated.** The empty score
+  crashed the investigation that follows a "true positive" verdict, so the alert
+  was flagged and never looked into.
+- **`make up-gpu` downloads the model.** Its pull command failed every time.
+- **The live-update service starts on a host with IPv6 switched off.**
 - **The Helm chart downloads its model.** `ollama.model` was never read, the
   gateway was not told where Ollama is, and a quoting mistake in the security
   settings of the gateway, Ollama and Qdrant would have stopped those pods from
