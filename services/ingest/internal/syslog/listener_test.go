@@ -323,3 +323,17 @@ func TestTheConnectionCapIsEnforced(t *testing.T) {
 		t.Error("the second connection should have been refused immediately rather than held open")
 	}
 }
+
+func TestTheListenerReadsAZonelessTimeInItsConfiguredZone(t *testing.T) {
+	kolkata, err := time.LoadLocation("Asia/Kolkata")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sink := &recordingSink{}
+	l := newTestListener(t, sink, Config{Zone: kolkata})
+	l.ingest(context.Background(), "udp", `<164>Dec 26 2026 15:30:00 fw1 : %ASA-4-106023: Deny tcp src outside:203.0.113.9/1 dst inside:10.0.0.5/22`)
+	l.flush(context.Background())
+	if got := sink.snapshot()[0].Firewall.Time; got != "2026-12-26T10:00:00Z" {
+		t.Errorf("time = %s, want 15:30 in India as UTC", got)
+	}
+}

@@ -333,7 +333,14 @@ func main() {
 				log.Error().Err(err).Msg("syslog: not started")
 				break
 			}
+			zone, err := time.LoadLocation(cfg.SyslogTimezone)
+			if err != nil {
+				log.Error().Err(err).Str("zone", cfg.SyslogTimezone).
+					Msg("syslog: not started — PRAHARI_SYSLOG_TIMEZONE is not a zone name such as Asia/Kolkata")
+				break
+			}
 			listener, err := syslog.New(syslog.Config{
+				Zone:           zone,
 				UDPAddr:        cfg.SyslogUDPAddr,
 				TCPAddr:        cfg.SyslogTCPAddr,
 				BatchSize:      cfg.SyslogBatchSize,
@@ -366,7 +373,7 @@ func main() {
 				Str("udp", udpAddr).
 				Str("tcp", tcpAddr).
 				Int("batch_size", cfg.SyslogBatchSize).
-				Msg("syslog: listener accepting RFC 5424, RFC 3164, CEF and LEEF")
+				Msg("syslog: listener accepting RFC 5424, RFC 3164, CEF, LEEF and firewall logs")
 		}
 	} else {
 		log.Info().Msg("syslog: disabled (PRAHARI_SYSLOG_ENABLED!=true)")

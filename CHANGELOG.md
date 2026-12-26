@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Firewall logs.** Cisco ASA and Firepower, Palo Alto, FortiGate, Sophos,
+  Check Point, OPNsense and pfSense can send their syslog straight to Prahari.
+  Attacks and malware become alerts at the firewall's own severity, and repeated
+  failed sign-ins raise one. Start with
+  `-f infra/compose/docker-compose.syslog.yml`.
+- **`PRAHARI_SYSLOG_TIMEZONE`** for devices that send local time and no zone.
 - **DefSIEM connector.** Reads a DefSIEM server's alerts with their host, user,
   program, file hash and ATT&CK technique.
 - **Respond through Kavach EDR.** With the manager API filled in on the Wazuh
@@ -18,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The syslog listener can be turned on under Docker Compose.** Its settings
+  never reached the container and its port was not published.
 - **Wazuh and Kavach alerts carry who, what and where.** The user, program,
   command, file hash and addresses stayed inside the original record, so nothing
   could be correlated or searched by them.

@@ -97,6 +97,9 @@ type Config struct {
 	SyslogBatchSize      int
 	SyslogFlushMs        int
 	SyslogMaxConnections int
+	// SyslogTimezone is the IANA zone firewalls' clocks are set to, for the
+	// many that send local time and no zone.
+	SyslogTimezone string
 
 	// Depth plan 4.2 — the OTLP logs receiver and the customer Kafka input.
 	//
@@ -276,6 +279,7 @@ func Load() (*Config, error) {
 		SyslogBatchSize:      mustGetEnvInt("PRAHARI_SYSLOG_BATCH_SIZE", 500),
 		SyslogFlushMs:        mustGetEnvInt("PRAHARI_SYSLOG_FLUSH_MS", 2000),
 		SyslogMaxConnections: mustGetEnvInt("PRAHARI_SYSLOG_MAX_CONNECTIONS", 256),
+		SyslogTimezone:       getEnv("PRAHARI_SYSLOG_TIMEZONE", "UTC"),
 
 		OTLPEnabled:       getEnv("PRAHARI_OTLP_LOGS_ENABLED", "false") == "true",
 		KafkaInputSources: getEnv("PRAHARI_KAFKA_INPUT_SOURCES", ""),

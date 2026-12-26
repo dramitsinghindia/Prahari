@@ -1,0 +1,60 @@
+# Firewall syslog the ingest service reads natively: Cisco ASA and Firepower,
+# Check Point, Palo Alto PAN-OS, Sophos Firewall, FortiGate, pfSense, OPNsense.
+#
+# The readers in services/ingest/internal/syslog reduce each vendor's line to the
+# fw_* fields below, so there is one template for all of them.
+#
+# Only a threat is a Finding. Finding means "promoted to an alert at Low and
+# above", and a firewall logs every connection it allows or refuses; those stay
+# in the lake for hunting and for detection rules to count.
+id: firewall
+vendor_name: Firewall
+product_name: Firewall
+class_uid: 1007
+class_name: Process Activity
+class_field: fw_kind
+class_map:
+  threat: {class_uid: 2001, class_name: Security Finding}
+  traffic: {class_uid: 4001, class_name: Network Activity}
+  auth: {class_uid: 3002, class_name: Authentication}
+  config: {class_uid: 6003, class_name: API Activity}
+activity_id: 1
+field_map:
+  fw_vendor: metadata.product.vendor_name
+  fw_product: metadata.product.name
+  fw_code: metadata.event_code
+  fw_title: message
+  fw_description: finding.desc
+  fw_category: finding.types
+  fw_action: activity_name
+  fw_status_id: status_id
+  fw_status: status
+  fw_rule: firewall_rule.name
+  fw_host: device.name
+  fw_src_ip: src_endpoint.ip
+  fw_src_port: src_endpoint.port
+  fw_dst_ip: dst_endpoint.ip
+  fw_dst_port: dst_endpoint.port
+  fw_proto: connection_info.protocol_name
+  fw_user: actor.user.name
+  fw_url: http_request.url.text
+  fw_file: file.name
+  fw_fingerprints: file.fingerprints
+  raw: raw_data
+  # A failed sign-in, under the flat names the counting rules in fusion read.
+  login_event: event_type
+  login_outcome: outcome
+  login_user: user
+  login_src_ip: src_ip
+  login_host: hostname
+severity_field: fw_severity
+severity_map:
+  info: 1
+  low: 2
+  medium: 3
+  high: 4
+  critical: 5
+time_field: fw_time
+message_field: fw_title
+constants:
+  source_type: firewall

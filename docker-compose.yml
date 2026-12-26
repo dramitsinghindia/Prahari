@@ -760,6 +760,11 @@ services:
       SHODAN_API_KEY: "${SHODAN_API_KEY:-}"
       SHODAN_CACHE_EXPIRY_SECS: "${SHODAN_CACHE_EXPIRY_SECS:-3600}"
       SHODAN_ENRICH_ENABLED: "${SHODAN_ENRICH_ENABLED:-false}"
+      # Syslog from firewalls. infra/compose/docker-compose.syslog.yml turns it on
+      # and publishes the port.
+      PRAHARI_SYSLOG_ENABLED: "${PRAHARI_SYSLOG_ENABLED:-false}"
+      PRAHARI_SYSLOG_TOKEN: "${PRAHARI_SYSLOG_TOKEN:-}"
+      PRAHARI_SYSLOG_TIMEZONE: "${PRAHARI_SYSLOG_TIMEZONE:-UTC}"
       TENANT_HEADER_KEY: "${TENANT_HEADER_KEY:-X-Tenant-ID}"
       VULN_CORREL_ENABLED: "${VULN_CORREL_ENABLED:-false}"
       WORKER_COUNT: "${WORKER_COUNT:-8}"

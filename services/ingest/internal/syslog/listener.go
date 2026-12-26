@@ -50,6 +50,9 @@ type Config struct {
 	// long. A forwarder that disappears without a FIN otherwise holds its
 	// slot until the process restarts.
 	ReadTimeout time.Duration
+
+	// Zone is where the senders' clocks are set, for timestamps that name none.
+	Zone *time.Location
 }
 
 func (c Config) withDefaults() Config {
@@ -61,6 +64,9 @@ func (c Config) withDefaults() Config {
 	}
 	if c.MaxConnections <= 0 {
 		c.MaxConnections = 256
+	}
+	if c.Zone == nil {
+		c.Zone = time.UTC
 	}
 	if c.ReadTimeout <= 0 {
 		c.ReadTimeout = 5 * time.Minute
@@ -372,7 +378,7 @@ func (l *Listener) readFrame(reader *bufio.Reader) (string, error) {
 }
 
 func (l *Listener) ingest(ctx context.Context, transport, line string) {
-	msg, err := Parse(line)
+	msg, err := ParseIn(line, l.cfg.Zone)
 	if err != nil {
 		if !errors.Is(err, ErrEmpty) {
 			syslogRejected.WithLabelValues(transport, "parse_error").Inc()

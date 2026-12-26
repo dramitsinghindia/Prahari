@@ -1,0 +1,20 @@
+# Receive syslog from firewalls and other network devices.
+#
+#   docker compose -f docker-compose.yml -f infra/compose/docker-compose.syslog.yml up -d
+#
+# Set in .env first:
+#   PRAHARI_SYSLOG_TOKEN      a token made in the console with the "syslog" template
+#   PRAHARI_SYSLOG_TIMEZONE   where the devices' clocks are set, e.g. Asia/Kolkata
+#
+# Syslog has no password: whoever reaches this port can write events. It is
+# published on every interface because the firewall is another machine, so allow
+# only your devices to it, or set PRAHARI_SYSLOG_BIND_ADDR to one address.
+#
+# Setup guide: apps/docs/docs/connectors/firewalls.md
+services:
+  ingest-worker:
+    environment:
+      PRAHARI_SYSLOG_ENABLED: "true"
+    ports:
+      - "${PRAHARI_SYSLOG_BIND_ADDR:-0.0.0.0}:${PRAHARI_SYSLOG_PORT:-5514}:5514/udp"
+      - "${PRAHARI_SYSLOG_BIND_ADDR:-0.0.0.0}:${PRAHARI_SYSLOG_PORT:-5514}:5514/tcp"

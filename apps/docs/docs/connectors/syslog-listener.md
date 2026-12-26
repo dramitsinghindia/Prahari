@@ -9,7 +9,10 @@ gear emit syslog and will never grow a webhook. The ingest service accepts
 syslog directly over UDP and TCP, so the appliance reaches Prahari itself
 rather than needing a forwarder in front of it.
 
-Four wire formats are read:
+Sending from a Cisco, Palo Alto, Fortinet, Sophos, Check Point, OPNsense or
+pfSense firewall? Follow [Firewall logs](firewalls.md).
+
+Four wire formats are read, and those firewalls' own formats inside them:
 
 | Format | What it is | How it is recognised |
 |---|---|---|
@@ -67,9 +70,9 @@ PRAHARI_SYSLOG_TCP_ADDR=0.0.0.0:5514
 
 Port **5514**, not 514, is the default on purpose: 514 is privileged, so
 binding it needs either `CAP_NET_BIND_SERVICE` on the container or a
-published port mapping `514` to `5514` on the host. Publish the UDP and TCP
-ports in your compose file or Service, and remember that a UDP port
-published by Docker needs `/udp` spelled out.
+published port mapping `514` to `5514` on the host. With Docker Compose, add
+`-f infra/compose/docker-compose.syslog.yml`, which turns the listener on and
+publishes both ports.
 
 Set `PRAHARI_SYSLOG_UDP_ADDR` or `PRAHARI_SYSLOG_TCP_ADDR` to an empty string to
 run only one transport. Setting both to empty is refused rather than
@@ -110,6 +113,7 @@ boolean.
 | RFC 5424, RFC 3164, unstructured | `syslog` | 1007 Process Activity (category 1) |
 | CEF | `cef-syslog` | 2001 Security Finding (category 2) |
 | LEEF | `leef-syslog` | 2001 Security Finding (category 2) |
+| A supported firewall's log | `firewall` | 2001 for a threat, 4001 traffic, 3002 sign-in, 6003 configuration |
 
 The split matters. Category 2 is promoted to an alert unconditionally, so
 filing a firewall's routine daemon chatter as a Security Finding would turn
@@ -137,6 +141,8 @@ parser misreads is itself the finding.
   with a day of slack so a line arriving just after midnight on 1 January is
   dated to the year it was written rather than to the next one. The original
   text stays in `raw_data`.
+- **A timestamp with no zone is read as UTC** unless `PRAHARI_SYSLOG_TIMEZONE`
+  names another, such as `Asia/Kolkata`.
 - **Connections are capped** (`PRAHARI_SYSLOG_MAX_CONNECTIONS`, default 256)
   and a connection over the cap is refused immediately rather than held
   open, so a sender finds out instead of believing it is delivering.

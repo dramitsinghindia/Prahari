@@ -46,7 +46,7 @@ through a generic mapping resolving host, user and source IP.
 **A real cloud estate does not hand you its logs over a REST call.** Four collectors read the surfaces one
 actually emits to: a CloudTrail organisation trail on **S3 notified over SQS** (management events, data events and VPC flow
 logs), a **GCP Pub/Sub** subscription on a Cloud Logging sink, an **Azure Event Hubs** capture, and
-a **syslog/CEF** listener. Each keeps a resumable cursor and a bounded per-poll budget, so a backlog applies backpressure.
+a **syslog/CEF** listener that also reads [firewall logs](apps/docs/docs/connectors/firewalls.md). Each keeps a resumable cursor and a bounded per-poll budget, so a backlog applies backpressure.
 
 **Vulnerability intelligence collects itself — no sources to configure.** A CVE names its advisory, patch note and often a
 proof-of-concept repo; those references are the seed and the crawler walks outward, scoring each host by what it yields.

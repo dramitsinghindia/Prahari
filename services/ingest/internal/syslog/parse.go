@@ -95,6 +95,8 @@ type Message struct {
 	Message        string
 	// Extension carries the CEF or LEEF key/value pairs and header fields.
 	Extension map[string]string
+	// Firewall is set when a firewall reader recognised the line.
+	Firewall *FirewallEvent
 	// Raw is the line exactly as it arrived. Kept because every parse here
 	// is a lossy summary and an appliance emitting something this parser
 	// misreads is itself the finding.
@@ -131,11 +133,21 @@ func (m *Message) Fields() map[string]any {
 	for key, value := range m.Extension {
 		out[key] = value
 	}
+	if m.Firewall != nil {
+		m.Firewall.addTo(out)
+	}
 	return out
 }
 
-// Parse reads one line. It never returns both a message and an error.
-func Parse(line string) (*Message, error) {
+// Parse reads one line, taking a timestamp without a zone as UTC.
+func Parse(line string) (*Message, error) { return ParseIn(line, time.UTC) }
+
+// ParseIn reads one line. It never returns both a message and an error.
+//
+// zone is where the senders' clocks are set. RFC 3164 and most firewalls write
+// local time and no zone, so read as UTC an Indian firewall's events land five
+// and a half hours in the future.
+func ParseIn(line string, zone *time.Location) (*Message, error) {
 	trimmed := strings.TrimRight(strings.TrimSpace(line), "\x00")
 	if trimmed == "" {
 		return nil, ErrEmpty
@@ -171,7 +183,7 @@ func Parse(line string) (*Message, error) {
 
 	switch {
 	case isRFC5424(rest):
-		parseRFC5424(msg, rest)
+		parseRFC5424(msg, rest, zone)
 	case anchorAt(rest, "LEEF:") >= 0:
 		// Checked before RFC 3164 because a LEEF line usually carries a
 		// 3164 header *and* a LEEF payload, and the payload is the part
@@ -179,22 +191,28 @@ func Parse(line string) (*Message, error) {
 		// header parse: the 3164 tag reader would otherwise take `LEEF`
 		// for an application name and eat the anchor with it.
 		at := anchorAt(rest, "LEEF:")
-		parseRFC3164Header(msg, rest[:at])
+		parseRFC3164Header(msg, rest[:at], zone)
 		msg.Message = rest[at:]
 		parseLEEF(msg, rest[at:])
 	case anchorAt(rest, "CEF:") >= 0:
 		at := anchorAt(rest, "CEF:")
-		parseRFC3164Header(msg, rest[:at])
+		parseRFC3164Header(msg, rest[:at], zone)
 		msg.Message = rest[at:]
 		parseCEF(msg, rest[at:])
 	case looksLikeRFC3164(rest):
-		parseRFC3164Header(msg, rest)
+		parseRFC3164Header(msg, rest, zone)
 		msg.Format = FormatRFC3164
 	default:
 		msg.Format = FormatUnstructured
 		msg.Message = rest
 	}
 
+	// CEF and LEEF already carry their own fields.
+	if msg.Format != FormatCEF && msg.Format != FormatLEEF {
+		if event := parseFirewall(msg, zone); event != nil {
+			msg.Firewall, msg.Format = event, FormatFirewall
+		}
+	}
 	return msg, nil
 }
 
@@ -215,7 +233,7 @@ func isRFC5424(rest string) bool {
 	return strings.HasPrefix(rest, "1 ")
 }
 
-func parseRFC5424(msg *Message, rest string) {
+func parseRFC5424(msg *Message, rest string, zone *time.Location) {
 	msg.Format = FormatRFC5424
 	// VERSION SP TIMESTAMP SP HOSTNAME SP APP-NAME SP PROCID SP MSGID SP SD [SP MSG]
 	parts := strings.SplitN(rest, " ", 7)
@@ -230,7 +248,7 @@ func parseRFC5424(msg *Message, rest string) {
 		}
 		return v
 	}
-	msg.Timestamp = normaliseTimestamp(nilable(parts[1]))
+	msg.Timestamp = normaliseTimestamp(nilable(parts[1]), zone)
 	msg.Hostname = nilable(parts[2])
 	msg.AppName = nilable(parts[3])
 	msg.ProcID = nilable(parts[4])
@@ -416,7 +434,7 @@ func looksLikeRFC3164(rest string) bool {
 	return strings.Contains(months, rest[:3]) && rest[3] == ' '
 }
 
-func parseRFC3164Header(msg *Message, rest string) {
+func parseRFC3164Header(msg *Message, rest string, zone *time.Location) {
 	if msg.Format == "" {
 		msg.Format = FormatRFC3164
 	}
@@ -431,10 +449,15 @@ func parseRFC3164Header(msg *Message, rest string) {
 	if len(rest) < 16 {
 		return
 	}
-	msg.Timestamp = normaliseTimestamp(rest[:15])
+	msg.Timestamp = normaliseTimestamp(rest[:15], zone)
 	remainder := strings.TrimLeft(rest[15:], " ")
 
 	host, tail, found := strings.Cut(remainder, " ")
+	if found && strings.HasSuffix(host, "]:") {
+		// FreeBSD, and so pfSense, leaves the hostname out: what follows the
+		// time is already the tag. No hostname ends that way.
+		host, tail = "", remainder
+	}
 	if !found {
 		// Everything after the timestamp and nothing else. RFC 3164 puts
 		// the hostname there, so reading it as the message would drop the
@@ -471,7 +494,7 @@ func parseRFC3164Header(msg *Message, rest string) {
 // year boundary, and for any device whose clock is ahead — so the year is
 // filled from the receiver's clock and the *original* stays in `raw`,
 // which is the only honest option available.
-func normaliseTimestamp(value string) string {
+func normaliseTimestamp(value string, zone *time.Location) string {
 	value = strings.TrimSpace(value)
 	if value == "" {
 		return ""
@@ -481,17 +504,22 @@ func normaliseTimestamp(value string) string {
 			return t.UTC().Format(time.RFC3339Nano)
 		}
 	}
+	for _, layout := range []string{"Jan _2 2006 15:04:05", "Jan 2 2006 15:04:05", "2006-01-02T15:04:05"} {
+		if t, err := time.ParseInLocation(layout, value, zone); err == nil {
+			return t.UTC().Format(time.RFC3339Nano)
+		}
+	}
 	for _, layout := range []string{"Jan _2 15:04:05", "Jan 2 15:04:05"} {
 		if t, err := time.Parse(layout, value); err == nil {
-			now := time.Now().UTC()
-			stamped := time.Date(now.Year(), t.Month(), t.Day(), t.Hour(), t.Minute(), t.Second(), 0, time.UTC)
+			now := time.Now().In(zone)
+			stamped := time.Date(now.Year(), t.Month(), t.Day(), t.Hour(), t.Minute(), t.Second(), 0, zone)
 			// A December log read in January is last year's, not next
 			// year's. One day of slack absorbs clock skew without
 			// re-dating an ordinary same-day message.
 			if stamped.Sub(now) > 24*time.Hour {
 				stamped = stamped.AddDate(-1, 0, 0)
 			}
-			return stamped.Format(time.RFC3339Nano)
+			return stamped.UTC().Format(time.RFC3339Nano)
 		}
 	}
 	return value

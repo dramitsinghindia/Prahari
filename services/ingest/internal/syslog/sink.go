@@ -44,6 +44,7 @@ var templateForFormat = map[Format]string{
 	FormatUnstructured: "syslog",
 	FormatCEF:          "cef-syslog",
 	FormatLEEF:         "leef-syslog",
+	FormatFirewall:     "firewall",
 }
 
 // PublishingSink turns parsed messages into OCSF events on Kafka.
