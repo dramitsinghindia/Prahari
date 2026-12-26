@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [25.2.0] - 2026-12-26
+
 ### Added
 
 - **Install without internet.** `scripts/build_offline_kit.py` packs every image,

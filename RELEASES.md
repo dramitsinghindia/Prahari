@@ -2,7 +2,9 @@
 
 This file mirrors what used to live in the "What's new" section of [`README.md`](README.md). The complete, machine-readable inventory (with file paths, env-var diffs, and per-release test counts) lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-> **TL;DR for first-time visitors:** Prahari is on `v25.1.0`, released 2026-12-26. **It connects to far more of what an organisation already runs.** Firewall logs from Cisco, Palo Alto, FortiGate, Sophos, Check Point, OPNsense and pfSense go straight in, with Indian time read correctly. Keycloak, CrowdSec and OpenSearch have connectors, and Falco, Suricata and Zeek can send their events directly. DefSIEM's alerts arrive, and Kavach EDR can isolate a computer, end a process or quarantine a file from the console. The OpenCTI, MISP, Elastic and Falco connections work as their guides say. Nothing has to change when upgrading from v25.0.0.
+> **TL;DR for first-time visitors:** Prahari is on `v25.2.0`, released 2026-12-26. **It installs and upgrades with no internet at all.** One command on a connected computer packs every program, the AI model and the reference data into a folder; the installer inside it, for Linux or Windows, checks every file and does the rest. Three bundled components that contacted their makers no longer do, on any installation. Air-gap mode now reaches threat intelligence, and Prahari starts on a host with IPv6 switched off. Nothing has to change when upgrading from v25.1.0.
+>
+> **Previously:** Prahari was on `v25.1.0`, released 2026-12-26. **It connects to far more of what an organisation already runs.** Firewall logs from Cisco, Palo Alto, FortiGate, Sophos, Check Point, OPNsense and pfSense go straight in, with Indian time read correctly. Keycloak, CrowdSec and OpenSearch have connectors, and Falco, Suricata and Zeek can send their events directly. DefSIEM's alerts arrive, and Kavach EDR can isolate a computer, end a process or quarantine a file from the console. The OpenCTI, MISP, Elastic and Falco connections work as their guides say. Nothing has to change when upgrading from v25.0.0.
 >
 > **Previously:** Prahari was on `v25.0.0`, released 2026-12-26. **A new AI model, and two fixes that make AI triage dependable.** Google's Gemma 4 now judges the alerts: on our 72-alert benchmark it caught 34 of 36 attacks. It needs 12 GB of Docker memory, and one line in `.env` switches to Qwen3, which needs 8 GB. That is why this is a major version: read "BREAKING" in the changelog before upgrading. The AI no longer stops without warning on a slow disk or in a burst of alerts, and an attack that arrives with no risk score is now investigated. Cases carry reporting deadlines for RBI, SEBI, the telecom rules, DPDP and DORA. Threat-intelligence search uses an IBM model that ships in the image, so it works offline.
 >
@@ -92,9 +94,13 @@ This file mirrors what used to live in the "What's new" section of [`README.md`]
 
 ## What's new
 
-`VERSION` is `25.1.0`. The **v25.1.0** release (2026-12-26) adds firewall logs, four
-new connectors and Kavach EDR response, and repairs the connections that did not
-work as documented. Its notes are at the top of this page and, in full, in
+`VERSION` is `25.2.0`. The **v25.2.0** release (2026-12-26) adds installation without
+internet and stops three bundled components contacting their makers. Its notes
+are at the top of this page and, in full, in [`CHANGELOG.md`](CHANGELOG.md).
+
+`VERSION` was `25.1.0`. The **v25.1.0** release (2026-12-26) added firewall logs, four
+new connectors and Kavach EDR response, and repaired the connections that did not
+work as documented. Its notes are in
 [`CHANGELOG.md`](CHANGELOG.md).
 
 `VERSION` was `25.0.0`. The **v25.0.0** release (2026-12-26) changed the bundled
