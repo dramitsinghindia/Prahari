@@ -16,6 +16,9 @@ become alerts; everything else is kept for searching.
 | Check Point | Log Exporter, `syslog` format |
 | OPNsense, pfSense | the default; both syslog styles work |
 
+Suricata (EVE JSON) and Snort alerts sent to syslog are read too, whether they run
+on the firewall or on a server of their own.
+
 These were checked against recorded logs from real devices, not against a live
 firewall of each kind. Any other firewall that can send CEF or LEEF also works,
 through the [syslog listener](syslog-listener.md).

@@ -33,6 +33,11 @@ func readPF(msg *Message, _ *time.Location) *FirewallEvent {
 		}
 		return e
 	case "snort", "suricata":
+		// Both also run on ordinary servers, where neither firewall is involved.
+		if product == "pfSense" && msg.Hostname != "" {
+			e.Product = strings.ToUpper(msg.AppName[:1]) + strings.ToLower(msg.AppName[1:])
+			e.Vendor = e.Product
+		}
 		return readIDS(e, msg)
 	case "php-fpm", "audit", "opnsense", "configd.py":
 		if m := pfLogin.FindStringSubmatch(msg.Message); m != nil {
