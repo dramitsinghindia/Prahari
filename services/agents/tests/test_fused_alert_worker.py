@@ -528,21 +528,15 @@ async def _llm_raises_and_fallback_says(monkeypatch, verdict: str):
     monkeypatch.setattr(worker_mod, "run_triage", _fallback)
 
 
-@pytest.mark.parametrize("severity", ["critical", "high", "CRITICAL"])
-async def test_llm_failure_never_closes_a_severe_alert(monkeypatch, severity):
-    # A failed model call is not evidence. The fallback said likely_benign on a
-    # critical ransomware alert once; it must be held for review instead.
+@pytest.mark.parametrize("severity", ["critical", "high", "CRITICAL", "medium", "low", "info"])
+async def test_llm_failure_never_calls_an_alert_benign(monkeypatch, severity):
+    # A failed model call is not evidence. The fallback said likely_benign of a
+    # critical ransomware alert once, and of a medium force push that rewrote a
+    # colleague's signed commits; both must be held for review instead.
     await _llm_raises_and_fallback_says(monkeypatch, "likely_benign")
     result = await _worker().triage(_fused(severity=severity))
     assert result["tier"] == "deterministic"
     assert result["verdict"] == "needs_review"
-
-
-@pytest.mark.parametrize("severity", ["low", "medium", "info"])
-async def test_llm_failure_on_a_minor_alert_keeps_the_fallback_verdict(monkeypatch, severity):
-    await _llm_raises_and_fallback_says(monkeypatch, "benign")
-    result = await _worker().triage(_fused(severity=severity))
-    assert result["verdict"] == "benign"
 
 
 async def test_llm_failure_does_not_downgrade_a_true_positive(monkeypatch):

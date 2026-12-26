@@ -167,6 +167,14 @@ def _needs_legacy_max_tokens(base_url: str | None) -> bool:
     return not is_openai_api(base_url)
 
 
+def _is_ollama(base_url: str | None) -> bool:
+    """Whether this is an Ollama server, by its name or its usual port."""
+    if not base_url:
+        return False
+    parts = urlsplit(base_url)
+    return "ollama" in (parts.hostname or "").lower() or parts.port == 11434
+
+
 #: One HTTP client per event loop, for as long as the loop runs.
 _async_clients: dict[asyncio.AbstractEventLoop, Any] = {}
 
@@ -269,6 +277,13 @@ def make_chat_model(
     thinking = os.environ.get("PRAHARI_LLM_THINKING", "").strip().lower()
     if thinking in ("0", "off", "false") and not daybreak_blue:
         params.setdefault("extra_body", {}).setdefault("enable_thinking", False)
+    # Ollama reads neither name above. Its OpenAI-compatible route takes
+    # ``reasoning_effort: none``, and there the default is off: reasoning is
+    # charged to max_tokens, and one local model lost 27 answers of 30 that way.
+    # gpt-oss cannot turn it off. Through the gateway, infra/litellm/start.py
+    # decides instead.
+    if _is_ollama(base_url) and thinking not in ("1", "on", "true") and "gpt-oss" not in model:
+        params.setdefault("extra_body", {}).setdefault("reasoning_effort", "none")
     if json_output and not direct_anthropic:
         # Via ``model_kwargs`` rather than as a top-level argument. ChatOpenAI
         # does not declare ``response_format`` as a field, so passing it

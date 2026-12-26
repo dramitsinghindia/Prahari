@@ -49,6 +49,27 @@ MODEL_TIERS = {
 MODEL_PROVIDERS = frozenset({"anthropic", "bedrock", "ollama", "ollama_chat", "openai"})
 
 
+#: Set to 1, on or true to let a bundled model reason before it answers.
+THINKING = "PRAHARI_LLM_THINKING"
+
+
+def _think_variable(name: str) -> str:
+    return name.replace("PRAHARI_LLM_MODEL_", "PRAHARI_LLM_THINK_")
+
+
+def _answers_directly(model: str) -> bool:
+    """Whether to tell the backend not to reason first.
+
+    Only Ollama models: `think` is Ollama's own switch, and a hosted provider
+    keeps its default. gpt-oss cannot turn reasoning off and refuses the request.
+    Reasoning counts against the answer's token limit, and on a CPU Gemma 4 takes
+    142 seconds an alert with it and 24 without.
+    """
+    if os.environ.get(THINKING, "").strip().lower() in {"1", "on", "true"}:
+        return False
+    return _provider(model) in {"ollama", "ollama_chat"} and "gpt-oss" not in model
+
+
 def _provider(model: str) -> str | None:
     prefix, slash, name = model.partition("/")
     if slash and name.strip() and prefix in MODEL_PROVIDERS:
@@ -73,6 +94,12 @@ def main() -> None:
             os.environ[name] = inherited
         else:
             os.environ.pop(name, None)
+    for name in MODEL_TIERS:
+        # Absent, not "True", when reasoning is allowed: LiteLLM leaves an unset
+        # value out of the request, and a model that cannot reason refuses "True".
+        os.environ.pop(_think_variable(name), None)
+        if _answers_directly(os.environ.get(name, "")):
+            os.environ[_think_variable(name)] = "False"
     for name in OPTIONAL_ENV:
         if name in os.environ and not os.environ[name].strip():
             del os.environ[name]

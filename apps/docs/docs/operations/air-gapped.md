@@ -28,7 +28,7 @@ What it does:
 
 | Component | Action |
 |-----------|--------|
-| `ollama` service | Starts `ollama/ollama:0.6.7` bound to `127.0.0.1:11434` |
+| `ollama` service | Starts `ollama/ollama:0.40.26` bound to `127.0.0.1:11434` |
 | `ollama-pull` init container | Pulls the pinned model on first boot (cached on restart) |
 | `agents` service override | Sets `PRAHARI_AIRGAPPED=true`, `LLM_BASE_URL`, `LLM_MODEL`, blanks external keys |
 

@@ -18,6 +18,9 @@
 # The gateway's own LITELLM_MASTER_KEY authenticates Prahari clients and must
 # never be substituted for an upstream provider credential.
 #
+# `think` is Ollama's switch for reasoning before the answer. start.py sets it
+# for Ollama models and leaves it unset, so unsent, for every other provider.
+#
 # ── WHICH MODEL ANSWERS, AND HOW TO CHANGE IT ─────────────────────────────────
 #
 # Every alias below takes its backend from the environment rather than naming
@@ -53,42 +56,49 @@ model_list:
     litellm_params:
       model: os.environ/PRAHARI_LLM_MODEL_TRIAGE
       api_base: os.environ/PRAHARI_LLM_API_BASE
+      think: os.environ/PRAHARI_LLM_THINK_TRIAGE
 
   # ── Recon / enrichment reasoning. ─────────────────────────────────────────────
   - model_name: prahari-recon
     litellm_params:
       model: os.environ/PRAHARI_LLM_MODEL_RECON
       api_base: os.environ/PRAHARI_LLM_API_BASE
+      think: os.environ/PRAHARI_LLM_THINK_RECON
 
   # ── Deep investigation: the multi-step reasoning path — worth a stronger model.
   - model_name: prahari-investigation
     litellm_params:
       model: os.environ/PRAHARI_LLM_MODEL_INVESTIGATION
       api_base: os.environ/PRAHARI_LLM_API_BASE
+      think: os.environ/PRAHARI_LLM_THINK_INVESTIGATION
 
   # ── Contextual copilot: interactive analyst Q&A. ──────────────────────────────
   - model_name: prahari-copilot
     litellm_params:
       model: os.environ/PRAHARI_LLM_MODEL_COPILOT
       api_base: os.environ/PRAHARI_LLM_API_BASE
+      think: os.environ/PRAHARI_LLM_THINK_COPILOT
 
   # ── Summaries: alert/incident condensation. ───────────────────────────────────
   - model_name: prahari-summary
     litellm_params:
       model: os.environ/PRAHARI_LLM_MODEL_SUMMARY
       api_base: os.environ/PRAHARI_LLM_API_BASE
+      think: os.environ/PRAHARI_LLM_THINK_SUMMARY
 
   # ── Reports: analyst-facing write-ups — quality over cost. ────────────────────
   - model_name: prahari-report
     litellm_params:
       model: os.environ/PRAHARI_LLM_MODEL_REPORT
       api_base: os.environ/PRAHARI_LLM_API_BASE
+      think: os.environ/PRAHARI_LLM_THINK_REPORT
 
   # ── Natural-language generation: NL→query / NL→detection translation. ─────────
   - model_name: prahari-nl
     litellm_params:
       model: os.environ/PRAHARI_LLM_MODEL_NL
       api_base: os.environ/PRAHARI_LLM_API_BASE
+      think: os.environ/PRAHARI_LLM_THINK_NL
 
   # Gap-closure Phase 8.3. The hunting agent turns a natural-language
   # hypothesis into a structured plan over a closed field vocabulary. It emits
@@ -99,6 +109,7 @@ model_list:
     litellm_params:
       model: os.environ/PRAHARI_LLM_MODEL_HUNT
       api_base: os.environ/PRAHARI_LLM_API_BASE
+      think: os.environ/PRAHARI_LLM_THINK_HUNT
 
   # Parity 2.5. The detection-tuning loop rewrites a Sigma rule from an
   # analyst note and the fields of a misfiring alert. It hardcoded
@@ -110,6 +121,7 @@ model_list:
     litellm_params:
       model: os.environ/PRAHARI_LLM_MODEL_DETECTION
       api_base: os.environ/PRAHARI_LLM_API_BASE
+      think: os.environ/PRAHARI_LLM_THINK_DETECTION
 
   # ── Other backends ────────────────────────────────────────────────────────────
   # The two variables above take any LiteLLM model string, so most swaps need no

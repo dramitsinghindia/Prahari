@@ -97,7 +97,7 @@ def test_no_bound_means_no_compatibility_shim(monkeypatch):
     monkeypatch.setenv("OPENAI_BASE_URL", "http://127.0.0.1:11434/v1")
     monkeypatch.setenv("PRAHARI_MODEL_PIN_RECON", "qwen2.5:0.5b")
     llm = make_chat_model("recon", temperature=0)
-    assert not (getattr(llm, "extra_body", None) or {})
+    assert "max_tokens" not in (getattr(llm, "extra_body", None) or {})
 
 
 def test_a_typo_falls_back_to_the_bound_not_past_it(monkeypatch):

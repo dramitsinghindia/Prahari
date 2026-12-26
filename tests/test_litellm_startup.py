@@ -156,3 +156,27 @@ def test_host_profiles_are_an_explicit_readonly_mount():
     assert mount["target"] == "/root/.aws"
     assert mount["read_only"] is True
     assert mount["bind"]["create_host_path"] is False
+
+
+@pytest.mark.parametrize(
+    ("fast", "deep", "thinking", "expected"),
+    [
+        ("ollama_chat/gemma4:e4b", "ollama_chat/gemma4:e4b", "", {"FAST": True, "DEEP": True}),
+        ("ollama_chat/gemma4:e4b", "openai/gpt-4o", "", {"FAST": True, "DEEP": False}),
+        ("ollama_chat/gemma4:e4b", "ollama_chat/gpt-oss:20b", "off", {"FAST": True, "DEEP": False}),
+        ("ollama_chat/gemma4:e4b", "ollama_chat/gemma4:e4b", "on", {"FAST": False, "DEEP": False}),
+    ],
+)
+def test_only_an_ollama_model_is_told_to_answer_directly(fast, deep, thinking, expected):
+    """Reasoning is charged to the answer's token limit, and used it up on 27 alerts of 30."""
+    tiers = runpy.run_path(str(START))["MODEL_TIERS"]
+    _, env = launch({"PRAHARI_LLM_MODEL_FAST": fast, "PRAHARI_LLM_MODEL_DEEP": deep, "PRAHARI_LLM_THINKING": thinking})
+    for alias, tier in tiers.items():
+        variable = alias.replace("_MODEL_", "_THINK_")
+        assert env.get(variable) == ("False" if expected[tier.rsplit("_", 1)[1]] else None), alias
+
+
+def test_every_alias_reads_its_own_reasoning_switch():
+    for entry in yaml.safe_load(CONFIG.read_text())["model_list"]:
+        params = entry["litellm_params"]
+        assert params["think"] == params["model"].replace("_MODEL_", "_THINK_")

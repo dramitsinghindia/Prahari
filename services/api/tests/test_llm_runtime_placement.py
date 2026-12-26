@@ -10,7 +10,7 @@ Ollama knows and publishes it on `/api/ps`.
 The payloads below are not invented. They were captured from real Ollama
 instances while building this:
 
-* **CPU** -- the pinned `ollama/ollama:0.6.7` image running in a container on
+* **CPU** -- the `ollama/ollama:0.6.7` image running in a container on
   an Apple Silicon host, which reports `size_vram: 0` against a real `size`.
   That is the configuration `make up` produces on a Mac.
 * **GPU** -- the same host's *native* Ollama 0.30.7, which reaches Metal and
@@ -156,6 +156,15 @@ class TestNeverPulledIsNotIdle:
 
 
 class TestItDegradesHonestly:
+    def test_a_split_reported_by_a_host_with_no_gpu_is_not_repeated(self) -> None:
+        """Captured from the pinned 0.40.26 on a four-core cloud host: no card, 41% "in VRAM"."""
+        from app.services.llm_runtime import classify
+
+        report = classify([{"name": "nemotron-3-nano:4b", "size": 3175717271, "size_vram": 1297633771, "runner": "llamacpp"}])
+
+        assert report.placement == "unknown"
+        assert report.vram_bytes is None
+
     def test_a_missing_size_vram_is_unknown_not_cpu(self) -> None:
         """Guards against a future Ollama renaming or dropping the field.
 

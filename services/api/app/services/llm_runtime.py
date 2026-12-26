@@ -10,12 +10,14 @@ call it the outcome.
 
 Ollama already knows, and publishes it. `GET /api/ps` lists each loaded model
 with `size` and `size_vram`, and the ratio between them is the answer.
-Verified against the pinned `ollama/ollama:0.6.7` image: a model loaded in a
+Verified against the `ollama/ollama:0.6.7` image: a model loaded in a
 container on an Apple Silicon host reports `size_vram: 0` against
 `size: 820601088`, correctly CPU, while the same host's *native* Ollama
 reports `size_vram == size` because it reaches Metal. Those are the two
 configurations this feature exists to tell apart, and the field distinguishes
 them.
+
+The pinned 0.40.26 is less reliable about a *split*: see `classify`.
 
 The four states, and why "unknown" is one of them
 -------------------------------------------------
@@ -181,6 +183,19 @@ def classify(models: list[dict[str, Any]], installed: list[str] | None = None) -
             model=name,
             vram_bytes=0,
             total_bytes=total or None,
+        )
+
+    if total and vram < total and model.get("runner") == "llamacpp":
+        # Captured from 0.40.26 on a host with no GPU: 41% "in VRAM". This
+        # runner counts the memory a CPU's matrix unit (AMX) uses as a device's.
+        return RuntimeReport(
+            placement="unknown",
+            detail=(
+                f"Ollama reports part of {name} on a GPU. This version reports the same on some processors "
+                "with no GPU, so it does not settle where the model runs. `nvidia-smi` on the host will."
+            ),
+            base_url=base,
+            model=name,
         )
 
     if total and vram < total:

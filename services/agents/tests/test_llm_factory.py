@@ -208,6 +208,25 @@ def test_thinking_truthy_value_changes_nothing(monkeypatch):
     assert "enable_thinking" not in (llm.extra_body or {})
 
 
+@pytest.mark.parametrize(
+    ("setting", "model", "url", "expected"),
+    [
+        ("", "gemma4:e4b", "http://ollama:11434/v1", "none"),
+        ("off", "gemma4:e4b", "http://192.0.2.4:11434/v1", "none"),
+        ("on", "gemma4:e4b", "http://ollama:11434/v1", None),
+        # It cannot turn reasoning off, and refuses the request.
+        ("", "gpt-oss:20b", "http://ollama:11434/v1", None),
+        # Another server may reject a value it does not know.
+        ("off", "some-model", "http://vllm:8000/v1", None),
+    ],
+)
+def test_reasoning_is_off_by_default_on_ollama_alone(monkeypatch, setting, model, url, expected):
+    monkeypatch.setenv("PRAHARI_LLM_THINKING", setting)
+    with llm_override(api_key="x", base_url=url, model=model):
+        llm = make_chat_model("triage", max_tokens=64)
+    assert (llm.extra_body or {}).get("reasoning_effort") == expected
+
+
 def test_make_chat_model_refuses_an_alias_with_no_gateway(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     with pytest.raises(UnroutableModelError, match="prahari-triage"):

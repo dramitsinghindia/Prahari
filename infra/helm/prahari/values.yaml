@@ -785,8 +785,10 @@ llmGateway:
     model_list:
       - model_name: prahari-triage
         litellm_params:
-          model: ollama/qwen3:4b-instruct-2507-q4_K_M
+          model: ollama_chat/qwen3:4b-instruct-2507-q4_K_M
           api_base: os.environ/OLLAMA_BASE_URL
+          # Answer without reasoning first. Remove for gpt-oss, which refuses it.
+          think: false
     router_settings:
       # An int, not a string. LiteLLM passes router_settings through
       # with no coercion and evaluates `num_retries > 0`, which raises
@@ -803,10 +805,13 @@ ollama:
   enabled: true
   image:
     repository: ollama/ollama
-    tag: 0.6.7
+    tag: 0.40.26
     pullPolicy: IfNotPresent
   model: qwen3:4b-instruct-2507-q4_K_M
-  env: {}
+  env:
+    # Megabytes of earlier prompts to remember. The engine's default is 8192,
+    # which alone would reach the memory limit below.
+    LLAMA_ARG_CACHE_RAM: "256"
   # The first start pulls gigabytes. 90 x 10s is fifteen minutes, which
   # is a slow registry rather than a broken pod; a probe tuned for a
   # stateless service kills it mid-pull, forever.
