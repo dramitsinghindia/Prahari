@@ -400,6 +400,8 @@ services:
     profiles: ["visuals"]
     image: qdrant/qdrant:v1.7.0
     container_name: prahari-demo-qdrant
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
     volumes:
       - qdrant_demo_data:/qdrant/storage
     networks:

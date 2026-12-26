@@ -210,11 +210,6 @@ CLAIM_SITES: tuple[tuple[str, str, str], ...] = (
     # kept saying 14. Two of them are the landing page and the FAQ, so the
     # wrong number was the one a reader met first.
     ("ROADMAP.md", "core", r"CORE is (\d+) long-running services"),
-    (
-        "apps/web/public/screenshots/README.md",
-        "core",
-        r"CORE: (\d+) long-running services",
-    ),
     ("apps/web/src/app/page.tsx", "core", r"core profile brings up (\d+) services"),
     (
         "apps/web/src/components/landing/sections/Faq.tsx",

@@ -6,6 +6,8 @@ Prahari — open-source AI Security Operations Center (AGPL-3.0)
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -60,9 +62,13 @@ class CisaKevClient:
         async with httpx.AsyncClient(timeout=60.0, headers=headers) as client:
             for label, url in sources:
                 try:
-                    resp = await client.get(url, follow_redirects=True)
-                    resp.raise_for_status()
-                    entries = resp.json().get("vulnerabilities", [])
+                    if url.startswith("file://"):
+                        catalogue = json.loads(Path(url.removeprefix("file://")).read_text(encoding="utf-8"))
+                    else:
+                        resp = await client.get(url, follow_redirects=True)
+                        resp.raise_for_status()
+                        catalogue = resp.json()
+                    entries = catalogue.get("vulnerabilities", [])
                 except Exception as exc:
                     logger.warning("CISA KEV source unavailable", source=label, error=str(exc))
                     continue

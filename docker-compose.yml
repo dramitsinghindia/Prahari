@@ -339,6 +339,9 @@ services:
     image: qdrant/qdrant:v1.7.0
     container_name: prahari-qdrant
     restart: unless-stopped
+    environment:
+      # On by default in this image, and sent to telemetry.qdrant.io.
+      QDRANT__TELEMETRY_DISABLED: "true"
     ports:
       - "${PRAHARI_BIND_ADDR:-127.0.0.1}:6333:6333"
     volumes:
@@ -605,6 +608,7 @@ services:
       # nothing and now says so rather than returning an empty result a
       # reader takes for a clean verdict.
       PRAHARI_AIRGAPPED: "${PRAHARI_AIRGAPPED:-false}"
+      PRAHARI_AIRGAP_ALLOWLIST: ${PRAHARI_AIRGAP_ALLOWLIST:-}
       PRAHARI_CAPEV2_BASE_URL: "${PRAHARI_CAPEV2_BASE_URL:-}"
       PRAHARI_CAPEV2_API_TOKEN: "${PRAHARI_CAPEV2_API_TOKEN:-}"
       MALWAREANALYZER_BASE_URL: "${MALWAREANALYZER_BASE_URL:-}"
@@ -686,6 +690,9 @@ services:
     ports:
       - "${PRAHARI_BIND_ADDR:-127.0.0.1}:8081:8080"
       - "${PRAHARI_BIND_ADDR:-127.0.0.1}:9090:9090"
+    volumes:
+      # Empty unless the offline installer filled it.
+      - ./infra/offline-data:/app/offline:ro
     environment:
       # Interpolated, not a literal. `.env.example` tells an operator that
       # setting ENVIRONMENT=production is enough, and for every other service
@@ -740,7 +747,7 @@ services:
       # and only minted tokens work. The same variable must be set on the
       # `connectors` service. See apps/docs/docs/operations/ingest-authentication.md.
       PRAHARI_SERVICE_TOKEN: ${PRAHARI_SERVICE_TOKEN:-}
-      ATTCK_DATA_PATH: /app/data/enterprise-attack.json
+      ATTCK_DATA_PATH: ${PRAHARI_ATTCK_DATA_PATH:-/app/data/enterprise-attack.json}
       # Graph-at-ingest needs Neo4j, which is a `full`-profile service. It is
       # off in CORE and switched on by the `full` overlay. It used to be
       # hardcoded "true" with a hard `depends_on: neo4j`, which is why the
@@ -916,6 +923,9 @@ services:
         condition: service_healthy
     ports:
       - "${PRAHARI_BIND_ADDR:-127.0.0.1}:8001:8084"
+    volumes:
+      # Empty unless the offline installer filled it.
+      - ./infra/offline-data:/app/offline:ro
     environment:
       # `on`: let a model reason before it answers. `off`: never. Unset: off
       # for an Ollama model, the provider's own default for any other.
@@ -969,7 +979,7 @@ services:
       LLM_GATEWAY_URL: http://litellm:4000/v1
       # The bearer that pairs with the URL above — see the api service.
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-sk-prahari-local}
-      ATTCK_DATA_PATH: /app/data/enterprise-attack.json
+      ATTCK_DATA_PATH: ${PRAHARI_ATTCK_DATA_PATH:-/app/data/enterprise-attack.json}
       # Where to post an approval card when triage raises one. Unset means
       # no ChatOps notification; the approval is still durable and visible in
       # the console and the responder app. slack-bot is a `chatops`-profile
@@ -1110,6 +1120,8 @@ services:
         ) &
         exec ollama serve
     environment:
+      # Off: it asks ollama.com for model suggestions every time it starts.
+      OLLAMA_NO_CLOUD: "true"
       PRAHARI_LLM_LOCAL_MODEL: ${PRAHARI_LLM_LOCAL_MODEL:-gemma4:e4b-it-q4_K_M}
       # Keep it loaded. Ollama's default drops it after five idle minutes, and
       # the next alert waits for the disk again. Set 5m to give the memory back.
@@ -1299,6 +1311,8 @@ services:
     # `make doctor` and by the console's model panel rather than discovered on
     # the first triage.
     environment:
+      # Fetches model prices from GitHub at start unless told to use its own copy.
+      LITELLM_LOCAL_MODEL_COST_MAP: "${PRAHARI_AIRGAPPED:-false}"
       # Clients authenticate to the gateway with this key (Prahari sends it as its
       # OPENAI_API_KEY when OPENAI_BASE_URL points here). Override in .env.
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-sk-prahari-local}
@@ -1672,6 +1686,9 @@ services:
     # service picks it up on its next restart.
     ports:
       - "${PRAHARI_BIND_ADDR:-127.0.0.1}:8005:8005"
+    volumes:
+      # Empty unless the offline installer filled it.
+      - ./infra/offline-data:/app/offline:ro
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev_secret}@redis:6379/7
@@ -1698,6 +1715,11 @@ services:
       # anonymous auth shim on an address someone else can reach. It
       # binds 0.0.0.0 inside the container and cannot tell otherwise.
       PRAHARI_PUBLISHED_BIND_ADDRS: ${PRAHARI_CONSOLE_BIND_ADDR:-${PRAHARI_BIND_ADDR:-127.0.0.1}},${PRAHARI_BIND_ADDR:-127.0.0.1}
+      # When true no public feed is contacted. CISA_KEV_URL may name a file://
+      # path instead, which is what the offline installer sets.
+      PRAHARI_AIRGAPPED: "${PRAHARI_AIRGAPPED:-false}"
+      PRAHARI_AIRGAP_ALLOWLIST: ${PRAHARI_AIRGAP_ALLOWLIST:-}
+      CISA_KEV_URL: ${CISA_KEV_URL:-https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json}
       MISP_URL: ${MISP_URL:-}
       MISP_API_KEY: ${MISP_API_KEY:-}
       MISP_VERIFY_SSL: ${MISP_VERIFY_SSL:-true}
@@ -1906,6 +1928,9 @@ services:
         condition: service_healthy
     ports:
       - "${PRAHARI_BIND_ADDR:-127.0.0.1}:8006:8006"
+    volumes:
+      # Empty unless the offline installer filled it.
+      - ./infra/offline-data:/app/offline:ro
     environment:
       # Tracing is quiet by default (issue #1848): the exporter used to point
       # at localhost:4317 — this container itself — so the batch processor
@@ -1926,7 +1951,7 @@ services:
       PRAHARI_APP_DB_PASSWORD: ${PRAHARI_APP_DB_PASSWORD:-prahari_app_dev_secret}
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev_secret}@redis:6379/10
       CORE_API_URL: http://api:8000
-      ATTCK_DATA_PATH: /app/data/enterprise-attack.json
+      ATTCK_DATA_PATH: ${PRAHARI_ATTCK_DATA_PATH:-/app/data/enterprise-attack.json}
       PRAHARI_SERVICE_TOKEN: ${PRAHARI_SERVICE_TOKEN:-}
       PRAHARI_DEV_MODE: ${PRAHARI_DEV_MODE:-0}
       # What this deployment published, so the service can refuse the

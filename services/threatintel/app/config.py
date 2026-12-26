@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from pydantic import AliasChoices, Field
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from typing import Annotated, Any
+
+from pydantic import AliasChoices, Field, field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -120,7 +122,13 @@ class Settings(BaseSettings):
     # PRAHARI_AIRGAPPED=1 in the deploy environment turns the whole stack
     # into zero-egress mode.
     PRAHARI_AIRGAPPED: bool = False
-    PRAHARI_AIRGAP_ALLOWLIST: list[str] = []
+    #: Comma-separated, as everywhere else in the product.
+    PRAHARI_AIRGAP_ALLOWLIST: Annotated[list[str], NoDecode] = []
+
+    @field_validator("PRAHARI_AIRGAP_ALLOWLIST", mode="before")
+    @classmethod
+    def _split_allowlist(cls, value: Any) -> Any:
+        return [host.strip().lower() for host in value.split(",") if host.strip()] if isinstance(value, str) else value
 
 
 settings = Settings()

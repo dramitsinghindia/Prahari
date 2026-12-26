@@ -101,6 +101,9 @@ def _airgap_check_feed_url(feed_name: str, url: str | None) -> bool:
 
     from urllib.parse import urlparse
 
+    if url.startswith("file://"):
+        return True  # a file inside this container, put there by the offline installer
+
     host = urlparse(url).hostname or ""
     allowed = is_host_allowed_for_airgap(host)
     if not allowed:

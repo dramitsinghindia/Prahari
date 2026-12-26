@@ -286,6 +286,9 @@ spec:
               drop: ["ALL"]
           image: "{{ .Values.qdrant.image.repository }}:{{ .Values.qdrant.image.tag }}"
           imagePullPolicy: {{ .Values.qdrant.image.pullPolicy }}
+          env:
+            - name: QDRANT__TELEMETRY_DISABLED
+              value: "true"
           ports:
             - name: http
               containerPort: 6333

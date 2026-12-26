@@ -43,6 +43,7 @@ port changes nothing about how the stack talks to itself.
 from __future__ import annotations
 
 import argparse
+import errno
 import pathlib
 import re
 import socket
@@ -139,10 +140,12 @@ def _listening(port: int) -> bool:
         try:
             with socket.socket(family, socket.SOCK_STREAM) as probe:
                 probe.bind((addr, port))
-        except OSError:
+        except OSError as exc:
+            # A host with IPv6 switched off has no ::1 to bind. That is not a held
+            # port, and reading it as one reported every port on the host as taken.
+            if exc.errno in (errno.EADDRNOTAVAIL, errno.EAFNOSUPPORT):
+                continue
             return True
-        except Exception:  # noqa: BLE001 — no IPv6 on this host, say
-            continue
     return False
 
 

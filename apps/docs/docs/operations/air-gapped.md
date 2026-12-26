@@ -13,6 +13,10 @@ LiteLLM, or vLLM).
 
 ---
 
+Installing on a site with no internet at all? Follow
+[Install without internet](offline-install.md). This page covers keeping the AI local
+on a computer that is connected, and how the restriction is enforced.
+
 ## Quick start (Ollama + Docker Compose)
 
 The easiest path is the pre-built air-gap overlay shipped in the repository:

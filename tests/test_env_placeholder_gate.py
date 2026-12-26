@@ -130,6 +130,7 @@ DELIBERATE_DEFAULTS: dict[str, str] = {
     "SPLUNK_SCHEME": "a URL scheme",
     "SPLUNK_VERIFY_SSL": "a boolean, and the secure default",
     "OPENCTI_VERIFY_SSL": "a boolean, and the secure default",
+    "MISP_VERIFY_SSL": "a boolean, and the secure default",
     "OPENCTI_POLL_INTERVAL": "a duration in seconds, matching the other feed poll intervals",
     "INTEL_CRAWL_ENABLED": (
         "a boolean, and off is the correct value to ship: the crawler reaches hosts "

@@ -248,8 +248,15 @@ def check_triage(api: str, token: str, alert_id: str | None, wait_minutes: int) 
     summary = " ".join(str(alert["ai_summary"]).split()).encode("ascii", "replace").decode()
     print(f"    verdict={alert.get('disposition')} score={alert.get('ai_score')} status={alert.get('status')}")
     print(f"    summary: {summary[:400]}")
-    _, log, _ = compose("logs", "--no-color", "--since", f"{wait_minutes + 10}m", "agents")
-    tier = triage_tier(log, alert_id)
+    # The worker writes the line that names the tier after the investigation the
+    # verdict starts, which is minutes later on a slow host.
+    asked = time.time()
+    while True:
+        _, log, _ = compose("logs", "--no-color", "--since", f"{wait_minutes + 10}m", "agents")
+        tier = triage_tier(log, alert_id)
+        if tier or time.time() - asked > 300:
+            break
+        time.sleep(10)
     detail = f"tier={tier or 'not found in the agents log'}"
     if tier in ("cached", "memory"):
         detail += "; an earlier decision was reused, so this run says nothing about the model"

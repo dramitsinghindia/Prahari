@@ -70,6 +70,9 @@ RUN python /tmp/embedding.py /opt/models/granite-embedding-small-english-r2 && r
 
 COPY app ./app
 
+# ONNX Runtime, which computes the embeddings, otherwise reports usage to Microsoft.
+ENV ORT_DISABLE_TELEMETRY=1
+
 EXPOSE 8005
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8005"]

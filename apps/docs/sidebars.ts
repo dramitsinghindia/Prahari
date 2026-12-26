@@ -246,6 +246,7 @@ const sidebars: SidebarsConfig = {
         "operations/ingest-authentication",
         "operations/ip-classification",
         "operations/airgap",
+        "operations/offline-install",
         "operations/air-gapped",
         "operations/sandbox-providers",
         "operations/mailbox-remediation",

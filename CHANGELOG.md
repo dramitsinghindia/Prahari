@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Install without internet.** `scripts/build_offline_kit.py` packs every image,
+  the AI model and the reference data into one folder with an installer for Linux
+  and Windows. The same installer upgrades, after backing up the database.
+- **CISA's vulnerability list from a file.** `CISA_KEV_URL` accepts a `file://`
+  path.
+
+### Fixed
+
+- **Nothing in the stack calls home.** The vector database reported usage to its
+  maker and the embedding library to Microsoft; the model server asked for model
+  suggestions. All three are off. With `PRAHARI_AIRGAPPED=true` the AI gateway
+  no longer fetches model prices either.
+- **`PRAHARI_AIRGAPPED` and `PRAHARI_AIRGAP_ALLOWLIST` reach every service that
+  reads them** under Docker Compose. Threat intelligence kept polling public feeds.
+- **`make up` works with IPv6 switched off.** Every port was reported as taken.
+- **`make env` works where Git is not installed.**
+
 ## [25.1.0] - 2026-12-26
 
 ### Added

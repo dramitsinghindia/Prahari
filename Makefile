@@ -82,7 +82,7 @@ console_url = $(if $(strip $(CONSOLE_URL)),$(strip $(CONSOLE_URL)),http://localh
 .PHONY: help install env up up-dev up-full up-gpu up-host-llm _gpu_preflight _llm_note pull down restart status doctor smoke _anonymous_write_is_refused demo logs clean \
         bootstrap ingest-token api-token check test test-unit test-integration test-e2e stats papers \
         papers-install demo-script replay-eval replay-eval-verify \
-        upgrade llm-reload _schema_guard _wait_postgres _upgrade_backup _migrate
+        upgrade offline-kit llm-reload _schema_guard _wait_postgres _upgrade_backup _migrate
 
 help:
 	@echo ""
@@ -110,6 +110,7 @@ help:
 	@echo "    make llm-reload     Recreate the LLM gateway after changing its environment or config"
 	@echo "    make down           Stop the stack, keep the data"
 	@echo "    make clean          Stop the stack and delete all volumes"
+	@echo "    make offline-kit    Pack this release to install on a computer without internet"
 	@echo "    make demo           Load clearly-labelled synthetic data"
 	@echo ""
 	@echo "  Developing"
@@ -496,6 +497,11 @@ upgrade:
 	@echo "  Upgrade complete. Console: $(console_url)"
 	@echo "  The pre-upgrade dump is under ./backups/ — keep it until you have"
 	@echo "  confirmed the new release behaves."
+
+# One folder that installs this release on a computer without internet.
+# ARGS passes options through: make offline-kit ARGS="--output /mnt/usb --no-model"
+offline-kit:
+	@$(PYTHON) scripts/build_offline_kit.py $(ARGS)
 
 # Compose detects changes to service configuration and environment, but not
 # to the contents of a bind-mounted file. LiteLLM reads its config at startup,

@@ -100,14 +100,17 @@ def repo_root(start: Path | None = None) -> Path:
         return Path(override).resolve()
 
     here = Path(__file__).resolve().parent
-    out = subprocess.run(  # noqa: S603 - fixed argv, no shell
-        ["git", "rev-parse", "--show-toplevel"],
-        capture_output=True,
-        text=True,
-        check=False,
-        cwd=start or here,
-    )
-    if out.returncode == 0 and out.stdout.strip():
+    try:
+        out = subprocess.run(  # noqa: S603 - fixed argv, no shell
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            check=False,
+            cwd=start or here,
+        )
+    except FileNotFoundError:  # git is not installed, which is a computer with only a tarball
+        out = None
+    if out and out.returncode == 0 and out.stdout.strip():
         return Path(out.stdout.strip()).resolve()
 
     fallback = here.parent
