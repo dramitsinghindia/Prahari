@@ -7,13 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [25.0.0] - 2026-12-26
+
+### BREAKING
+
+- **The default AI model needs more memory and disk.** `make up` wants 12 GB of
+  Docker memory (was 8) and 25 GB of disk (was 20), `make up-full` 16 GB (was
+  12). On a smaller host add
+  `PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M` to `.env` before
+  upgrading, and nothing else changes.
+- **An existing `.env` keeps the old 60-second AI time limit.** Change it to
+  `PRAHARI_LITELLM_REQUEST_TIMEOUT=300`, or alerts that arrive together may get
+  no AI verdict.
+
 ### Changed
 
 - **The bundled AI model is Google's Gemma 4** (`gemma4:e4b-it-q4_K_M`). On our
-  72-alert benchmark it caught 34 of 36 attacks, where Qwen3 on the same engine caught 27. It needs 12 GB of Docker memory
-  for `make up` and 16 GB for `make up-full`, and downloads 6.6 GB. **To keep
-  Qwen3 and the old 8 GB and 12 GB**, add
-  `PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M` to `.env` before upgrading.
+  72-alert benchmark it caught 34 of 36 attacks, where Qwen3 on the same engine
+  caught 27. Every model measured is on the benchmark page.
 - **One setting chooses the local model.** `PRAHARI_LLM_LOCAL_MODEL` now moves
   the gateway too. It used to change only the download, so triage kept asking
   for a model that was not there unless two more variables were set.
@@ -38,8 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **AI triage works on a slow disk and in a burst.** The gateway gave up after 60
   seconds and Ollama then discarded the model it was still loading, so on some
   hosts it never finished. The model is now loaded at startup and stays loaded,
-  and the limit is 300 seconds. **An `.env` from an earlier install still says
-  `PRAHARI_LITELLM_REQUEST_TIMEOUT=60`**; change it to 300.
+  and the limit is 300 seconds.
 - **An attack with no vendor risk score is investigated.** The empty score
   crashed the investigation that follows a "true positive" verdict, so the alert
   was flagged and never looked into.
