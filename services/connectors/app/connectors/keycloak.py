@@ -186,14 +186,15 @@ class KeycloakConnector(BaseConnector):
         when = raw.get("row_time")
         if not when and raw.get("time"):
             when = datetime.fromtimestamp(int(raw["time"]) / 1000, UTC).isoformat()
-        event.update(
-            source=self.connector_id,
-            category=self.connector_category,
-            external_id=raw.get("id") or raw.get("row_id"),
-            timestamp=when,
-            realm=raw.get("realmId"),
-            raw_event=raw,
-        )
+        event = {
+            "source": self.connector_id,
+            "category": self.connector_category,
+            "external_id": raw.get("id") or raw.get("row_id"),
+            "timestamp": when,
+            "realm": raw.get("realmId"),
+            **event,
+            "raw_event": raw,
+        }
         return {key: value for key, value in event.items() if value not in (None, "")}
 
     @staticmethod
