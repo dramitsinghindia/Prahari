@@ -58,6 +58,7 @@ static_checks() {
   run "connector count" "$py" scripts/generate_connector_count.py --check &
   run "llms.txt" "$py" scripts/generate_llms_txt.py --check &
   run "marketplace index" "$py" scripts/build_marketplace.py --check &
+  run "package versions" "$py" scripts/sync_package_versions.py --check &
   local gate
   for gate in check_claim_gate_matrix check_competitor_names check_repo_self_links \
     check_module_reachability check_tenant_query_predicates check_workflow_concurrency \

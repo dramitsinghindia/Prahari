@@ -9,7 +9,7 @@ from .registry import PluginRegistry
 from .client import PrahariClient, PrahariClientError
 from .loader import load_manifest, load_plugin_from_directory, PluginLoadError
 
-__version__ = "0.1.0"
+__version__ = "25.2.0"
 
 __all__ = [
     # Core

@@ -1001,9 +1001,16 @@ jobs:
           echo "$(wc -l < "$LISTING") entries; first 20:"
           head -20 "$LISTING"
 
-      # Republishing an unchanged version is a hard error on npm, and package
-      # versions move independently of the monorepo tag, so most releases will
-      # legitimately have nothing to push for some packages.
+      # `package-assets` puts it on the release page.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: package.npm.${{ strategy.job-index }}
+          path: ${{ steps.pack.outputs.tarball }}
+          if-no-files-found: error
+          retention-days: 7
+
+      # Republishing a version is a hard error on npm, and a re-run of a failed
+      # release meets the ones its first attempt uploaded.
       #
       # `npm view … >/dev/null 2>&1` treated *every* failure as "not
       # published" and threw the reason away with it, so a registry outage, a
@@ -1122,8 +1129,16 @@ jobs:
           python -m twine check dist/*
           ls -la dist/
 
-      # `skip-existing` because package versions move independently of the
-      # monorepo tag, so a release often has nothing new for a given package.
+      # `package-assets` puts them on the release page.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: package.pypi.${{ strategy.job-index }}
+          path: ${{ matrix.dir }}/dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+      # `skip-existing` because a re-run of a failed release meets the versions
+      # its first attempt uploaded.
       - name: Publish to PyPI
         if: needs.package-credentials.outputs.pypi == 'armed'
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
@@ -1141,6 +1156,45 @@ jobs:
           else
             echo "::warning title=PyPI::${PKG} was built and twine-checked, and NOT uploaded — PRAHARI_PYPI_TRUSTED_PUBLISHING is not set, so the upload step did not run. PyPI still has no ${PKG}. See docs/operations/publishing.md."
           fi
+
+  # ── Put every package on the release page ──────────────────────────────────
+  #
+  # PyPI and npm each need an account only the owner can open. The release page
+  # needs nothing, so each release carries its packages whether or not those
+  # exist: `pip install` and `npm install` both take the file's address.
+  package-assets:
+    name: Packages — attach to the release
+    runs-on: ubuntu-latest
+    needs: [release, npm-publish, pypi-publish]
+    # All of them or none: a release page missing one package looks complete.
+    if: needs.release.result == 'success' && needs.npm-publish.result == 'success' && needs.pypi-publish.result == 'success'
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: package.*
+          path: packages
+          merge-multiple: true
+      - name: Attach them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          cd packages
+          # Every file must carry this release's number, or the page would offer
+          # one version under another's name.
+          for file in *; do
+            case "$file" in
+              *"-${TAG#v}"[.-]*) ;;
+              *) echo "::error::$file is not version ${TAG#v}"; exit 1 ;;
+            esac
+          done
+          sha256sum -- * > packages-checksums.txt
+          cat packages-checksums.txt
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber -- *
 
   # ── Ask the registries what this release actually published ────────────
   #

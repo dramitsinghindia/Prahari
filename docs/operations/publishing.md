@@ -90,9 +90,21 @@ PyPI:
 | `prahari-plugin-sdk` | `packages/plugin-sdk-py` |
 | `prahari-detections` | `packages/prahari-detections` |
 
-Package versions move independently of the monorepo `VERSION`. A release that
-does not change a package's version simply skips it — npm rejects a duplicate
-version outright, and the PyPI step passes `skip-existing`.
+Every package has the number in `VERSION`. When you change that file, run
+`python3 scripts/sync_package_versions.py`; `make check` fails until you do. A
+registry accepts each version once, so a package whose number did not move could
+not be updated.
+
+## On the release page
+
+Each release also carries every package as a file, with
+`packages-checksums.txt`. That needs no account, so it works before any of the
+setup below. Both installers take the file's address:
+
+```bash
+pip install https://github.com/dramitsinghindia/Prahari/releases/download/vX.Y.Z/prahari_cli-X.Y.Z-py3-none-any.whl
+npm install https://github.com/dramitsinghindia/Prahari/releases/download/vX.Y.Z/prahari-mcp-X.Y.Z.tgz
+```
 
 ## Name availability
 
@@ -205,8 +217,9 @@ alias is a repository-settings action, not an engineering one:
 ## Cutting a release
 
 The existing tag-driven flow is unchanged — see the release section of
-`CONTRIBUTING.md`. Bump the package versions you intend to publish in the same
-commit as the `CHANGELOG.md` promotion, then tag:
+`CONTRIBUTING.md`. Change `VERSION` and run
+`python3 scripts/sync_package_versions.py` in the same commit as the
+`CHANGELOG.md` promotion, then tag:
 
 ```bash
 git tag vX.Y.Z && git push --tags

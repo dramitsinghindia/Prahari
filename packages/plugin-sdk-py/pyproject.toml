@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "prahari-plugin-sdk"
-version = "0.1.0"
+version = "25.2.0"
 description = "Prahari Plugin SDK for Python — build custom enrichers, connectors, and response actions"
 readme = "README.md"
 license = { text = "AGPL-3.0-only" }

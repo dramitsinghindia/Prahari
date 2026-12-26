@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "prahari-detections"
-version = "0.1.0"
+version = "25.2.0"
 description = "Prahari Python detection framework — write detections as def rule(event), unit-tested against inline fixtures"
 readme = "README.md"
 license = { text = "AGPL-3.0-only" }

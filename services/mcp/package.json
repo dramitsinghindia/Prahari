@@ -1,6 +1,6 @@
 {
   "name": "@prahari/mcp",
-  "version": "0.1.0",
+  "version": "25.2.0",
   "description": "MCP server that exposes Prahari (alerts, cases, agent investigations, the decision ledger) to Claude Desktop, Cursor, Cody, Continue, and any MCP-aware agent.",
   "mcpName": "io.github.dramitsinghindia/prahari",
   "keywords": [

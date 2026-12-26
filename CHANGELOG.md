@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Every release carries its Python and npm packages.** The three npm and five
+  Python packages are built, given the release's number and attached to the
+  release page, where `pip` and `npm` can install them. Uploading to PyPI and npm
+  starts once those accounts are set up.
+
+### Changed
+
+- **The packages have the release's version.** Their own numbers never moved, so
+  a registry would have refused every release after the first.
+
 ## [25.2.0] - 2026-12-26
 
 ### Added
