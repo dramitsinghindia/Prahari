@@ -246,7 +246,7 @@ flowchart LR
         agt["services/agents<br/>Python · :8084"]
         web["apps/web<br/>Next.js · :3000"]
         llm["litellm<br/>LLM gateway · :4000"]
-        oll["ollama<br/>qwen3:4b · :11434"]
+        oll["ollama<br/>gemma4:e4b · :11434"]
         ti["services/threatintel<br/>Python · :8005"]
         qd[("Qdrant<br/>IOC + actor vectors")]
         conn["services/connectors<br/>Python · :8003"]
@@ -483,9 +483,9 @@ One architecture, three profiles of it — not three architectures.
 
 | Profile | Command | Services | RAM | What you get |
 |---|---|---|---|---|
-| **core** | `make up` | 16 | ~8 GB | Ingest → detect → correlate → alert → triage → console, plus the LLM gateway, the local model behind it, the CISA KEV threat feed with its vector store, and the connector and response services the agent's vendor tools reach. |
-| **full** | `make up-full` | 22 | ~12 GB | Core plus event lake, entity graph, full-text search, enrichment, scheduled connectors. |
-| **demo** | `make up && make demo` | 16 | ~8 GB | Core plus clearly-labelled synthetic data. |
+| **core** | `make up` | 16 | ~12 GB | Ingest → detect → correlate → alert → triage → console, plus the LLM gateway, the local model behind it, the CISA KEV threat feed with its vector store, and the connector and response services the agent's vendor tools reach. |
+| **full** | `make up-full` | 22 | ~16 GB | Core plus event lake, entity graph, full-text search, enrichment, scheduled connectors. |
+| **demo** | `make up && make demo` | 16 | ~12 GB | Core plus clearly-labelled synthetic data. |
 
 `full` is 22 services, not the 30 published here previously: 30 is `full` plus
 the `monitoring`, `chatops`, `extras` and `osquery` profiles, which
@@ -509,7 +509,8 @@ services moved into CORE to make that last clause true:
 * **`litellm`** — the gateway. Every `prahari-<role>` alias resolves here and
   nowhere else, so a CORE deployment *with* a provider key could not use it.
 * **`ollama` (+ a one-shot `ollama-pull`)** — the model behind the gateway,
-  pinned at `qwen3:4b-instruct-2507-q4_K_M` (~2.5 GB, CPU-only). Promoted from the
+  `gemma4:e4b-it-q4_K_M` (6.6 GB, CPU-only) unless
+  `PRAHARI_LLM_LOCAL_MODEL` names another. Promoted from the
   air-gapped overlay, where this pairing was already proven end to end. Without
   it the gateway in CORE could route a key nobody had.
 * **`threatintel` + `qdrant`** — the CISA Known Exploited Vulnerabilities feed,

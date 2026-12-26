@@ -83,7 +83,7 @@ volumes:
   qdrant_data:
   neo4j_data:
   neo4j_logs:
-  # ~2.5 GB of model weights. Named so `make down` keeps them and only
+  # The model weights: 6.6 GB for Gemma 4, 2.5 GB for Qwen3. Named so `make down` keeps them and only
   # `make clean` re-downloads.
   ollama_data:
   # Plugin state lived in the API container's *writable layer*, so every
@@ -1084,13 +1084,10 @@ services:
     # pairing has been proven end to end. The model is pinned rather than
     # floating on `latest` for the same reason every other image here is.
     #
-    # Measured: 6.92 GB image — by some distance the largest thing in CORE —
-    # 2.02 GB of weights in the volume, and 9.6 MiB resident when idle.
-    #
-    # Quoting the idle figure alone would be the misleading half of the truth:
-    # the model is mapped in on first inference and the container measured
-    # 2.96 GiB while serving. That is what moved the README's memory figure to
-    # 8 GB, not the idle number.
+    # By some distance the largest thing in CORE, and small when idle: the
+    # model is mapped in on first inference. It then takes 7.7 GB for the
+    # default Gemma 4 and about 3.8 GB for Qwen3, which is what sets the
+    # README's memory figures.
     image: ollama/ollama:0.40.26
     container_name: prahari-ollama
     environment:
@@ -1215,7 +1212,7 @@ services:
         exit 0
     environment:
       OLLAMA_HOST: http://ollama:11434
-      PRAHARI_LLM_LOCAL_MODEL: ${PRAHARI_LLM_LOCAL_MODEL:-qwen3:4b-instruct-2507-q4_K_M}
+      PRAHARI_LLM_LOCAL_MODEL: ${PRAHARI_LLM_LOCAL_MODEL:-gemma4:e4b-it-q4_K_M}
     networks:
       - prahari
     restart: "no"
@@ -1287,12 +1284,13 @@ services:
       # local→hosted upgrade is three variables in .env rather than an edit to a
       # mounted config file.
       #
-      # The defaults are the bundled local model, which is what makes AI triage
+      # The defaults follow PRAHARI_LLM_LOCAL_MODEL, the model `ollama-pull`
+      # fetches, so choosing another local model is that one variable. They are which is what makes AI triage
       # work in a default `make up` with no account and no key. Set
       # OPENAI_API_KEY plus these two to openai/gpt-4o-mini and openai/gpt-4o —
       # and clear PRAHARI_LLM_API_BASE — to route to a hosted provider instead.
-      PRAHARI_LLM_MODEL_FAST: ${PRAHARI_LLM_MODEL_FAST:-ollama_chat/qwen3:4b-instruct-2507-q4_K_M}
-      PRAHARI_LLM_MODEL_DEEP: ${PRAHARI_LLM_MODEL_DEEP:-ollama_chat/qwen3:4b-instruct-2507-q4_K_M}
+      PRAHARI_LLM_MODEL_FAST: ${PRAHARI_LLM_MODEL_FAST:-ollama_chat/${PRAHARI_LLM_LOCAL_MODEL:-gemma4:e4b-it-q4_K_M}}
+      PRAHARI_LLM_MODEL_DEEP: ${PRAHARI_LLM_MODEL_DEEP:-ollama_chat/${PRAHARI_LLM_LOCAL_MODEL:-gemma4:e4b-it-q4_K_M}}
       PRAHARI_LLM_MODEL_TRIAGE: ${PRAHARI_LLM_MODEL_TRIAGE:-}
       PRAHARI_LLM_MODEL_RECON: ${PRAHARI_LLM_MODEL_RECON:-}
       PRAHARI_LLM_MODEL_INVESTIGATION: ${PRAHARI_LLM_MODEL_INVESTIGATION:-}

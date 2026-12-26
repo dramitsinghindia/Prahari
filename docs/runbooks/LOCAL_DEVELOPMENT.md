@@ -17,9 +17,9 @@ This runbook walks you from a freshly cloned repository to a running Prahari sta
 | Poetry | 1.8 | Python service dependency management |
 | `gh` CLI | 2.40+ | Optional, used by some helper scripts |
 
-Memory budget: the CORE profile (`make up`) needs **8 GB memory and 20 GB free
+Memory budget: the CORE profile (`make up`) needs **12 GB memory and 25 GB free
 disk in the Docker VM**; the `full` profile (`make up-full`) needs roughly
-12 GB. The per-profile service counts and memory figures are published in the
+16 GB. The per-profile service counts and memory figures are published in the
 deployment-profile table in [`README.md`](../../README.md), which
 `scripts/check_profile_service_counts.py` gates against the compose files —
 read them there rather than restating them here. If you only need a subset,

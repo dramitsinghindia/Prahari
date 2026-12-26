@@ -70,11 +70,15 @@ connector / ingest API
 
 | Profile | Services | Memory | Disk | What you get |
 |---|---|---|---|---|
-| **CORE** (`make up`) | 16 | 8 GB | 20 GB | The whole pipeline, AI triage with a local model, real threat intel. No credentials of any kind |
-| **full** (`make up-full`) | 22 | 12 GB | 40 GB | CORE plus ClickHouse, Neo4j, Qdrant, UEBA — hunting, the entity graph, behavioural analytics |
+| **CORE** (`make up`) | 16 | 12 GB | 25 GB | The whole pipeline, AI triage with a local model, real threat intel. No credentials of any kind |
+| **full** (`make up-full`) | 22 | 16 GB | 45 GB | CORE plus ClickHouse, Neo4j, Qdrant, UEBA — hunting, the entity graph, behavioural analytics |
 
 CORE is not a demo. It runs the real pipeline and a real local model; what it
 leaves out is the stores that only matter once you have volume.
+
+The memory figures are for the default model, Google's Gemma 4. On a small
+host, `PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M` in `.env` brings
+CORE down to 8 GB and full to 12 GB.
 
 ### Where the model runs
 
@@ -111,7 +115,7 @@ reserved. A natively-installed Ollama *does* use Metal:
 ```bash
 brew install ollama
 OLLAMA_HOST=0.0.0.0 ollama serve          # in its own terminal
-ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama pull gemma4:e4b-it-q4_K_M
 make up-host-llm
 ```
 
@@ -161,8 +165,8 @@ For evaluating, developing, or running a small deployment on a laptop.
 | Requirement | Minimum | Why |
 |---|---|---|
 | Docker | 24+ with Compose v2 | The whole stack is containers |
-| Memory allocated to Docker | 8 GB for CORE, 12 GB for full | Below this, services restart-loop |
-| Disk free in the Docker VM | 20 GB | Kafka corrupts its log directory when it runs out, and its healthcheck still passes |
+| Memory allocated to Docker | 12 GB for CORE, 16 GB for full; 4 GB less with Qwen3 | Below this, services restart-loop |
+| Disk free in the Docker VM | 25 GB | Kafka corrupts its log directory when it runs out, and its healthcheck still passes |
 | `make`, `git`, `curl` | any | Driving the stack |
 
 On macOS the Docker VM has its own disk allocation, separate from your
@@ -267,7 +271,7 @@ For a deployment a team will use.
 
 | Deployment | vCPU | RAM | Disk | Notes |
 |---|---|---|---|---|
-| CORE, evaluation | 4 | 8 GB | 50 GB | Fine for a few connectors |
+| CORE, evaluation | 4 | 16 GB | 50 GB | Fine for a few connectors |
 | full, small team | 8 | 16 GB | 200 GB | ClickHouse grows with retention |
 | full, production | 16 | 32 GB | 500 GB+ | Size the lake from your event rate × retention |
 

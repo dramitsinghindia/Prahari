@@ -116,7 +116,13 @@ Corpus: **72 items** in **36 twin pairs** (`verdict_corpus_v1`, digest `sha256:1
 
 | Model | Mode | Balanced accuracy | MCC | Malicious recall | Abstention | Hallucination rate | Calls placed | Attribution |
 |---|---|---|---|---|---|---|---|---|
-| `qwen3:4b-instruct-2507-q4_K_M` | live | 0.660 | 0.663 | 0.861 / 36 | 0.000 | 0.000 | 72 | self_reported |
+| `gemma4:e4b-it-q4_K_M` | live | 0.653 | 0.681 | 0.944 / 36 | 0.000 | 0.000 | 72 | self_reported |
+| `qwen3:4b-instruct-2507-q4_K_M` | live | 0.576 | 0.527 | 0.750 / 36 | 0.000 | – | 72 | self_reported |
+| `gemma4:e4b-it-q4_K_M (reasoning on)` | live | 0.688 | 0.739 | 0.972 / 36 | 0.000 | 0.000 | 72 | self_reported |
+| `gemma4:e2b` | live | 0.562 | 0.517 | 0.806 / 36 | 0.000 | 0.000 | 74 | self_reported |
+| `nemotron-3-nano:4b (reasoning on)` | live | 0.450 | 0.460 | 0.778 / 36 | 0.097 | 0.000 | 64 | self_reported |
+| `granite4.2:3b` | live | 0.485 | 0.410 | 0.472 / 36 | 0.000 | 0.000 | 78 | self_reported |
+| `qwen3:4b-instruct-2507-q4_K_M (first run, 2026-12-24)` | live | 0.660 | 0.663 | 0.861 / 36 | 0.000 | 0.000 | 72 | self_reported |
 | `llama3.2:3b-instruct-q4_K_M (production shape, before the evidence fix)` | live | 0.312 | 0.047 | 0.028 / 36 | 0.000 | – | 82 | self_reported |
 | `llama3.2:3b-instruct-q4_K_M` | live | 0.285 | 0.047 | 0.250 / 36 | 0.000 | 0.000 | 72 | unverified (recorded before per-decision attribution existed) |
 | `llama3.1:8b-instruct-q4_K_M` | live | 0.357 | 0.209 | 0.583 / 36 | 0.000 | 0.000 | 72 | unverified (recorded before per-decision attribution existed) |
@@ -128,7 +134,7 @@ Corpus: **72 items** in **36 twin pairs** (`verdict_corpus_v1`, digest `sha256:1
 
 Malicious recall prints the count behind it: a rate over 36 cases is a different claim from the same rate over four, and the figure alone cannot say which. Every measured row placed the model calls shown in the last column; a row that placed none is refused rather than published, because triage answers from a deterministic scorer when a provider fails and the resulting scorecard looks entirely normal.
 
-**Shipped default: `qwen3:4b-instruct-2507-q4_K_M`.** It leads every measured row on balanced accuracy (0.660 against a previous best of 0.357 and a 0.250 constant-answer floor), MCC (0.663), malicious recall (0.861), malicious precision (0.969) and calibration (ECE 0.186). It is Apache-2.0, about 2.5 GB on disk, and loads in 3.6 GB with one request slot, where the model it replaces took 3.5 GB with Ollama's automatic slots. Two cautions outrank the ranking. It still dismissed 5 of 36 attacks at high confidence, so nothing here supports autonomous closure. And the corpus is 72 hand-authored alerts: it says the model can weigh evidence it is shown, not how it will do on your queue.
+**Shipped default: `gemma4:e4b-it-q4_K_M`.** It leads the shipped alternative, Qwen3, on every measure taken on the same engine: malicious recall (0.944 against 0.750), malicious precision (1.000), balanced accuracy (0.653 against 0.576), MCC (0.681 against 0.527) and calibration (ECE 0.174 against 0.313). It is Apache-2.0. It costs more memory, 7.7 GB against 3.8 GB, which is why Qwen3 stays one setting away. Letting it reason first scores a little higher and takes 142 seconds an alert on four CPU cores instead of 24, so that is off by default. Three cautions outrank the ranking. It still dismissed 2 of 36 attacks at high confidence, one of them critical, so nothing here supports autonomous closure. The models were compared on this corpus, so the winner's score is slightly flattered by having been picked with it. And the corpus is 72 hand-authored alerts: it says the model can weigh evidence it is shown, not how it will do on your queue.
 
 <!-- END:verdict-quality -->
 
@@ -141,12 +147,12 @@ scores 0.500 plain accuracy**.
 **The biggest defect was not the model.** `services/ingest` stores a vendor's
 payload as a JSON string in one field, and the prompt builder skipped that field
 by name. In production the model was shown a title, a severity and 26 of the 640
-evidence fields in this corpus. The second row measures that: **1 of 36 attacks
-caught**. The five older rows missed it, because the harness handed the evidence
+evidence fields in this corpus. The first `llama3.2:3b` row measures that: **1 of
+36 attacks caught**. The five older rows missed it, because the harness handed the evidence
 over in a shape production never sees. It now uses the ingest shape, and
 `services/agents/tests/test_prompt_evidence.py` holds it to a captured event.
 
-**Three things changed between the first two rows**, and they were not separated
+**Three things changed between that row and the first Qwen3 run**, and they were not separated
 on this corpus: the evidence reaches the prompt, the prompt asks for plain words
 (`malicious`, `authorized`, `routine`, `misfire`, `unclear`) instead of the
 disposition names, and the model is a different one. On the 40-item practice set
@@ -154,23 +160,24 @@ the evidence and wording alone took the old 3B from 2 of 20 attacks caught to
 between 6 and 9. The model did the rest.
 
 **The practice set is not a result.** `verdict_dev_v1.json` is what the prompt was
-tuned on, so no score on it is published as accuracy. This corpus was not looked
-at while tuning and was run once on the final prompt.
+tuned on, so no score on it is published as accuracy. This corpus was never used
+to tune the prompt. It was used to choose between models, which flatters the
+winner a little.
 
-**Size is the wrong unit.** The 4B leads an 8B and two 7Bs, though those were
-measured on the older prompt and have not been run on this one.
+**Small gaps are noise.** With 36 attacks, one or two either way means nothing. The
+engine matters as much: Qwen3 caught 31 on one and 27 on another.
 
-**Where it still fails.** It confuses the three harmless dispositions: it never
+**Where it still fails.** Gemma 4 confuses the three harmless dispositions: it never
 used `false_positive` correctly in 8 tries, which matters for rule-tuning metrics.
-All five missed attacks were excused as normal administration, each at 0.95
-confidence.
+Both missed attacks were excused as harmless, one of them a critical Kubernetes
+alert at 0.95 confidence.
 
-**Nothing here supports autonomous closure.** Of the 40 alerts it would have
-closed, 5 were attacks. Automatic closure stays off unless a tenant writes a
+**Nothing here supports autonomous closure.** Of the 38 alerts it would have
+closed, 2 were attacks. Automatic closure stays off unless a tenant writes a
 policy for it, and this measurement is a reason not to.
 
-**Latency is excluded from the comparison and is published per row anyway.**
-The 3B ran CPU-bound inside the stack container and the four 7–8B rows ran
+**Latency is excluded from the comparison and is recorded per row anyway.**
+Among the older rows, the 3B ran CPU-bound inside the stack container and the four 7–8B rows ran
 GPU-accelerated on the host, so the figures measure different machines.
 Dropping the column would have hidden that asymmetry instead of naming it.
 

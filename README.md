@@ -91,20 +91,23 @@ eleven steps, five diagrams, every box linking to the code — and [mirrors to t
 
 | Profile | Command | Services | RAM | What you get |
 |---|---|---|---|---|
-| **core** | `make up` | 16 | ~8 GB | The full alerting pipeline: ingest → detect → correlate → alert → triage → console, plus the LLM gateway, a local model, the CISA KEV threat feed, and the connector and response services the agent's vendor tools reach |
-| **full** | `make up-full` | 22 | ~12 GB | Core plus event lake, entity graph, full-text search, enrichment |
-| **demo** | `make up && make demo` | 16 | ~8 GB | Core plus labelled synthetic data |
+| **core** | `make up` | 16 | ~12 GB | The full alerting pipeline: ingest → detect → correlate → alert → triage → console, plus the LLM gateway, a local model, the CISA KEV threat feed, and the connector and response services the agent's vendor tools reach |
+| **full** | `make up-full` | 22 | ~16 GB | Core plus event lake, entity graph, full-text search, enrichment |
+| **demo** | `make up && make demo` | 16 | ~12 GB | Core plus labelled synthetic data |
 
 CORE is the smallest deployment that takes a real event and produces a real alert, and **it needs no credentials to do either.**
 
-**The model ships with the gateway.** Ollama runs a pinned ~2.5 GB `qwen3:4b-instruct-2507-q4_K_M`
-sized for CPU-only inference, so `make up` produces real triage verdicts with real token counts in the Investigation Ledger —
-not a stub. On a 72-alert synthetic benchmark it caught 31 of 36 attacks and raised 1 false alarm in 36 harmless alerts
-([measurement and limits](apps/docs/docs/benchmark.md)). It dismissed the other 5, so keep a human on every closure. A
-verdict takes about 35 seconds on 4 CPU cores, and the rail labels which path answered. Run it faster with
+**The model ships with the gateway.** Ollama runs a pinned Google Gemma 4 (`gemma4:e4b-it-q4_K_M`, 6.6 GB)
+on the CPU, so `make up` produces real triage verdicts with real token counts in the Investigation Ledger —
+not a stub. On a 72-alert synthetic benchmark it caught 34 of 36 attacks and raised no false alarm in 36 harmless alerts
+([measurement and limits](apps/docs/docs/benchmark.md)). It dismissed the other 2, so keep a human on every closure. A
+verdict takes about 25 seconds on 4 CPU cores, and the rail labels which path answered. Run it faster with
 `make up-gpu`, `make up-host-llm`, or your own provider from the console ([all
 four](apps/docs/docs/operations/where-the-model-runs.md)). **No hosted provider has ever been exercised here** — there is no
 funded key, so per-model rows read *not measured* rather than zero. ([ADR-0006](docs/decisions/0006-llm-gateway-in-core.md))
+
+**On an 8 GB host, use Qwen3 instead.** Put `PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M` in `.env` before
+`make up`. CORE then fits in ~8 GB and `full` in ~12 GB. It caught 27 of the same 36 attacks.
 
 **One real external feed ships on by default**: `services/threatintel` polls the public CISA Known Exploited
 Vulnerabilities catalog — the one thing in a fresh install that is neither synthetic nor yours.

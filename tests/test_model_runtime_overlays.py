@@ -136,14 +136,52 @@ class TestTheGpuOverlayDoesTheOppositeThing:
         services = _load(GPU_OVERLAY).get("services") or {}
 
         pulled = (services.get("ollama-pull") or {}).get("entrypoint") or []
-        env = ((services.get("litellm") or {}).get("environment")) or {}
 
-        assert pulled, "the overlay pulls nothing"
-        model = pulled[-1].split(":-")[-1].rstrip("}")
+        assert pulled and pulled[-1] == LOCAL_MODEL, "the overlay pulls something other than the chosen model"
 
-        for key in ("PRAHARI_LLM_MODEL_FAST", "PRAHARI_LLM_MODEL_DEEP"):
-            routed = str(env.get(key, "")).split(":-")[-1].rstrip("}")
-            assert routed.endswith(model), f"{key} routes to {routed!r} and the overlay pulls {model!r}"
+
+#: The one expression that names the local model. Everything else derives from it.
+LOCAL_MODEL = "${PRAHARI_LLM_LOCAL_MODEL:-gemma4:e4b-it-q4_K_M}"
+
+
+class TestOneSettingChoosesTheLocalModel:
+    """`PRAHARI_LLM_LOCAL_MODEL` used to move the download and not the routing,
+    so naming another model left the gateway asking for one nobody pulled."""
+
+    def test_the_base_file_pulls_it(self) -> None:
+        services = _load(BASE).get("services") or {}
+        assert services["ollama-pull"]["environment"]["PRAHARI_LLM_LOCAL_MODEL"] == LOCAL_MODEL
+
+    @pytest.mark.parametrize("path", [BASE, GPU_OVERLAY, HOST_LLM_OVERLAY], ids=lambda p: p.name)
+    @pytest.mark.parametrize("tier", ["FAST", "DEEP"])
+    def test_the_gateway_follows_it(self, path: Path, tier: str) -> None:
+        env = _load(path)["services"]["litellm"]["environment"]
+        key = f"PRAHARI_LLM_MODEL_{tier}"
+        assert env[key] == "${" + key + ":-ollama_chat/" + LOCAL_MODEL + "}"
+
+    def test_the_air_gapped_overlay_follows_it(self) -> None:
+        services = _load(ROOT / "infra" / "compose" / "docker-compose.airgap.yml")["services"]
+        expected = "${AIRGAP_LLM_MODEL:-" + LOCAL_MODEL + "}"
+        assert services["ollama-pull"]["entrypoint"][-1] == expected
+        assert services["agents"]["environment"]["LLM_MODEL"] == expected
+
+    @pytest.mark.parametrize("path", ["Makefile", "scripts/doctor.sh"])
+    def test_the_reports_name_the_same_default(self, path: str) -> None:
+        default = LOCAL_MODEL.split(":-")[1]
+        assert ":-" + default in (ROOT / path).read_text(encoding="utf-8")
+
+    def test_the_chart_downloads_what_it_routes_to(self) -> None:
+        """`ollama.model` was set and never read: nothing downloaded a model."""
+        chart = ROOT / "infra" / "helm" / "prahari"
+        values = yaml.safe_load((chart / "values.yaml").read_text(encoding="utf-8"))
+        template = (chart / "templates" / "core-platform.yaml").read_text(encoding="utf-8")
+
+        assert "ollama_chat/{{ .Values.ollama.model }}" in values["llmGateway"]["config"]
+        assert "{{ tpl .Values.llmGateway.config ." in template
+        assert "value: {{ .Values.ollama.model | quote }}" in template
+        assert 'ollama pull "$PRAHARI_LLM_LOCAL_MODEL"' in template
+        assert "name: OLLAMA_BASE_URL" in template
+        assert chr(92) + '"ALL' not in template, "an escaped quote names a capability that does not exist"
 
 
 class TestTheHostLlmOverlayStopsTheBundledOne:

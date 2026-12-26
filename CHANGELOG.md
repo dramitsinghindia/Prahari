@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The bundled AI model is Google's Gemma 4** (`gemma4:e4b-it-q4_K_M`). On our
+  72-alert benchmark it caught 34 of 36 attacks, where Qwen3 on the same engine caught 27. It needs 12 GB of Docker memory
+  for `make up` and 16 GB for `make up-full`, and downloads 6.6 GB. **To keep
+  Qwen3 and the old 8 GB and 12 GB**, add
+  `PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M` to `.env` before upgrading.
+- **One setting chooses the local model.** `PRAHARI_LLM_LOCAL_MODEL` now moves
+  the gateway too. It used to change only the download, so triage kept asking
+  for a model that was not there unless two more variables were set.
 - **Threat-intelligence similarity uses IBM's Granite embedding model**, in
   place of one from the Beijing Academy of Artificial Intelligence. The image
   carries it, 190 MB larger, so an air-gapped site needs no download. Existing
@@ -27,6 +35,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The Helm chart downloads its model.** `ollama.model` was never read, the
+  gateway was not told where Ollama is, and a quoting mistake in the security
+  settings of the gateway, Ollama and Qdrant would have stopped those pods from
+  starting. Checked by rendering the chart, not on a cluster.
 - **An alert the model failed to judge is "needs review", never "benign".** Only
   critical and high alerts were protected: a medium one whose answer was cut off
   was labelled likely benign, though it stayed open.

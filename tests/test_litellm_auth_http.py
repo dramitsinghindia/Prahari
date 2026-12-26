@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = "sk-fixture-gateway-only"
 MODELS = {
-    "ollama": "ollama_chat/qwen3:4b-instruct-2507-q4_K_M",
+    "ollama": "ollama_chat/gemma4:e4b-it-q4_K_M",
     "openai": "openai/gpt-4o-mini",
     "anthropic": "anthropic/claude-3-haiku-20240307",
     "bedrock": "bedrock/converse/anthropic.claude-3-haiku-20240307-v1:0",
@@ -136,7 +136,7 @@ def _inside(case: str) -> None:
                 }
             elif self.path.endswith("/api/chat"):
                 result = {
-                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "model": "gemma4:e4b-it-q4_K_M",
                     "created_at": "2026-01-01T00:00:00Z",
                     "message": {"role": "assistant", "content": "fixture-ok"},
                     "done": True,

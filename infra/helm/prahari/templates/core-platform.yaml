@@ -26,7 +26,7 @@ metadata:
     app.kubernetes.io/component: litellm
 data:
   config.yaml: |
-{{ .Values.llmGateway.config | indent 4 }}
+{{ tpl .Values.llmGateway.config . | indent 4 }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -48,7 +48,7 @@ spec:
         {{- include "prahari.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: litellm
       annotations:
-        checksum/litellm-config: {{ .Values.llmGateway.config | sha256sum }}
+        checksum/litellm-config: {{ tpl .Values.llmGateway.config . | sha256sum }}
     spec:
       serviceAccountName: {{ include "prahari.serviceAccountName" . }}
       # None of these processes talks to the Kubernetes API.
@@ -61,7 +61,7 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
-              drop: [\"ALL\"]
+              drop: ["ALL"]
           image: "{{ .Values.llmGateway.image.repository }}:{{ .Values.llmGateway.image.tag }}"
           imagePullPolicy: {{ .Values.llmGateway.image.pullPolicy }}
           args: ["--config", "/etc/litellm/config.yaml", "--port", "4000"]
@@ -69,6 +69,10 @@ spec:
             - name: http
               containerPort: 4000
           env:
+            {{- if and .Values.ollama.enabled (not (hasKey .Values.llmGateway.env "OLLAMA_BASE_URL")) }}
+            - name: OLLAMA_BASE_URL
+              value: "http://{{ include "prahari.fullname" . }}-ollama:11434"
+            {{- end }}
             {{- range $key, $value := .Values.llmGateway.env }}
             - name: {{ $key }}
               value: {{ $value | quote }}
@@ -164,23 +168,36 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
-              drop: [\"ALL\"]
+              drop: ["ALL"]
           image: "{{ .Values.ollama.image.repository }}:{{ .Values.ollama.image.tag }}"
           imagePullPolicy: {{ .Values.ollama.image.pullPolicy }}
+          {{/*
+            The image only serves. Nothing else pulls the model, so the pod
+            does it beside the server, and keeps serving if the pull fails.
+          */}}
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              (
+                until ollama list >/dev/null 2>&1; do sleep 2; done
+                until ollama show "$PRAHARI_LLM_LOCAL_MODEL" >/dev/null 2>&1 || ollama pull "$PRAHARI_LLM_LOCAL_MODEL"; do sleep 60; done
+              ) &
+              exec ollama serve
           ports:
             - name: http
               containerPort: 11434
           env:
             - name: OLLAMA_HOST
               value: "0.0.0.0"
+            - name: PRAHARI_LLM_LOCAL_MODEL
+              value: {{ .Values.ollama.model | quote }}
             {{- range $key, $value := .Values.ollama.env }}
             - name: {{ $key }}
               value: {{ $value | quote }}
             {{- end }}
           {{/*
-            A generous initialDelay: the first start pulls the model named
-            in `.Values.ollama.model`, which is gigabytes. A probe tuned
-            for a stateless service kills the pod mid-pull, forever.
+            Generous, because a first start may be slow. The pull runs beside
+            the server, so the server is up before the model is.
           */}}
           startupProbe:
             httpGet:
@@ -263,7 +280,7 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
-              drop: [\"ALL\"]
+              drop: ["ALL"]
           image: "{{ .Values.qdrant.image.repository }}:{{ .Values.qdrant.image.tag }}"
           imagePullPolicy: {{ .Values.qdrant.image.pullPolicy }}
           ports:

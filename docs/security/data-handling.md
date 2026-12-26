@@ -17,7 +17,7 @@ the egress question. This page is the whole data lifecycle.
 | **Managed** | Operated for you | The maintainers | See [sub-processors](subprocessors.md) |
 
 The default is the first. `make up` needs no account, no key and no GPU: it
-ships `qwen3:4b-instruct-2507-q4_K_M` and triage produces a real verdict from a
+ships `gemma4:e4b-it-q4_K_M` and triage produces a real verdict from a
 real model with real token counts. That matters for this page because **the
 default configuration makes no model call off your infrastructure at all.**
 

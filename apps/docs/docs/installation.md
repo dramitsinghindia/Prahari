@@ -38,14 +38,14 @@ against rather than estimated from.
 
 | | CORE | Why |
 |---|---|---|
-| Docker memory | **8 GB** | Steady-state RSS across the sixteen CORE containers is well under this. The headroom is for the bundled local model, whose process grows to about 3.6 GB while a request is in flight. |
-| Docker disk | **20 GB** | Images plus the ~2.5 GB model plus room for Kafka, Postgres and Qdrant volumes to grow. Below roughly 2 GB free, Kafka corrupts its log directory **and still passes its healthcheck** — `make doctor` fails on this before it can happen. |
+| Docker memory | **12 GB** | Steady-state RSS across the sixteen CORE containers is well under this. The headroom is for the bundled local model, Gemma 4, which takes 7.7 GB while a request is in flight. With [Qwen3](./operations/where-the-model-runs.md#which-model) it is about 3.8 GB, and CORE needs 8 GB. |
+| Docker disk | **25 GB** | Images plus the 6.6 GB model plus room for Kafka, Postgres and Qdrant volumes to grow. Below roughly 2 GB free, Kafka corrupts its log directory **and still passes its healthcheck** — `make doctor` fails on this before it can happen. |
 | `python3` | **3.9+** | `make up` runs `scripts/ensure_env.py` on the host to create `.env` and generate its secrets, and `make smoke` — the headline proof — is a host-side Python script. CI runs 3.11. |
 | `bash` | any | Every script under `scripts/` has a bash shebang. macOS's bundled 3.2 is sufficient. |
 | `docker compose` | **v2** | The v1 `docker-compose` binary is not supported; profiles and `service_completed_successfully` both need v2. |
 
 `make up-full` adds ClickHouse, Neo4j, OpenSearch and the enrichment and
-connector services, and wants ~12 GB of memory.
+connector services, and wants ~16 GB of memory, or ~12 GB with Qwen3.
 
 None of this needs a credential. There is no account to create, no API key to
 obtain, and no paid service in the default path.
@@ -58,7 +58,7 @@ obtain, and no paid service in the default path.
 | Kafka reports healthy but nothing flows | Docker VM out of disk — Kafka corrupts its log dir and its healthcheck still passes | `docker system prune -af`, then `make clean && make up` |
 | `make smoke` fails at "became an alert" | fusion is down or not consuming | `docker compose logs fusion \| tail -60` |
 | Console loads but is empty | No data yet — this is correct | `make smoke`, or `make demo` |
-| Services restart-loop on 8 GB machines | Not enough memory for `full` | Use `make up` (CORE) |
+| Services restart-loop on 8 GB machines | Not enough memory for `full`, or for the default model | Use `make up` (CORE) with [Qwen3](./operations/where-the-model-runs.md#which-model) |
 | `credential vault unavailable` on saving a connector | `PRAHARI_CREDENTIAL_KEY` in `.env` is set to something that is not a valid Fernet key | `make env` generates a real one, then `docker compose up -d api` |
 
 ## Supported platforms

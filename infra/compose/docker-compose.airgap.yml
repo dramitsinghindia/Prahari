@@ -5,9 +5,10 @@
 # Adds an Ollama service with a pinned model and sets PRAHARI_AIRGAPPED=true on
 # every service that calls an LLM.
 #
-# Pinned model: qwen3:4b-instruct-2507-q4_K_M
-#   — ~2.5 GB on disk, fits in 6 GB VRAM (or CPU-only with 8 GB RAM).
-#   — Swap for a larger model by setting AIRGAP_LLM_MODEL= in your env.
+# Default model: gemma4:e4b-it-q4_K_M
+#   — 6.6 GB on disk, about 7.7 GB of memory while answering.
+#   — For a small host, set PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M
+#     (2.5 GB on disk, about 3.8 GB of memory). AIRGAP_LLM_MODEL still works.
 #
 # Usage (air-gapped demo):
 #   docker compose \
@@ -54,7 +55,7 @@ services:
     depends_on:
       ollama:
         condition: service_healthy
-    entrypoint: ["ollama", "pull", "${AIRGAP_LLM_MODEL:-qwen3:4b-instruct-2507-q4_K_M}"]
+    entrypoint: ["ollama", "pull", "${AIRGAP_LLM_MODEL:-${PRAHARI_LLM_LOCAL_MODEL:-gemma4:e4b-it-q4_K_M}}"]
     environment:
       OLLAMA_HOST: http://ollama:11434
     volumes:
@@ -81,7 +82,7 @@ services:
       PRAHARI_AIRGAPPED: "true"
       LLM_BASE_URL: "http://ollama:11434/v1"
       LLM_API_KEY: "ollama"          # Ollama ignores the key; the client requires it
-      LLM_MODEL: "${AIRGAP_LLM_MODEL:-qwen3:4b-instruct-2507-q4_K_M}"
+      LLM_MODEL: "${AIRGAP_LLM_MODEL:-${PRAHARI_LLM_LOCAL_MODEL:-gemma4:e4b-it-q4_K_M}}"
       # Clear external keys so no stray outbound calls can be made
       OPENAI_API_KEY: ""
       ANTHROPIC_API_KEY: ""

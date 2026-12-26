@@ -779,13 +779,13 @@ llmGateway:
     limits:
       cpu: 500m
       memory: 512Mi
-  # Rendered into a ConfigMap. Kept minimal here; a deployment with its
+  # Rendered into a ConfigMap, as a template. Kept minimal here; a deployment with its
   # own model routing replaces this wholesale.
   config: |
     model_list:
       - model_name: prahari-triage
         litellm_params:
-          model: ollama_chat/qwen3:4b-instruct-2507-q4_K_M
+          model: ollama_chat/{{ .Values.ollama.model }}
           api_base: os.environ/OLLAMA_BASE_URL
           # Answer without reasoning first. Remove for gpt-oss, which refuses it.
           think: false
@@ -807,7 +807,9 @@ ollama:
     repository: ollama/ollama
     tag: 0.40.26
     pullPolicy: IfNotPresent
-  model: qwen3:4b-instruct-2507-q4_K_M
+  # Pulled on first start, and what the gateway routes to. For a small node,
+  # qwen3:4b-instruct-2507-q4_K_M needs about half the memory.
+  model: gemma4:e4b-it-q4_K_M
   env:
     # Megabytes of earlier prompts to remember. The engine's default is 8192,
     # which alone would reach the memory limit below.
@@ -822,10 +824,10 @@ ollama:
   resources:
     requests:
       cpu: 500m
-      memory: 4Gi
+      memory: 8Gi
     limits:
       cpu: 4000m
-      memory: 8Gi
+      memory: 10Gi
 
 qdrant:
   enabled: true

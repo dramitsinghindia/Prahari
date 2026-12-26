@@ -130,33 +130,44 @@ fi
 # Skipped under --ports-only: `make up` runs that mode as a pre-flight, and the
 # disk probe starts a container. Advisories about free space do not belong in
 # the path between typing `make up` and the stack starting.
+MODEL_NAME="${PRAHARI_LLM_LOCAL_MODEL:-$(sed -n 's/^PRAHARI_LLM_LOCAL_MODEL=//p' .env 2>/dev/null | tail -n1 | tr -d '\r')}"
+MODEL_NAME="${MODEL_NAME:-gemma4:e4b-it-q4_K_M}"
+case "$MODEL_NAME" in
+  gemma4:e4b*) need_mem=12 need_disk=25
+    small_model_hint=", or put PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M in .env for a model that needs 8GB, then make up" ;;
+  *) need_mem=8 need_disk=20 small_model_hint="" ;;
+esac
+
 if [ "$PORTS_ONLY" = "0" ] && docker info >/dev/null 2>&1; then
   # Disk exhaustion inside the Docker VM corrupts Kafka's log dir and the
   # broker then reports healthy while refusing every request. That exact
   # failure cost hours, so it is checked before anything else.
   #
   # The thresholds are measured, not guessed: CORE is 16.5GB of unique image
-  # layers plus a 2.5GB model volume, so 20GB is the floor at which a first
-  # `make up` completes with room for Postgres, Kafka and Qdrant to grow.
+  # layers plus the model volume (6.6GB for Gemma 4, 2.5GB for Qwen3), so 25GB
+  # is the floor at which a first `make up` completes with room for Postgres,
+  # Kafka and Qdrant to grow, or 20GB with Qwen3.
   avail_raw="$(docker run --rm --entrypoint sh alpine:3 -c 'df -P /' 2>/dev/null | awk 'NR==2{print $4}')"
   if [ -n "${avail_raw:-}" ]; then
     avail_gb=$((avail_raw / 1024 / 1024))
     if [ "$avail_gb" -lt 5 ]; then
       fail "docker has ${avail_gb}GB free — Kafka will corrupt its log dir below ~2GB" "docker system prune -af && docker volume prune -f"
-    elif [ "$avail_gb" -lt 20 ]; then
-      warn "docker has ${avail_gb}GB free — CORE needs ~20GB (16.5GB of images plus a 2.5GB model)" "docker system prune -af"
+    elif [ "$avail_gb" -lt "$need_disk" ]; then
+      warn "docker has ${avail_gb}GB free — CORE with $MODEL_NAME needs ~${need_disk}GB, 16.5GB of it images" "docker system prune -af"
     else
       pass "docker disk space: ${avail_gb}GB free"
     fi
   fi
 
-  # CORE measured 4.84GiB resident with the local model loaded, so 8GB is the
-  # floor rather than the old 6: the model is mapped in on first inference and
-  # the ollama container grows to roughly the model size while serving.
+  # The floor follows the model, which is mapped in on first inference: 7.7GB
+  # for the default Gemma 4, about 3.8GB for Qwen3. A model we have not measured
+  # is held to the lower floor. Compared in MB with some slack, because Docker
+  # reports slightly less than the limit an operator typed.
   mem_bytes="$(docker info --format '{{.MemTotal}}' 2>/dev/null || echo 0)"
-  mem_gb=$((mem_bytes / 1024 / 1024 / 1024))
-  if [ "$mem_gb" -gt 0 ] && [ "$mem_gb" -lt 8 ]; then
-    fail "docker has ${mem_gb}GB RAM — CORE needs 8GB (the bundled local model reaches ~3.6GB while answering), full needs 12GB" "raise the memory limit in Docker Desktop → Settings → Resources"
+  mem_mb=$((mem_bytes / 1024 / 1024))
+  mem_gb=$(((mem_mb + 512) / 1024))
+  if [ "$mem_mb" -gt 0 ] && [ "$mem_mb" -lt $((need_mem * 1024 * 94 / 100)) ]; then
+    fail "docker has ${mem_gb}GB RAM — CORE with $MODEL_NAME needs ${need_mem}GB, full needs $((need_mem + 4))GB" "raise the memory limit in Docker Desktop → Settings → Resources${small_model_hint}"
   elif [ "$mem_gb" -gt 0 ]; then
     pass "docker memory: ${mem_gb}GB"
   fi
@@ -602,8 +613,6 @@ fi
 # The check is therefore "does Ollama have the model", not "did the pull
 # container succeed".
 head2 "Local model"
-MODEL_NAME="${PRAHARI_LLM_LOCAL_MODEL:-$(sed -n 's/^PRAHARI_LLM_LOCAL_MODEL=//p' .env 2>/dev/null | tail -n1 | tr -d '\r')}"
-MODEL_NAME="${MODEL_NAME:-qwen3:4b-instruct-2507-q4_K_M}"
 if ! svc_running ollama; then
   warn "ollama is not running, so there is no local model — AI triage falls back to the deterministic path" \
        "$COMPOSE_HINT up -d ollama ollama-pull"

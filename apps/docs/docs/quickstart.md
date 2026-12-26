@@ -44,8 +44,8 @@ idempotently on Linux, macOS and Windows and then runs Path A for you.
 | Requirement | Minimum | Needed for |
 |---|---|---|
 | Docker + Compose v2 | v2.x | everything |
-| RAM available to Docker | **8 GB** (CORE) · 12 GB (`full`) | `make up` · `make up-full` |
-| Free Docker disk | **20 GB** | `make up` |
+| RAM available to Docker | **12 GB** (CORE) · 16 GB (`full`). 4 GB less with [the smaller model](./operations/where-the-model-runs.md#which-model) | `make up` · `make up-full` |
+| Free Docker disk | **25 GB** | `make up` |
 | `bash` | any | every script under `scripts/` has a bash shebang |
 | `python3` | 3.9+ | `make up` (`.env` secrets, port resolution), `make smoke`, `make stats`, the eval harness |
 | Node.js | 22 LTS | `install.sh` / `install.ps1`, and building the web console |
@@ -277,13 +277,13 @@ not wait for health the way `make up-full` does.
 **What this gives you about AI.** CORE contains both halves: the `litellm`
 gateway, which is the only thing that resolves Prahari's task aliases
 (`prahari-triage`, `prahari-investigation`, …), and `ollama` running a pinned
-~2.5 GB `qwen3:4b-instruct-2507-q4_K_M` behind it. Neither was there to begin with,
+`gemma4:e4b-it-q4_K_M` behind it. Neither was there to begin with,
 and moving only the first was only half the fix: a gateway with no model still
 left the default install routing a key nobody had
 ([ADR-0006](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0006-llm-gateway-in-core.md)).
 
 - **Out of the box, no key**: alerts are triaged by a real model. Real
-  generated text, real token counts in the Investigation Ledger. A 3B
+  generated text, real token counts in the Investigation Ledger. A small
   quantized model is not a frontier model, and the console does not claim it
   is.
 - **With a provider key**: set `OPENAI_API_KEY`, `PRAHARI_LLM_MODEL_FAST`,

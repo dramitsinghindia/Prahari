@@ -81,7 +81,7 @@ TEMPERATURE = 0.0
 MAX_TOKENS = 2048
 
 DEFAULT_BASE_URL = "http://localhost:11434"
-DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
+DEFAULT_MODEL = "gemma4:e4b-it-q4_K_M"
 
 # Why an attempt did not yield a usable verdict. Ordered most to least
 # specific: the first that matches is recorded.

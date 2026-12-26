@@ -23,6 +23,38 @@ It is also the slowest of the four options. This page is the other three.
 `make doctor` tells you which fits the host you are on, and the setup wizard
 tells you which one is in effect right now.
 
+## Which model
+
+Two bundled models are tested. One line in `.env` chooses, for every option on
+this page except the hosted one:
+
+```bash
+PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M
+```
+
+| | Gemma 4 (default) | Qwen3 |
+|---|---|---|
+| Name | `gemma4:e4b-it-q4_K_M` | `qwen3:4b-instruct-2507-q4_K_M` |
+| Made by | Google | Alibaba |
+| Download | 6.6 GB | 2.5 GB |
+| Memory while answering | 7.7 GB | 3.8 GB |
+| Docker memory for `make up` / `make up-full` | 12 / 16 GB | 8 / 12 GB |
+| Attacks caught in [our benchmark](../benchmark.md) | 34 of 36 | 27 of 36 |
+
+Then run the same `make up…` command again. It downloads the model and points
+the gateway at it. The old one stays on disk until you remove it with
+`docker compose exec ollama ollama rm <name>`.
+
+Without `make`, on Windows for example:
+
+```bash
+docker compose up -d ollama-pull litellm
+```
+
+Any other Ollama model works the same way, but only these two have been
+measured as defaults. Setting `PRAHARI_LLM_MODEL_FAST` or
+`PRAHARI_LLM_MODEL_DEEP` overrides this line.
+
 ## Why the GPU option is not in the console
 
 Switching the bundled model onto a GPU means restarting that container with
@@ -54,8 +86,8 @@ which names neither a cause nor a next command. The preflight says which of the
 four things is missing — card, driver, toolkit, daemon configuration — and what
 installs it.
 
-Expose more than one device with `PRAHARI_GPU_COUNT=all`. The pinned model needs
-roughly 3 GB of VRAM; if your card is smaller, Ollama splits the model and the
+Expose more than one device with `PRAHARI_GPU_COUNT=all`. Gemma 4 needs
+roughly 8 GB of VRAM and Qwen3 roughly 4; if your card is smaller, Ollama splits the model and the
 wizard reports it as *partly on a GPU* rather than pretending otherwise.
 
 ## Apple Silicon
@@ -70,7 +102,7 @@ A natively-installed Ollama *does* use Metal:
 ```bash
 brew install ollama
 OLLAMA_HOST=0.0.0.0 ollama serve          # in its own terminal
-ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama pull gemma4:e4b-it-q4_K_M
 make up-host-llm
 ```
 

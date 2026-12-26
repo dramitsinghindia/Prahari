@@ -26,12 +26,13 @@
 # Every alias below takes its backend from the environment rather than naming
 # one inline, and docker-compose.yml supplies the defaults. Out of the box those
 # defaults point at the **Ollama service bundled in CORE**, running a pinned
-# ~2.5 GB qwen3:4b-instruct-2507-q4_K_M sized for CPU-only inference in 8 GB of RAM.
+# gemma4:e4b-it-q4_K_M. PRAHARI_LLM_LOCAL_MODEL in .env names another one, such as
+# qwen3:4b-instruct-2507-q4_K_M for a host with 8 GB.
 # That is why a default `make up` can do real AI triage with no API key and no
 # account: the local model is the floor, not a stub.
 #
-# It is a 4B quantized model. It is genuinely doing the work — real tokens, real
-# cost accounting, real generated text — and it is not as good as a frontier
+# Both are small quantized models. They are genuinely doing the work — real tokens, real
+# cost accounting, real generated text — and they are not as good as a frontier
 # model. **To upgrade**, put a provider key in `.env` and set the two model
 # variables beside it:
 #
@@ -131,16 +132,12 @@ model_list:
   #                      PRAHARI_LLM_API_BASE=http://vllm:8000/v1
   #   Anthropic          PRAHARI_LLM_MODEL_DEEP=anthropic/claude-sonnet-4-6
   #                      ANTHROPIC_API_KEY=...   (and clear PRAHARI_LLM_API_BASE)
-  #   a bigger local     PRAHARI_LLM_MODEL_DEEP=ollama_chat/llama3.1:8b
-  #                      (pull it first: docker compose exec ollama ollama pull llama3.1:8b)
+  #   another local one  PRAHARI_LLM_LOCAL_MODEL=<name:tag>   (pulled by `make up`)
   #
-  # On "a bigger local": pick by measurement, not by size. On the 72-item
-  # balanced verdict corpus, where a constant answer scores 0.250, the shipped
-  # qwen3:4b-instruct-2507-q4_K_M scores 0.660. The 8B and 7B models measured
-  # before it scored 0.210 to 0.357, on an older prompt. Re-grade with
-  # `scripts/run_verdict_eval.py` before moving a deployment, and do not read
-  # any of these as support for closing alerts without a human: the best row
-  # still dismissed 5 of 36 attacks.
+  # Pick a local model by measurement, not by size: the scores are on the
+  # benchmark page, and `scripts/run_verdict_eval.py` grades any other. Every
+  # one measured still dismissed some real attacks, so none of them supports
+  # closing alerts without a human.
   #
   # Set a per-alias PRAHARI_LLM_MODEL_* value in .env to override only one backend.
   # The Compose launcher fills in tier values for unset or blank overrides.

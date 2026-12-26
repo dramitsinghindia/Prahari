@@ -32,11 +32,11 @@ What it does:
 | `ollama-pull` init container | Pulls the pinned model on first boot (cached on restart) |
 | `agents` service override | Sets `PRAHARI_AIRGAPPED=true`, `LLM_BASE_URL`, `LLM_MODEL`, blanks external keys |
 
-The pinned default model is **`qwen3:4b-instruct-2507-q4_K_M`** (~2.5 GB).  To use
-a larger model:
+The default model is **`gemma4:e4b-it-q4_K_M`** (6.6 GB). For a host with
+8 GB of memory, use the 2.5 GB Qwen3:
 
 ```bash
-AIRGAP_LLM_MODEL=llama3.1:8b-instruct-q4_K_M \
+PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M \
 docker compose -f infra/compose/docker-compose.demo.yml -f infra/compose/docker-compose.airgap.yml up -d
 ```
 
@@ -68,7 +68,7 @@ set is resolved:
 | `PRAHARI_AIRGAPPED` | `false` | Set to `true` to enforce local-only LLM calls |
 | `LLM_BASE_URL` | _(unset)_ | OpenAI-compatible base URL of the local server (e.g. `http://ollama:11434/v1`) |
 | `LLM_API_KEY` | _(unset)_ | API key passed to the local server (Ollama ignores it; use any non-empty string) |
-| `LLM_MODEL` | _(unset)_ | Model name as understood by the local server (e.g. `qwen3:4b-instruct-2507-q4_K_M`) |
+| `LLM_MODEL` | _(unset)_ | Model name as understood by the local server (e.g. `gemma4:e4b-it-q4_K_M`) |
 
 ---
 
@@ -138,7 +138,7 @@ A compliant response looks like:
 ```json
 {
   "provider_type": "local-ollama",
-  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model": "gemma4:e4b-it-q4_K_M",
   "reachable": true,
   "airgap_compliant": true
 }

@@ -10,10 +10,10 @@
 #           the LLM gateway and the local model behind it, and the threat-intel
 #           feed with its vector store. The smallest deployment that can take an
 #           event, produce an alert, and triage it with a real model — with no
-#           credentials at all. ~8GB RAM.
+#           credentials at all. ~12GB RAM, or ~8GB with Qwen3.
 #   full  — core plus the event lake (ClickHouse), entity graph (Neo4j),
 #           full-text search (OpenSearch), enrichment and scheduled connectors.
-#           ~12GB RAM.
+#           ~16GB RAM, or ~12GB with Qwen3.
 #   demo  — core plus clearly-labelled synthetic data.
 
 .DEFAULT_GOAL := help
@@ -280,20 +280,30 @@ up-host-llm: env _ports _refresh _schema_guard
 # out from a verdict that reads oddly a week later.
 #
 # Three distinguishable answers, because two of them are fine and only one is
-# a problem. Still downloading is the ordinary first run (the model is ~2.5 GB);
+# a problem. Still downloading is the ordinary first run (the default model is 6.6 GB);
 # present is the steady state and says nothing; absent is the one that needs
 # words. Reporting a download in progress as a missing model would be exactly
 # the wrong-subsystem diagnostic this work exists to remove.
 #
 # The match is on the full `name:tag`, not the family before the colon. A
-# deployment pinned to `qwen3:4b-instruct-2507-q4_K_M` that somehow has
+# deployment set to `gemma4:e4b-it-q4_K_M` that somehow has
 # `llama3.2:1b` instead does not have its model, and reporting that it does
 # would be the same shape of wrong answer as everything else here.
 #
 # Never fails. It is a report.
 _llm_note:
 	@model="$${PRAHARI_LLM_LOCAL_MODEL:-$$(sed -n 's/^PRAHARI_LLM_LOCAL_MODEL=//p' .env 2>/dev/null | tail -1)}"; \
-	model="$${model:-qwen3:4b-instruct-2507-q4_K_M}"; \
+	model="$${model:-gemma4:e4b-it-q4_K_M}"; \
+	mem=$$(( $$(docker info --format '{{.MemTotal}}' 2>/dev/null || echo 0) / 1048576 )); \
+	case "$$model" in gemma4:e4b*) \
+	  if [ "$$mem" -gt 0 ] && [ "$$mem" -lt 11550 ]; then \
+	    echo "  Docker has $$mem MB of memory. With the local model ($$model) it needs 12 GB."; \
+	    echo "  Give Docker more, or put this in .env and run make up again:"; \
+	    echo ""; \
+	    echo "    PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M"; \
+	    echo ""; \
+	  fi ;; \
+	esac; \
 	state=$$($(COMPOSE) ps -a --format '{{.Service}}|{{.State}}' 2>/dev/null | awk -F'|' '$$1=="ollama-pull"{print $$2}'); \
 	if [ "$$state" = "running" ]; then \
 	  echo "  The local model ($$model) is still downloading in the background."; \
@@ -600,7 +610,7 @@ _wait:
 	    if $(COMPOSE) logs --tail 80 $$broken 2>/dev/null | grep -qiE "no space left on device|disk quota exceeded"; then \
 	      echo ""; \
 	      echo "  Those containers died because the Docker VM ran out of disk,"; \
-	      echo "  not because anything is wrong with them. CORE needs ~20GB."; \
+	      echo "  not because anything is wrong with them. CORE needs ~25GB."; \
 	      echo ""; \
 	      echo "      docker system prune -af --volumes"; \
 	      echo ""; \

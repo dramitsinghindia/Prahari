@@ -106,7 +106,7 @@ def test_local_default_and_provider_native_auth_are_preserved():
     env = gateway["environment"]
     assert env["PRAHARI_LLM_API_BASE"] == "${PRAHARI_LLM_API_BASE-http://ollama:11434}"
     for tier in ("FAST", "DEEP"):
-        assert "ollama_chat/qwen3:4b-instruct-2507-q4_K_M" in env[f"PRAHARI_LLM_MODEL_{tier}"]
+        assert "ollama_chat/${PRAHARI_LLM_LOCAL_MODEL:-gemma4:e4b-it-q4_K_M}" in env[f"PRAHARI_LLM_MODEL_{tier}"]
     _, normalized = launch({"PRAHARI_LLM_API_BASE": "http://ollama:11434"})
     assert normalized["PRAHARI_LLM_API_BASE"] == "http://ollama:11434"
 

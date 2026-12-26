@@ -29,7 +29,7 @@ The investigation agent calls a model. There are three ways to configure it.
 
 ### 1. Local model — the default, and fully air-gapped
 
-`make up` ships `qwen3:4b-instruct-2507-q4_K_M` and runs it in the `ollama`
+`make up` ships `gemma4:e4b-it-q4_K_M` and runs it in the `ollama`
 container beside everything else. No account, no key, no GPU, and **no
 evidence leaves your network at all**. This is the only mode in which the "no
 data leaves" claim is unconditionally true, and it is what a default install

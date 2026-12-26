@@ -43,7 +43,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 COMPOSE = REPO / "docker-compose.yml"
 
 PULL_SERVICE = "ollama-pull"
-MODEL = "qwen3:4b-instruct-2507-q4_K_M"
+MODEL = "gemma4:e4b-it-q4_K_M"
 
 #: `sleep` is stubbed out alongside `ollama`. The program sleeps between
 #: retries and while waiting for the server, which is right in a container

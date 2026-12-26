@@ -88,7 +88,7 @@ jobs:
     # a number measured on a model nobody deploys describes the agent on
     # whatever the pins happened to resolve to, which is a different
     # claim from the one a reader takes from it.
-    # `qwen3:4b-instruct-2507-q4_K_M` is what `docker-compose.yml` actually
+    # `gemma4:e4b-it-q4_K_M` is what `docker-compose.yml` actually
     # pulls, so it is what a deployment runs.
     #
     # `fail-fast: false` because one model failing is a result about that
@@ -99,7 +99,7 @@ jobs:
       matrix:
         model:
           - qwen2.5:0.5b
-          - qwen3:4b-instruct-2507-q4_K_M
+          - gemma4:e4b-it-q4_K_M
 
     env:
       OLLAMA_MODEL: ${{ github.event.inputs.model || matrix.model }}

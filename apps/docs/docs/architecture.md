@@ -373,9 +373,9 @@ Four properties, each enforced in code rather than asserted:
 
 ### What the default install actually does
 
-CORE ships a pinned `qwen3:4b-instruct-2507-q4_K_M` behind the gateway, so a
+CORE ships a pinned `gemma4:e4b-it-q4_K_M` behind the gateway, so a
 clone with no account produces a real verdict with real token counts. It is a
-3B quantized model, and the difference from a frontier model is measurable:
+small quantized model, and the difference from a frontier model is measurable:
 over 50 alerts from the committed synthetic corpus, through the gateway exactly
 as production routes, at the production `temperature=0.0` / `max_tokens=512`,
 replies triage could use went from **44 of 50 to 50 of 50** once the model was
@@ -489,18 +489,19 @@ policy for that specific verb. That is the honest boundary of the word
 
 | Profile | Command | Long-running services | Memory | What you get |
 |---|---|---|---|---|
-| **core** | `make up` | 16 | ~8 GB | Steps 1–10, plus the LLM gateway, the local model behind it, the CISA KEV feed with its vector store, and the connector and response services the investigation agent's vendor tools reach |
-| **full** | `make up-full` | 22 | ~12 GB | Core plus the event lake, entity graph, full-text search and enrichment |
-| **demo** | `make up && make demo` | 16 | ~8 GB | Core plus clearly-labelled synthetic data |
+| **core** | `make up` | 16 | ~12 GB | Steps 1–10, plus the LLM gateway, the local model behind it, the CISA KEV feed with its vector store, and the connector and response services the investigation agent's vendor tools reach |
+| **full** | `make up-full` | 22 | ~16 GB | Core plus the event lake, entity graph, full-text search and enrichment |
+| **demo** | `make up && make demo` | 16 | ~12 GB | Core plus clearly-labelled synthetic data |
 
 CORE is 16 long-running containers; `ollama-pull` is a seventeenth that fetches
 the model once and exits. `full` is 22 long-running containers — not 30, which
 is every profile including `monitoring`, `chatops`, `extras` and `osquery`,
 none of which `make up-full` starts.
 
-Memory and disk are measured, not estimated: the model container reaches about
-3 GiB while answering, which is what moved the floor to 8 GB, and CORE is about
-16.5 GB of unique image layers plus a 2.5 GB model volume.
+Memory and disk are measured, not estimated: the model takes 7.7 GB while
+answering, and CORE is about 16.5 GB of unique image layers plus a 6.6 GB model
+volume. With `PRAHARI_LLM_LOCAL_MODEL=qwen3:4b-instruct-2507-q4_K_M` those are
+3.8 GB and 2.5 GB, so CORE needs ~8 GB and `full` ~12 GB.
 
 ## Which store holds what, and what breaks without it
 
