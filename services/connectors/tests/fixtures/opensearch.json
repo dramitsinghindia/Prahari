@@ -1,0 +1,63 @@
+{
+  "alerts": [
+    {
+      "detector_id": "Xj1OsqIBqA6G2OiIbX3Y",
+      "id": "0fb08c2f-c72e-4e46-869a-3723f94ba874",
+      "version": 1,
+      "schema_version": 6,
+      "trigger_id": "TT1OsqIBqA6G2OiIbH08",
+      "trigger_name": "High rule matched",
+      "finding_ids": [
+        "51521a0f-455c-4723-911a-20dfd7c63e77"
+      ],
+      "related_doc_ids": [
+        "YT1OsqIBqA6G2OiIhX2A|logs-w2"
+      ],
+      "state": "ACTIVE",
+      "error_message": null,
+      "alert_history": [],
+      "severity": "1",
+      "action_execution_results": [],
+      "start_time": "2026-12-26T12:24:33.808Z",
+      "last_notification_time": "2026-12-26T12:24:33.808Z",
+      "end_time": null,
+      "acknowledged_time": null
+    }
+  ],
+  "findings": [
+    {
+      "detectorId": "Xj1OsqIBqA6G2OiIbX3Y",
+      "id": "51521a0f-455c-4723-911a-20dfd7c63e77",
+      "related_doc_ids": [
+        "YT1OsqIBqA6G2OiIhX2A"
+      ],
+      "index": "logs-w2",
+      "queries": [
+        {
+          "id": "Sz1OsqIBqA6G2OiIa33u",
+          "name": "Encoded PowerShell two",
+          "fields": [],
+          "query": "cmdx: *enc*",
+          "tags": [
+            "high",
+            "windows",
+            "attack.execution",
+            "attack.t1059.001"
+          ],
+          "query_field_names": [
+            "cmdx"
+          ]
+        }
+      ],
+      "timestamp": 1798287873782,
+      "document_list": [
+        {
+          "index": "logs-w2",
+          "id": "YT1OsqIBqA6G2OiIhX2A",
+          "found": true,
+          "document": "{\"@timestamp\": \"2026-12-26T12:23:40Z\", \"cmdx\": \"powershell -enc AAAA\", \"host\": {\"name\": \"pc1\"}, \"user\": {\"name\": \"asha\"}, \"source\": {\"ip\": \"203.0.113.9\"}}"
+        }
+      ]
+    }
+  ]
+}

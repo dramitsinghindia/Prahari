@@ -1,16 +1,16 @@
 {
-  "count": 99,
+  "count": 102,
   "categories": {
     "ai": 1,
     "cloud": 18,
     "edr": 15,
     "hr": 2,
-    "iam": 7,
+    "iam": 8,
     "mdm": 1,
     "ndr": 4,
-    "network": 8,
+    "network": 9,
     "saas": 22,
-    "siem": 18,
+    "siem": 19,
     "vcs": 3
   },
   "generatedFrom": "services/connectors/app/connectors/__init__.py",

@@ -42,6 +42,7 @@ from app.connectors.cloudflare_zt import CloudflareZTConnector
 from app.connectors.confluence_audit import ConfluenceAuditConnector
 from app.connectors.cortex_xdr import CortexXDRConnector
 from app.connectors.cortex_xsiam import CortexXSIAMConnector
+from app.connectors.crowdsec import CrowdSecConnector
 from app.connectors.crowdstrike import CrowdStrikeConnector
 from app.connectors.darktrace import DarktraceConnector
 from app.connectors.datadog import DatadogConnector
@@ -68,6 +69,7 @@ from app.connectors.huntress import HuntressConnector
 from app.connectors.imperva import ImpervaConnector
 from app.connectors.jira_connector import JiraConnector
 from app.connectors.jumpcloud import JumpCloudConnector
+from app.connectors.keycloak import KeycloakConnector
 from app.connectors.kubernetes_audit import KubernetesAuditConnector
 from app.connectors.lacework import LaceworkConnector
 from app.connectors.llm_usage import LlmUsageConnector
@@ -79,6 +81,7 @@ from app.connectors.netskope import NetskopeConnector
 from app.connectors.oci import OCIConnector
 from app.connectors.okta import OktaConnector
 from app.connectors.onepassword import OnePasswordConnector
+from app.connectors.opensearch import OpenSearchConnector
 from app.connectors.opsgenie import OpsgenieConnector
 from app.connectors.orca import OrcaConnector
 from app.connectors.osctrl import OsctrlConnector
@@ -156,6 +159,9 @@ _CONNECTOR_CLASSES: tuple[type[BaseConnector], ...] = (
     DatadogConnector,
     DatadogCloudSIEMConnector,
     DefSIEMConnector,
+    KeycloakConnector,
+    CrowdSecConnector,
+    OpenSearchConnector,
     DevoConnector,
     DropboxConnector,
     DuoSecurityConnector,

@@ -163,6 +163,11 @@ class TestAdoptionIsCountedNotAssumed:
         # DefSIEM's list is newest first and asked for by the hour, so the
         # cursor decides which rows are new and how many hours to ask for.
         "defsiem": (("timestamp",), ("id",)),
+        # Read oldest-to-cursor on every poll. Keycloak and OpenSearch give the
+        # time in milliseconds, so the row carries it as text under `row_time`.
+        "keycloak": (("row_time",), ("row_id",)),
+        "crowdsec": (("created_at",), ("id",)),
+        "opensearch": (("row_time",), ("id",)),
         # Same mechanism again. WithSecure's BCD list is read oldest first
         # by createdTimestamp, so the cursor rests on the newest BCD raised
         # and the next window opens there: a poll the page bound cut short,

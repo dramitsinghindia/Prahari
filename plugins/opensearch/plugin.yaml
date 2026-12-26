@@ -1,0 +1,34 @@
+id: opensearch
+name: OpenSearch Connector
+version: "1.0.0"
+plugin_type: connector
+tier: stable
+description: >
+  OpenSearch alerts from Security Analytics detectors and Alerting monitors,
+  with the log record that matched. Read-only.
+author: Prahari Core Team
+tags: [siem, sigma, opensearch, open-source]
+homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/opensearch.py
+license: AGPL-3.0-only
+min_prahari_version: "25.1.0"
+config_schema:
+  type: object
+  required: [base_url, username, password]
+  properties:
+    base_url:
+      type: string
+      description: "Address of the OpenSearch cluster"
+    username:
+      type: string
+      description: "A user with read access to Security Analytics and Alerting"
+    password:
+      type: string
+      description: "Password of that user"
+      secret: true
+    ca_cert:
+      type: string
+      description: The authority's certificate in PEM form, when the server's own is privately signed.
+    verify_tls:
+      type: boolean
+      description: Verify the server's certificate. Leave on outside a lab.
+      default: true

@@ -172,18 +172,18 @@ Contribution guide: https://dramitsinghindia.github.io/Prahari/docs/contributing
 
 ## Connectors
 
-99 first-party connectors ship in the repository, by category:
+102 first-party connectors ship in the repository, by category:
 
 - `ai`: 1
 - `cloud`: 18
 - `edr`: 15
 - `hr`: 2
-- `iam`: 7
+- `iam`: 8
 - `mdm`: 1
 - `ndr`: 4
-- `network`: 8
+- `network`: 9
 - `saas`: 22
-- `siem`: 18
+- `siem`: 19
 - `vcs`: 3
 
 Each connector declares a schema the console renders as a setup form, so adding

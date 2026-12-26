@@ -1,7 +1,7 @@
 {
   "$schema": "https://example.com/schemas/marketplace/v1.json",
   "version": "1.0.0",
-  "generated": "2026-12-26T11:03:02Z",
+  "generated": "2026-12-26T12:28:31Z",
   "categories": [
     {
       "id": "playbooks",
@@ -20,29 +20,29 @@
     }
   ],
   "stats": {
-    "total": 7591,
+    "total": 7594,
     "playbooks": 89,
     "playbook_packs": 64,
     "detections": 7409,
-    "plugins": 93,
-    "verified": 1469,
+    "plugins": 96,
+    "verified": 1472,
     "community": 2,
     "by_tier": {
       "beta": 7,
       "community": 2,
       "imported": 6113,
-      "stable": 1469
+      "stable": 1472
     },
     "detections_by_tier": {
       "community": 2,
       "imported": 6113,
       "stable": 1294
     },
-    "executable": 3550,
+    "executable": 3553,
     "quarantined": 4041,
     "executable_detections": 3368,
     "reference_only_detections": 4041,
-    "not_a_detection": 182
+    "not_a_detection": 185
   },
   "mitre_coverage": {
     "unique_techniques": 401,
@@ -254292,6 +254292,31 @@
       "sha256": "a74009a240cec96149003ce862132eb62939b5ea4d413d22b724a6b109816123"
     },
     {
+      "id": "crowdsec",
+      "type": "plugin",
+      "name": "CrowdSec Connector",
+      "description": "CrowdSec alerts from a Local API: which address attacked which server, how, and whether it is banned. Read-only; needs a machine account.",
+      "version": "1.0.0",
+      "author": "Prahari Core Team",
+      "tags": [
+        "network",
+        "ips",
+        "crowdsec",
+        "open-source"
+      ],
+      "plugin_type": "connector",
+      "license": "AGPL-3.0-only",
+      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/crowdsec.py",
+      "min_prahari_version": "25.1.0",
+      "sdks": [],
+      "mitre_techniques": [],
+      "verified": true,
+      "source": "core",
+      "tier": "stable",
+      "path": "plugins/crowdsec/plugin.yaml",
+      "sha256": "f3823271876f2253fbdd13e11b5494120c6a35d78001686177282c032ba06618"
+    },
+    {
       "id": "datadog",
       "type": "plugin",
       "name": "Datadog Connector (Logs + APM)",
@@ -254851,6 +254876,32 @@
       "sha256": "20639dc282d60aa35964e3edb3037800d18fa6f3ad782328050c017bf9eab64c"
     },
     {
+      "id": "keycloak",
+      "type": "plugin",
+      "name": "Keycloak Connector",
+      "description": "Keycloak sign-ins, failures, lockouts and administrator changes for one realm, over the Admin REST API. Read-only; needs the view-events role.",
+      "version": "1.0.0",
+      "author": "Prahari Core Team",
+      "tags": [
+        "iam",
+        "identity",
+        "sso",
+        "keycloak",
+        "open-source"
+      ],
+      "plugin_type": "connector",
+      "license": "AGPL-3.0-only",
+      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/keycloak.py",
+      "min_prahari_version": "25.1.0",
+      "sdks": [],
+      "mitre_techniques": [],
+      "verified": true,
+      "source": "core",
+      "tier": "stable",
+      "path": "plugins/keycloak/plugin.yaml",
+      "sha256": "db359a60262e16ff1bc76d76c6f2a236b7c9f325ad84c89162591565a207a80f"
+    },
+    {
       "id": "kubernetes-audit",
       "type": "plugin",
       "name": "Kubernetes Audit Logs",
@@ -255169,6 +255220,31 @@
       "tier": "stable",
       "path": "plugins/onepassword-events/plugin.yaml",
       "sha256": "8c647f869563e5ad946f3448f7bbd4575294595e4df4f8b158ecdbdb5f3956ea"
+    },
+    {
+      "id": "opensearch",
+      "type": "plugin",
+      "name": "OpenSearch Connector",
+      "description": "OpenSearch alerts from Security Analytics detectors and Alerting monitors, with the log record that matched. Read-only.",
+      "version": "1.0.0",
+      "author": "Prahari Core Team",
+      "tags": [
+        "siem",
+        "sigma",
+        "opensearch",
+        "open-source"
+      ],
+      "plugin_type": "connector",
+      "license": "AGPL-3.0-only",
+      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/opensearch.py",
+      "min_prahari_version": "25.1.0",
+      "sdks": [],
+      "mitre_techniques": [],
+      "verified": true,
+      "source": "core",
+      "tier": "stable",
+      "path": "plugins/opensearch/plugin.yaml",
+      "sha256": "0eb66d7ce7b5360fbc44126d5d5dfa53968e6d051ba387a7fd0b54d0f9f20a1b"
     },
     {
       "id": "opsgenie",

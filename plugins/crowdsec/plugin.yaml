@@ -1,0 +1,34 @@
+id: crowdsec
+name: CrowdSec Connector
+version: "1.0.0"
+plugin_type: connector
+tier: stable
+description: >
+  CrowdSec alerts from a Local API: which address attacked which server, how,
+  and whether it is banned. Read-only; needs a machine account.
+author: Prahari Core Team
+tags: [network, ips, crowdsec, open-source]
+homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/crowdsec.py
+license: AGPL-3.0-only
+min_prahari_version: "25.1.0"
+config_schema:
+  type: object
+  required: [base_url, machine_id, password]
+  properties:
+    base_url:
+      type: string
+      description: "Address of the CrowdSec Local API"
+    machine_id:
+      type: string
+      description: "Name of a machine account made for Prahari"
+    password:
+      type: string
+      description: "Password of that machine account"
+      secret: true
+    ca_cert:
+      type: string
+      description: The authority's certificate in PEM form, when the server's own is privately signed.
+    verify_tls:
+      type: boolean
+      description: Verify the server's certificate. Leave on outside a lab.
+      default: true

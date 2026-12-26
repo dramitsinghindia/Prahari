@@ -1,0 +1,118 @@
+{
+  "events": [
+    {
+      "id": "799d68d1-d29d-498d-9ebc-2e8e9dea3ea1",
+      "time": 1798287281503,
+      "type": "LOGIN",
+      "realmId": "07548a2a-6c5b-4f8a-9bb4-a8a953082776",
+      "clientId": "app",
+      "userId": "ac66a159-c077-4730-a7cc-b77749d80033",
+      "sessionId": "CnQ6Nh0E-qW7JitgVA9HGckF",
+      "ipAddress": "172.17.0.1",
+      "details": {
+        "refresh_token_provider_id": "default",
+        "auth_method": "openid-connect",
+        "token_id": "onrtro:2d9faad4-2bbc-22b7-6bea-64db1aa0f681",
+        "grant_type": "password",
+        "refresh_token_type": "Refresh",
+        "scope": "profile email",
+        "refresh_token_id": "e36b1301-6784-331b-d506-6674279757f9",
+        "client_auth_method": "client-secret",
+        "username": "asha"
+      }
+    },
+    {
+      "id": "a682f3a4-191d-4db3-8aa8-80803e28a42d",
+      "time": 1798287281559,
+      "type": "LOGIN_ERROR",
+      "realmId": "07548a2a-6c5b-4f8a-9bb4-a8a953082776",
+      "clientId": "app",
+      "userId": "ac66a159-c077-4730-a7cc-b77749d80033",
+      "ipAddress": "172.17.0.1",
+      "error": "invalid_user_credentials",
+      "details": {
+        "auth_method": "openid-connect",
+        "grant_type": "password",
+        "client_auth_method": "client-secret",
+        "username": "asha"
+      }
+    },
+    {
+      "id": "6ac5ce22-b72d-4639-b3e0-9bd8ce83b24e",
+      "time": 1798287281690,
+      "type": "LOGIN_ERROR",
+      "realmId": "07548a2a-6c5b-4f8a-9bb4-a8a953082776",
+      "clientId": "app",
+      "userId": "ac66a159-c077-4730-a7cc-b77749d80033",
+      "ipAddress": "172.17.0.1",
+      "error": "invalid_user_credentials",
+      "details": {
+        "auth_method": "openid-connect",
+        "grant_type": "password",
+        "client_auth_method": "client-secret",
+        "username": "asha"
+      }
+    },
+    {
+      "id": "6ed08a28-916c-4d6b-9ac1-4a78dd7c7136",
+      "time": 1798287281694,
+      "type": "USER_DISABLED_BY_TEMPORARY_LOCKOUT",
+      "realmId": "07548a2a-6c5b-4f8a-9bb4-a8a953082776",
+      "userId": "ac66a159-c077-4730-a7cc-b77749d80033",
+      "ipAddress": "172.17.0.1",
+      "details": {
+        "reason": "brute_force_attack detected",
+        "num_failures": "2",
+        "not_before": "2026-12-26T12:15:41"
+      }
+    },
+    {
+      "id": "4981de73-2c57-4bb6-a3f6-c5812494ca83",
+      "time": 1798287281868,
+      "type": "CLIENT_LOGIN",
+      "realmId": "07548a2a-6c5b-4f8a-9bb4-a8a953082776",
+      "clientId": "prahari",
+      "userId": "5532ecb4-ee21-4f74-a1d0-a0b41950d3b4",
+      "ipAddress": "172.17.0.1",
+      "details": {
+        "token_id": "trrtcc:f253a399-5ba2-2dcc-76db-b7164ef01562",
+        "grant_type": "client_credentials",
+        "scope": "profile email",
+        "client_auth_method": "client-secret",
+        "username": "service-account-prahari"
+      }
+    }
+  ],
+  "admin_events": [
+    {
+      "id": "65a99074-a5e6-4f5b-8fa1-29f3519397a2",
+      "time": 1798287281236,
+      "realmId": "07548a2a-6c5b-4f8a-9bb4-a8a953082776",
+      "authDetails": {
+        "realmId": "b1db6565-05d6-4d36-a3b6-7571cca12746",
+        "clientId": "f290da61-13e4-4dd7-b19c-9c7890a444dd",
+        "userId": "8f6d0504-b333-4cf4-b0de-e719dcad10f2",
+        "ipAddress": "172.17.0.1"
+      },
+      "operationType": "CREATE",
+      "resourceType": "USER",
+      "resourcePath": "users/ac66a159-c077-4730-a7cc-b77749d80033",
+      "representation": "{\"username\":\"asha\",\"firstName\":\"A\",\"lastName\":\"R\",\"email\":\"a@example.in\",\"emailVerified\":true,\"enabled\":true}"
+    },
+    {
+      "id": "3bea5a27-3ab9-428c-9771-b99da6e31be2",
+      "time": 1798287281397,
+      "realmId": "07548a2a-6c5b-4f8a-9bb4-a8a953082776",
+      "authDetails": {
+        "realmId": "b1db6565-05d6-4d36-a3b6-7571cca12746",
+        "clientId": "f290da61-13e4-4dd7-b19c-9c7890a444dd",
+        "userId": "8f6d0504-b333-4cf4-b0de-e719dcad10f2",
+        "ipAddress": "172.17.0.1"
+      },
+      "operationType": "CREATE",
+      "resourceType": "CLIENT_ROLE_MAPPING",
+      "resourcePath": "users/5532ecb4-ee21-4f74-a1d0-a0b41950d3b4/role-mappings/clients/ed073b42-085c-4fd7-973d-1f59d69c35d5",
+      "representation": "[{\"id\":\"a18dc8da-4800-45bb-8e22-4cf97670c82f\",\"name\":\"view-events\",\"description\":\"${role_view-events}\",\"composite\":false,\"clientRole\":true,\"containerId\":\"ed073b42-085c-4fd7-973d-1f59d69c35d5\",\"attributes\":{}}]"
+    }
+  ]
+}

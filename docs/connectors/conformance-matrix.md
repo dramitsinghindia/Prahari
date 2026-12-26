@@ -6,7 +6,7 @@
 > async coroutines, valid capabilities, secret fields marked `secret`).
 > Live-vendor sandbox smoke is a separate wave; this gates the contract.
 
-**99 / 99 connectors conform** to the runtime contract.
+**102 / 102 connectors conform** to the runtime contract.
 
 | connector | category | fields | vaulted | caps | test_connection | fetch_alerts | normalize |
 |-----------|----------|-------:|--------:|-----:|:---------------:|:------------:|:---------:|
@@ -35,6 +35,7 @@
 | confluence_audit | saas | 3 | 1 | 2 | ✅ | ✅ | ✅ |
 | cortex_xdr | edr | 3 | 2 | 3 | ✅ | ✅ | ✅ |
 | cortex_xsiam | siem | 3 | 2 | 5 | ✅ | ✅ | ✅ |
+| crowdsec | network | 5 | 1 | 1 | ✅ | ✅ | ✅ |
 | crowdstrike | edr | 3 | 1 | 6 | ✅ | ✅ | ✅ |
 | darktrace | ndr | 4 | 2 | 3 | ✅ | ✅ | ✅ |
 | datadog | siem | 5 | 2 | 4 | ✅ | ✅ | ✅ |
@@ -61,6 +62,7 @@
 | imperva | network | 3 | 1 | 3 | ✅ | ✅ | ✅ |
 | jira | saas | 3 | 1 | 3 | ✅ | ✅ | ✅ |
 | jumpcloud | iam | 1 | 1 | 2 | ✅ | ✅ | ✅ |
+| keycloak | iam | 6 | 1 | 2 | ✅ | ✅ | ✅ |
 | kubernetes_audit | cloud | 5 | 1 | 2 | ✅ | ✅ | ✅ |
 | lacework | cloud | 4 | 1 | 5 | ✅ | ✅ | ✅ |
 | llm_usage | saas | 4 | 1 | 2 | ✅ | ✅ | ✅ |
@@ -72,6 +74,7 @@
 | oci | cloud | 6 | 1 | 3 | ✅ | ✅ | ✅ |
 | okta | iam | 2 | 1 | 6 | ✅ | ✅ | ✅ |
 | onepassword | iam | 2 | 1 | 1 | ✅ | ✅ | ✅ |
+| opensearch | siem | 5 | 1 | 1 | ✅ | ✅ | ✅ |
 | opsgenie | saas | 2 | 1 | 3 | ✅ | ✅ | ✅ |
 | orca | cloud | 2 | 1 | 1 | ✅ | ✅ | ✅ |
 | osctrl | edr | 4 | 1 | 4 | ✅ | ✅ | ✅ |

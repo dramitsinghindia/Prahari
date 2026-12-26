@@ -38,7 +38,7 @@ curl -X POST http://localhost:8081/v1/ingest/batch \
        "title":"Encoded PowerShell from Office","host":"WIN-FIN-01"}]}'
 ```
 
-Or pull, by configuring one of **99 click-and-connect data connectors** in **Settings → Connectors** — Splunk, Sentinel,
+Or pull, by configuring one of **102 click-and-connect data connectors** in **Settings → Connectors** — Splunk, Sentinel,
 Elastic, CrowdStrike, Okta, AWS and Kubernetes audit among those with vendor-specific normalization and setup docs
 ([coverage](https://dramitsinghindia.github.io/Prahari/docs/connectors/api-coverage)). Without a vendor profile a connector still ingests
 through a generic mapping resolving host, user and source IP.

@@ -1,0 +1,354 @@
+[
+  {
+    "capacity": 5,
+    "created_at": "2026-12-26T12:17:56Z",
+    "decisions": [
+      {
+        "duration": "3h59m8s",
+        "id": 2,
+        "origin": "crowdsec",
+        "scenario": "crowdsecurity/ssh-bf",
+        "scope": "Ip",
+        "simulated": false,
+        "type": "ban",
+        "value": "203.0.113.9"
+      }
+    ],
+    "events": [
+      {
+        "meta": [
+          {
+            "key": "ASNNumber",
+            "value": "0"
+          },
+          {
+            "key": "IsInEU",
+            "value": "false"
+          },
+          {
+            "key": "datasource_path",
+            "value": "/tmp/auth.log"
+          },
+          {
+            "key": "datasource_type",
+            "value": "file"
+          },
+          {
+            "key": "log_type",
+            "value": "ssh_failed-auth"
+          },
+          {
+            "key": "machine",
+            "value": "web1"
+          },
+          {
+            "key": "service",
+            "value": "ssh"
+          },
+          {
+            "key": "source_ip",
+            "value": "203.0.113.9"
+          },
+          {
+            "key": "target_user",
+            "value": "root"
+          },
+          {
+            "key": "timestamp",
+            "value": "2026-12-26T12:17:00Z"
+          }
+        ],
+        "timestamp": "2026-12-26 12:17:00 +0000 UTC"
+      },
+      {
+        "meta": [
+          {
+            "key": "ASNNumber",
+            "value": "0"
+          },
+          {
+            "key": "IsInEU",
+            "value": "false"
+          },
+          {
+            "key": "datasource_path",
+            "value": "/tmp/auth.log"
+          },
+          {
+            "key": "datasource_type",
+            "value": "file"
+          },
+          {
+            "key": "log_type",
+            "value": "ssh_failed-auth"
+          },
+          {
+            "key": "machine",
+            "value": "web1"
+          },
+          {
+            "key": "service",
+            "value": "ssh"
+          },
+          {
+            "key": "source_ip",
+            "value": "203.0.113.9"
+          },
+          {
+            "key": "target_user",
+            "value": "root"
+          },
+          {
+            "key": "timestamp",
+            "value": "2026-12-26T12:17:01Z"
+          }
+        ],
+        "timestamp": "2026-12-26 12:17:01 +0000 UTC"
+      },
+      {
+        "meta": [
+          {
+            "key": "ASNNumber",
+            "value": "0"
+          },
+          {
+            "key": "IsInEU",
+            "value": "false"
+          },
+          {
+            "key": "datasource_path",
+            "value": "/tmp/auth.log"
+          },
+          {
+            "key": "datasource_type",
+            "value": "file"
+          },
+          {
+            "key": "log_type",
+            "value": "ssh_failed-auth"
+          },
+          {
+            "key": "machine",
+            "value": "web1"
+          },
+          {
+            "key": "service",
+            "value": "ssh"
+          },
+          {
+            "key": "source_ip",
+            "value": "203.0.113.9"
+          },
+          {
+            "key": "target_user",
+            "value": "root"
+          },
+          {
+            "key": "timestamp",
+            "value": "2026-12-26T12:17:02Z"
+          }
+        ],
+        "timestamp": "2026-12-26 12:17:02 +0000 UTC"
+      },
+      {
+        "meta": [
+          {
+            "key": "ASNNumber",
+            "value": "0"
+          },
+          {
+            "key": "IsInEU",
+            "value": "false"
+          },
+          {
+            "key": "datasource_path",
+            "value": "/tmp/auth.log"
+          },
+          {
+            "key": "datasource_type",
+            "value": "file"
+          },
+          {
+            "key": "log_type",
+            "value": "ssh_failed-auth"
+          },
+          {
+            "key": "machine",
+            "value": "web1"
+          },
+          {
+            "key": "service",
+            "value": "ssh"
+          },
+          {
+            "key": "source_ip",
+            "value": "203.0.113.9"
+          },
+          {
+            "key": "target_user",
+            "value": "root"
+          },
+          {
+            "key": "timestamp",
+            "value": "2026-12-26T12:17:03Z"
+          }
+        ],
+        "timestamp": "2026-12-26 12:17:03 +0000 UTC"
+      },
+      {
+        "meta": [
+          {
+            "key": "ASNNumber",
+            "value": "0"
+          },
+          {
+            "key": "IsInEU",
+            "value": "false"
+          },
+          {
+            "key": "datasource_path",
+            "value": "/tmp/auth.log"
+          },
+          {
+            "key": "datasource_type",
+            "value": "file"
+          },
+          {
+            "key": "log_type",
+            "value": "ssh_failed-auth"
+          },
+          {
+            "key": "machine",
+            "value": "web1"
+          },
+          {
+            "key": "service",
+            "value": "ssh"
+          },
+          {
+            "key": "source_ip",
+            "value": "203.0.113.9"
+          },
+          {
+            "key": "target_user",
+            "value": "root"
+          },
+          {
+            "key": "timestamp",
+            "value": "2026-12-26T12:17:04Z"
+          }
+        ],
+        "timestamp": "2026-12-26 12:17:04 +0000 UTC"
+      },
+      {
+        "meta": [
+          {
+            "key": "ASNNumber",
+            "value": "0"
+          },
+          {
+            "key": "IsInEU",
+            "value": "false"
+          },
+          {
+            "key": "datasource_path",
+            "value": "/tmp/auth.log"
+          },
+          {
+            "key": "datasource_type",
+            "value": "file"
+          },
+          {
+            "key": "log_type",
+            "value": "ssh_failed-auth"
+          },
+          {
+            "key": "machine",
+            "value": "web1"
+          },
+          {
+            "key": "service",
+            "value": "ssh"
+          },
+          {
+            "key": "source_ip",
+            "value": "203.0.113.9"
+          },
+          {
+            "key": "target_user",
+            "value": "root"
+          },
+          {
+            "key": "timestamp",
+            "value": "2026-12-26T12:17:05Z"
+          }
+        ],
+        "timestamp": "2026-12-26 12:17:05 +0000 UTC"
+      }
+    ],
+    "events_count": 6,
+    "id": 2,
+    "kind": "crowdsec",
+    "labels": null,
+    "leakspeed": "10s",
+    "machine_id": "localhost",
+    "message": "Ip 203.0.113.9 performed 'crowdsecurity/ssh-bf' (6 events over 5s) at 2026-12-26 12:17:05 +0000 UTC",
+    "meta": [
+      {
+        "key": "target_user",
+        "value": "[\"root\"]"
+      }
+    ],
+    "remediation": true,
+    "scenario": "crowdsecurity/ssh-bf",
+    "scenario_hash": "242f36684d66bbae3044e576b7cfffef62d5323465f3f74f87923167c6d93356",
+    "scenario_version": "0.3",
+    "simulated": false,
+    "source": {
+      "as_number": "0",
+      "ip": "203.0.113.9",
+      "scope": "Ip",
+      "value": "203.0.113.9"
+    },
+    "start_at": "2026-12-26T12:17:00Z",
+    "stop_at": "2026-12-26T12:17:05Z",
+    "uuid": "488c5fc1-bc57-4dc4-8830-965015e346db"
+  },
+  {
+    "capacity": 0,
+    "created_at": "2026-12-26T12:17:54Z",
+    "decisions": [
+      {
+        "duration": "3h59m56s",
+        "id": 1,
+        "origin": "cscli",
+        "scenario": "manual-ban",
+        "scope": "Ip",
+        "simulated": false,
+        "type": "ban",
+        "value": "203.0.113.77"
+      }
+    ],
+    "events": null,
+    "events_count": 1,
+    "id": 1,
+    "kind": "cscli",
+    "labels": null,
+    "leakspeed": "0",
+    "machine_id": "localhost",
+    "message": "manual-ban",
+    "remediation": true,
+    "scenario": "manual-ban",
+    "scenario_hash": "",
+    "scenario_version": "",
+    "simulated": false,
+    "source": {
+      "ip": "203.0.113.77",
+      "scope": "Ip",
+      "value": "203.0.113.77"
+    },
+    "start_at": "2026-12-26T12:17:53Z",
+    "stop_at": "2026-12-26T12:17:53Z",
+    "uuid": "38f98a0d-e5e3-422d-9eda-6adee28a512c"
+  }
+]

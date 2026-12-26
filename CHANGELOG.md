@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   failed sign-ins raise one. Start with
   `-f infra/compose/docker-compose.syslog.yml`.
 - **`PRAHARI_SYSLOG_TIMEZONE`** for devices that send local time and no zone.
+- **Keycloak, CrowdSec and OpenSearch connectors.** Sign-ins, lockouts and
+  administrator changes from Keycloak; attacks CrowdSec saw and whether it banned
+  them; alerts from OpenSearch detectors and monitors with the matching record.
 - **Push addresses for Falco, Suricata and Zeek.** Under Connectors, Universal
   capture, choose the sensor's template and give it the address.
 - **DefSIEM connector.** Reads a DefSIEM server's alerts with their host, user,

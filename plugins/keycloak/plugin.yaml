@@ -1,0 +1,37 @@
+id: keycloak
+name: Keycloak Connector
+version: "1.0.0"
+plugin_type: connector
+tier: stable
+description: >
+  Keycloak sign-ins, failures, lockouts and administrator changes for one
+  realm, over the Admin REST API. Read-only; needs the view-events role.
+author: Prahari Core Team
+tags: [iam, identity, sso, keycloak, open-source]
+homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/keycloak.py
+license: AGPL-3.0-only
+min_prahari_version: "25.1.0"
+config_schema:
+  type: object
+  required: [base_url, realm, client_id, client_secret]
+  properties:
+    base_url:
+      type: string
+      description: "Address of the Keycloak server, without /realms"
+    realm:
+      type: string
+      description: "The realm to read"
+    client_id:
+      type: string
+      description: "A confidential client of that realm with a service account"
+    client_secret:
+      type: string
+      description: "That client's secret"
+      secret: true
+    ca_cert:
+      type: string
+      description: The authority's certificate in PEM form, when the server's own is privately signed.
+    verify_tls:
+      type: boolean
+      description: Verify the server's certificate. Leave on outside a lab.
+      default: true

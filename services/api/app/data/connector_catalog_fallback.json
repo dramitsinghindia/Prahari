@@ -1127,6 +1127,53 @@
   },
   {
     "capabilities": [
+      "pull_alerts"
+    ],
+    "category": "network",
+    "connector_id": "crowdsec",
+    "connector_name": "CrowdSec",
+    "description": "CrowdSec alerts: which address attacked which server, how, and whether it is banned.",
+    "docs_url": "/docs/connectors/crowdsec",
+    "fields": [
+      {
+        "label": "Local API URL",
+        "name": "base_url",
+        "placeholder": "http://crowdsec.example.internal:8080",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "help_text": "Made with: cscli machines add prahari --auto -f -",
+        "label": "Machine Name",
+        "name": "machine_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Password",
+        "name": "password",
+        "required": true,
+        "type": "secret"
+      },
+      {
+        "help_text": "Only when the server's certificate is signed by your own authority. Paste its CA certificate.",
+        "label": "CA Certificate",
+        "name": "ca_cert",
+        "required": false,
+        "type": "textarea"
+      },
+      {
+        "default": true,
+        "help_text": "Leave on. Off is for a lab only.",
+        "label": "Verify TLS Certificate",
+        "name": "verify_tls",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "capabilities": [
       "pull_alerts",
       "isolate_host",
       "unisolate_host",
@@ -2216,6 +2263,62 @@
   },
   {
     "capabilities": [
+      "pull_alerts",
+      "pull_logs"
+    ],
+    "category": "iam",
+    "connector_id": "keycloak",
+    "connector_name": "Keycloak",
+    "description": "Keycloak sign-ins, failures, lockouts and administrator changes for one realm.",
+    "docs_url": "/docs/connectors/keycloak",
+    "fields": [
+      {
+        "help_text": "Without /realms. Servers before version 17 need /auth at the end.",
+        "label": "Keycloak URL",
+        "name": "base_url",
+        "placeholder": "https://sso.example.internal",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Realm",
+        "name": "realm",
+        "placeholder": "corp",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "help_text": "A confidential client of that realm with a service account.",
+        "label": "Client ID",
+        "name": "client_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Client Secret",
+        "name": "client_secret",
+        "required": true,
+        "type": "secret"
+      },
+      {
+        "help_text": "Only when the server's certificate is signed by your own authority. Paste its CA certificate.",
+        "label": "CA Certificate",
+        "name": "ca_cert",
+        "required": false,
+        "type": "textarea"
+      },
+      {
+        "default": true,
+        "help_text": "Leave on. Off is for a lab only.",
+        "label": "Verify TLS Certificate",
+        "name": "verify_tls",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "capabilities": [
       "pull_audit",
       "pull_alerts"
     ],
@@ -2787,6 +2890,53 @@
         "name": "base_url",
         "required": false,
         "type": "string"
+      }
+    ]
+  },
+  {
+    "capabilities": [
+      "pull_alerts"
+    ],
+    "category": "siem",
+    "connector_id": "opensearch",
+    "connector_name": "OpenSearch",
+    "description": "OpenSearch alerts from Security Analytics detectors and Alerting monitors, with the record that matched.",
+    "docs_url": "/docs/connectors/opensearch",
+    "fields": [
+      {
+        "label": "OpenSearch URL",
+        "name": "base_url",
+        "placeholder": "https://opensearch.example.internal:9200",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "help_text": "A user with read access to Security Analytics and Alerting.",
+        "label": "Username",
+        "name": "username",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Password",
+        "name": "password",
+        "required": true,
+        "type": "secret"
+      },
+      {
+        "help_text": "Only when the server's certificate is signed by your own authority. Paste its CA certificate.",
+        "label": "CA Certificate",
+        "name": "ca_cert",
+        "required": false,
+        "type": "textarea"
+      },
+      {
+        "default": true,
+        "help_text": "Leave on. Off is for a lab only.",
+        "label": "Verify TLS Certificate",
+        "name": "verify_tls",
+        "required": false,
+        "type": "boolean"
       }
     ]
   },
