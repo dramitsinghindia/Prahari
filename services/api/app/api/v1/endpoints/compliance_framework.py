@@ -47,7 +47,7 @@ import io
 import json
 import logging
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
@@ -56,6 +56,7 @@ from sqlalchemy import text
 
 from app.api.v1.deps import AuthUser, DBSession, require_permission
 from app.api.v1.endpoints.compliance import FRAMEWORKS
+from app.services import compliance_india
 
 logger = logging.getLogger(__name__)
 
@@ -114,6 +115,11 @@ class Control(BaseModel):
     description: str | None = None
     #: True when the platform can attest this control from its own state.
     automatable: bool = False
+    #: The three below exist only for frameworks that say them: `evidence`,
+    #: `partly` or `yours`, what to do about the control, and the paragraph.
+    support: str | None = None
+    how: str | None = None
+    reference: str | None = None
 
 
 class ControlWithEvidence(BaseModel):
@@ -132,9 +138,20 @@ class FrameworkSummary(BaseModel):
     pct: float
 
 
+class FrameworkSource(BaseModel):
+    """The text a framework's controls were taken from, and its limits."""
+
+    name: str
+    scope: str
+    url: str
+    #: When the text was last read.
+    checked: date
+
+
 class FrameworkDetail(BaseModel):
     framework: str
     framework_name: str
+    source: FrameworkSource | None = None
     summary: FrameworkSummary
     controls: list[ControlWithEvidence]
     generated_at: datetime
@@ -315,6 +332,12 @@ ATTESTATIONS = {
 }
 
 
+def attestation_for(framework: str, control_id: str) -> compliance_india.Attestation | None:
+    """How the platform can attest one control, when it can."""
+    duty = compliance_india.BY_ID.get(framework, {}).get(control_id)
+    return duty.proof if duty else ATTESTATIONS.get(control_id)
+
+
 @router.get("/{framework}", response_model=FrameworkDetail, summary="One framework's control status")
 async def framework_detail(
     framework: str,
@@ -355,6 +378,7 @@ async def framework_detail(
     for cid, title in controls.items():
         evidence = by_control.get(cid, [])
         latest = _latest_status(evidence)
+        duty = compliance_india.BY_ID.get(key, {}).get(cid)
         tally[latest] += 1
         items.append(
             ControlWithEvidence(
@@ -364,7 +388,11 @@ async def framework_detail(
                     control_id=cid,
                     category=key,
                     title=title,
-                    automatable=cid in ATTESTATIONS,
+                    description=duty.asks if duty else None,
+                    automatable=attestation_for(key, cid) is not None,
+                    support=duty.support if duty else None,
+                    how=duty.how if duty else None,
+                    reference=duty.reference if duty else None,
                 ),
                 evidence=evidence,
                 latest_status=latest,
@@ -372,9 +400,11 @@ async def framework_detail(
         )
 
     total = len(items)
+    source = compliance_india.SOURCES.get(key)
     return FrameworkDetail(
         framework=key,
-        framework_name=key,
+        framework_name=source.name if source else key,
+        source=FrameworkSource(name=source.name, scope=source.scope, url=source.url, checked=compliance_india.CHECKED) if source else None,
         summary=FrameworkSummary(
             total=total,
             # `collected` counts controls with evidence that has not been
@@ -449,7 +479,7 @@ async def framework_collect(
     ).scalar_one_or_none()
 
     for cid, title in FRAMEWORKS[key].items():
-        attest = ATTESTATIONS.get(cid)
+        attest = attestation_for(key, cid)
         if attest is None:
             results.append(
                 CollectedControl(
@@ -460,7 +490,13 @@ async def framework_collect(
             )
             continue
 
-        ok, summary, payload = await attest(db, user.tenant_id)
+        try:
+            # A savepoint each: one that cannot be read must not lose the others.
+            async with db.begin_nested():
+                ok, summary, payload = await attest(db, user.tenant_id)
+        except Exception:  # noqa: BLE001 - reported on the control, never a 500
+            logger.exception("compliance: attestation failed for %s %s", key, cid)
+            ok, summary, payload = False, "Prahari could not read its own records for this. The API log says why.", {}
         if not ok:
             results.append(CollectedControl(control_id=cid, outcome="manual", detail=summary))
             continue

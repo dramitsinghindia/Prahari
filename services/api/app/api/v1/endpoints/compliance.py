@@ -54,6 +54,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 
 from app.api.v1.deps import AuthUser, DBSession, require_permission
+from app.services import compliance_india
 
 logger = logging.getLogger(__name__)
 
@@ -64,6 +65,8 @@ router = APIRouter(prefix="/compliance", tags=["compliance"])
 # ────────────────────────────────────────────────────────────────────────────
 
 FRAMEWORKS: dict[str, dict[str, str]] = {
+    # Indian rules, with what each asks and where it says so.
+    **compliance_india.CONTROLS,
     "SOC2": {
         "CC1.1": "Common Criteria — Commitment to Competence",
         "CC6.1": "Logical and Physical Access Controls",

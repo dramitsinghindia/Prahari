@@ -6,6 +6,10 @@ interface Props {
 }
 
 const FRAMEWORK_NAMES: Record<string, string> = {
+  cert_in: 'CERT-In directions',
+  rbi: 'RBI cybersecurity directions',
+  sebi_cscrf: 'SEBI CSCRF',
+  dpdp: 'DPDP Rules',
   soc2: 'SOC 2 Type II',
   iso27001: 'ISO 27001',
   nist_csf: 'NIST CSF',

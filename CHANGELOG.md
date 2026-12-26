@@ -9,10 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Compliance checklists for India.** The Compliance page lists 51 duties from the
+  CERT-In directions, RBI's 2026 cybersecurity directions, SEBI's CSCRF and the DPDP
+  Rules, each with its paragraph and a link to the rule. Prahari collects the proof it
+  holds, such as reports filed on time and how far back logs go, and says which duties
+  are yours to show. You can add your own proof, accept or reject entries, and print
+  the list for an auditor.
 - **Every release carries its Python and npm packages.** The three npm and five
   Python packages are built, given the release's number and attached to the
   release page, where `pip` and `npm` can install them. Uploading to PyPI and npm
   starts once those accounts are set up.
+
+### Fixed
+
+- **The compliance pages work.** The heatmap crashed when opened, the SOC 2 export
+  failed, the status filters never matched anything, and there was no way to add,
+  accept or reject evidence. The heatmap is gone: the filters show the same thing.
+- **The guide on keeping logs was wrong about location.** It said CERT-In logs must be
+  kept in India. CERT-In's own FAQ also allows storage abroad if the logs can be
+  produced to it in a reasonable time.
 
 ### Changed
 

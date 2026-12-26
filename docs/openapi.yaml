@@ -31113,6 +31113,21 @@ components:
           type: boolean
           title: Automatable
           default: false
+        support:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Support
+        how:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: How
+        reference:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reference
       type: object
       required:
       - id
@@ -34666,6 +34681,10 @@ components:
         framework_name:
           type: string
           title: Framework Name
+        source:
+          anyOf:
+          - $ref: '#/components/schemas/FrameworkSource'
+          - type: 'null'
         summary:
           $ref: '#/components/schemas/FrameworkSummary'
         controls:
@@ -34685,6 +34704,29 @@ components:
       - controls
       - generated_at
       title: FrameworkDetail
+    FrameworkSource:
+      properties:
+        name:
+          type: string
+          title: Name
+        scope:
+          type: string
+          title: Scope
+        url:
+          type: string
+          title: Url
+        checked:
+          type: string
+          format: date
+          title: Checked
+      type: object
+      required:
+      - name
+      - scope
+      - url
+      - checked
+      title: FrameworkSource
+      description: The text a framework's controls were taken from, and its limits.
     FrameworkSummary:
       properties:
         total:

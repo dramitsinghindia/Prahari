@@ -56,9 +56,8 @@ Checked 2026-12-25 against the regulator's own text unless it says otherwise:
   search of India Code, not opened.
 * ``telecom_critical``: Telecommunications (Critical Telecommunication
   Infrastructure) Rules, 2024: six hours from **occurrence**.
-* ``dpdp_board``: Digital Personal Data Protection Rules, 2025, rule 7(2), as
-  quoted in DSCI's brief on the notified rules. Not in force until eighteen
-  months after publication.
+* ``dpdp_board``: Digital Personal Data Protection Rules, 2025, rule 7(2)(b),
+  read in the gazette. Not in force until eighteen months after publication.
 
 IRDAI is not here. Its guidelines were replaced in April 2026 and the new
 annexure has not been read; the 2023 text pointed insurers at CERT-In's six

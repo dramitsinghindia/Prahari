@@ -5,7 +5,34 @@ export const metadata: Metadata = {
   title: 'Compliance',
 };
 
-const FRAMEWORKS = [
+const INDIA = [
+  {
+    id: 'cert_in',
+    name: 'CERT-In directions',
+    description: 'Report incidents in 6 hours, keep logs for 180 days, and the rest of the April 2022 directions.',
+    badge: 'All organisations',
+  },
+  {
+    id: 'rbi',
+    name: 'RBI cybersecurity directions',
+    description: 'What the 2026 directions ask of a bank’s security operations centre.',
+    badge: 'Banks',
+  },
+  {
+    id: 'sebi_cscrf',
+    name: 'SEBI CSCRF',
+    description: 'Monitoring, response and reporting duties for entities SEBI regulates.',
+    badge: 'Securities market',
+  },
+  {
+    id: 'dpdp',
+    name: 'DPDP Rules',
+    description: 'Safeguards for personal data and what to do after a breach. In force from May 2027.',
+    badge: 'Personal data',
+  },
+];
+
+const INTERNATIONAL = [
   {
     id: 'soc2',
     name: 'SOC 2 Type II',
@@ -68,38 +95,43 @@ const FRAMEWORKS = [
   },
 ];
 
+function Cards({ frameworks }: { frameworks: typeof INDIA }) {
+  return (
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {frameworks.map((fw) => (
+        <Link
+          key={fw.id}
+          href={`/compliance/${fw.id}`}
+          className="group block rounded-lg border border-surface-border bg-surface-card p-5 shadow-[var(--card-shadow)] transition-all hover:border-brand-500"
+        >
+          <div className="mb-3 flex items-start justify-between">
+            <h3 className="text-base font-semibold text-white transition-colors group-hover:text-blue-400">{fw.name}</h3>
+            <span className="ml-2 shrink-0 rounded-full bg-gray-700 px-2 py-0.5 text-xs text-gray-300">{fw.badge}</span>
+          </div>
+          <p className="text-sm leading-relaxed text-gray-400">{fw.description}</p>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 export default function CompliancePage() {
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6 p-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Compliance Frameworks</h1>
-        <p className="text-gray-400 text-sm mt-1">
-          Select a framework to view controls, collect evidence, and export reports.
+        <h1 className="text-2xl font-bold text-white">Compliance</h1>
+        <p className="mt-1 text-sm text-gray-400">
+          Pick a rule book to see what it asks, collect the proof Prahari holds, add your own and print it for an auditor.
         </p>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {FRAMEWORKS.map((fw) => (
-          <Link
-            key={fw.id}
-            href={`/compliance/${fw.id}`}
-            className="block bg-surface-card border border-surface-border rounded-lg shadow-[var(--card-shadow)] p-5 hover:border-brand-500 transition-all group"
-          >
-            <div className="flex items-start justify-between mb-3">
-              <h2 className="text-white font-semibold text-base group-hover:text-blue-400 transition-colors">
-                {fw.name}
-              </h2>
-              <span className="ml-2 flex-shrink-0 text-xs bg-gray-700 text-gray-300 px-2 py-0.5 rounded-full">
-                {fw.badge}
-              </span>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed">{fw.description}</p>
-            <div className="mt-4 text-blue-400 text-xs font-medium group-hover:text-blue-300">
-              View Dashboard →
-            </div>
-          </Link>
-        ))}
-      </div>
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold text-white">India</h2>
+        <Cards frameworks={INDIA} />
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold text-white">International</h2>
+        <Cards frameworks={INTERNATIONAL} />
+      </section>
     </div>
   );
 }

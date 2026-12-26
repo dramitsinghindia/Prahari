@@ -30,19 +30,21 @@ draft.
 | CERT-In incident report | 6 hours | when the incident was noticed or brought to notice | [CERT-In directions, 28 April 2022](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf) |
 | RBI cyber incident report, on DAKSH | 6 hours | detection | RBI cybersecurity directions, 2026, for [commercial banks](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13643), [small finance banks](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13634), [payments banks](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13625), [urban co-operative banks](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13616), [NBFCs](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13592), [AIFIs](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13597) and [credit information companies](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13583) |
 | SEBI CSCRF incident report | 6 hours | when noticed, detected or brought to notice, for incidents under the CERT-In directions | [SEBI circular, 20 August 2024](https://www.sebi.gov.in/sebi_data/attachdocs/aug-2024/1724326790365.pdf) |
-| SEBI incident reporting portal, and other incidents | 24 hours | the same | the same circular |
+| SEBI incident reporting portal, and other incidents | 24 hours | the same | the same circular, and [SEBI circular, 24 August 2026](https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787569463244.pdf) |
 | Telecom cyber security report | 6 hours, then further details at 24 hours | when the entity became **aware** | Telecommunications (Telecom Cyber Security) Rules, 2024, as amended |
 | Critical telecommunication infrastructure report | 6 hours | when the incident **occurred** | [Critical Telecommunication Infrastructure Rules, 2024](https://www.dot.gov.in/static/uploads/2026/10/a6f244df245fbea1edc7822f687ed98d.pdf) |
-| DPDP detailed breach report | 72 hours | awareness of the personal data breach | [DSCI brief on the notified rules](https://www.dsci.in/files/content/knowledge-centre/2025/Insight-Brief-on-DPDP-Rules.pdf), rule 7(2) |
+| DPDP detailed breach report | 72 hours | awareness of the personal data breach | [Digital Personal Data Protection Rules, 2025](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf), rule 7(2)(b) |
 
 :::note What has and has not been checked
 
-The table was checked on 25 December 2026. The CERT-In, RBI, SEBI and critical
-infrastructure deadlines were read in the regulator's own document. The telecom
-rule was read as quoted from India Code, and the DPDP rule as quoted by DSCI.
+The table was checked on 26 December 2026. The CERT-In, RBI, SEBI, DPDP and
+critical infrastructure deadlines were read in the regulator's own document. The
+telecom rule was read as quoted from India Code.
 
 - **Rural co-operative banks, regional rural banks and local area banks** were
   not found among the RBI directions read. Check yours.
+- **SEBI** now takes reports on its portal in stages (initial, intermediate and
+  final). The 6 hour and 24 hour deadlines did not change.
 - **DPDP rule 7** takes effect in May 2027. It also requires telling the Board
   and each affected person *without delay*, for which there is no fixed clock.
 - **Insurers:** IRDAI replaced its guidelines in April 2026 and the new text has
@@ -80,8 +82,14 @@ DPDP rules. SEBI's framework asks for two years, six months of it online.
 
 Three limits to know. Raw events are kept only where the event lake runs, in the
 `full` profile. The lake holds at most 400 days, so longer periods need the
-archive tier. And the CERT-In logs must be kept within Indian jurisdiction,
-which depends on where you run Prahari, not on a setting.
+archive tier. And where the logs are kept depends on where you run Prahari, not on
+a setting: the CERT-In direction says within India, and
+[CERT-In's FAQ](https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf)
+(question 35) allows storage abroad as long as the logs can be produced to it in a
+reasonable time.
+
+The [compliance checklists](./compliance-checklists) use these clocks and windows as
+proof for an auditor.
 
 ## The draft
 

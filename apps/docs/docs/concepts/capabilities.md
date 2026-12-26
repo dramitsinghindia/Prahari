@@ -173,8 +173,10 @@ this set in each connector's `normalize()` method.
 ## Compliance Frameworks Supported
 
 The compliance evidence trail supports any framework tag.  Built-in control
-mappings are provided for:
+lists are provided for:
 
+- CERT-In directions, RBI cybersecurity directions, SEBI CSCRF and the DPDP Rules
+  (see [compliance checklists](./compliance-checklists))
 - SOC 2 Type II
 - PCI-DSS v4
 - HIPAA Security Rule

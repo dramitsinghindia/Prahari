@@ -479,7 +479,7 @@ The commonest case was a single request with two writers: a handler's `emit_audi
 
 **Rows written before the change were not re-chained.** Rewriting an append-only log so that a known-broken history reads as clean is the integrity problem the chain exists to detect. The discontinuity is recorded instead: `chain_epoch` is 1 for pre-074 rows and 2 for rows from the serialized writer, the unique index covers epoch 2 only, and `GET /api/v1/health/audit-chain` reports breaks split by epoch. A deployment that forked before the change will keep reporting those breaks, permanently and on purpose; the number to alert on is `replay_breaks_since_serialized_writer`, which cannot be historical.
 
-For SOC 2 / ISO 27001 evidence collection, the [Compliance service](https://github.com/dramitsinghindia/Prahari/blob/main/services/api/app/services/compliance.py) reads from this log directly — there is no separate compliance event store to keep in sync.
+The [compliance checklists](../concepts/compliance-checklists) replay this log when they offer it as proof, and say so when the replay fails. Collected proof is kept in its own table, `prahari_compliance_evidence`, with a hash chain of its own.
 
 ## Secrets at rest
 

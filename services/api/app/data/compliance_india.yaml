@@ -1,0 +1,486 @@
+# Indian security and privacy rules, as a checklist an auditor can follow.
+#
+# Read from the regulators' own documents on 26 December 2026. `asks` is a summary
+# in plain words, not a quotation; `reference` says where the rule is. Change an
+# entry only with the source open.
+#
+# support  evidence  Prahari can show its own records for this duty
+#          partly    Prahari does part of it; the rest needs the organisation's proof
+#          yours     outside Prahari
+# proof    how the records are read: services/api/app/services/compliance_india.py
+checked: 2026-12-26
+
+CERT-In:
+  name: CERT-In directions, 28 April 2022
+  scope: For service providers, intermediaries, data centres, companies and government bodies. Extra record-keeping
+    for virtual currency firms is not listed.
+  url: https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+  duties:
+    - id: Para-i
+      title: Keep every clock in step
+      asks: Set the clocks of all systems from the time servers of NIC or NPL, or from ones that follow
+        them.
+      support: yours
+      how: Do this on every server, including the one Prahari runs on. Add the configuration.
+      reference: Direction (i)
+
+    - id: Para-ii
+      title: Report incidents within 6 hours
+      asks: Report the listed kinds of incident to CERT-In within 6 hours of noticing them or being told.
+        What is known by then is enough; the rest can follow.
+      support: evidence
+      how: Start the clock on the case under Regulatory reporting. It shows the deadline, drafts the report
+        and records when you filed it.
+      reference: Direction (ii); CERT-In FAQ 30
+      proof:
+        reports_filed:
+          - cert_in
+
+    - id: Annexure-I
+      title: Notice the incidents that must be reported
+      asks: Twenty kinds are listed, among them ransomware, data breaches, intrusion, phishing and denial
+        of service.
+      support: partly
+      how: Connect the sources under Connectors. Prahari checks what arrives against its detection rules
+        and raises alerts. It can only notice what the connected sources record.
+      reference: Annexure I
+      proof: alerts_handled
+
+    - id: Para-iii-contact
+      title: Name a point of contact
+      asks: Tell CERT-In who to contact, in its format, and keep that up to date.
+      support: yours
+      how: Add the form you sent and the date.
+      reference: Direction (iii); Annexure II
+
+    - id: Para-iii-assist
+      title: Give CERT-In what it asks for
+      asks: Provide information or help when ordered, in the format and time given.
+      support: partly
+      how: A case report and a search export give you the facts Prahari holds. Add the order and your
+        reply.
+      reference: Direction (iii)
+
+    - id: Para-iv-enable
+      title: Turn on logs everywhere
+      asks: Every system must record logs. CERT-In's examples are firewalls, intrusion prevention, mail,
+        web and database servers, VPN and SSH.
+      support: partly
+      how: Prahari shows which connected sources are sending. It cannot see a system that was never connected,
+        so add your list of systems.
+      reference: Direction (iv); CERT-In FAQ 37
+      proof: sources_reporting
+
+    - id: Para-iv-keep
+      title: Keep logs for 180 days
+      asks: Keep the logs securely for a rolling 180 days.
+      support: evidence
+      how: Set the windows under Settings, Retention. Raw logs are kept by the event lake, which runs
+        in the full profile.
+      reference: Direction (iv)
+      proof:
+        logs_kept: 180
+
+    - id: Para-iv-place
+      title: Keep logs where CERT-In can get them
+      asks: The direction says within India. CERT-In's FAQ allows storage abroad as long as the logs can
+        be produced in a reasonable time. Records of financial transactions stay in India.
+      support: yours
+      how: This depends on where you run Prahari. Add the location of the servers and backups.
+      reference: Direction (iv); CERT-In FAQ 35 and 36
+
+    - id: Para-v
+      title: Keep customer records for 5 years
+      asks: 'Only for data centres and providers of virtual servers, cloud and VPN services: verified
+        customer details, kept 5 years after they leave.'
+      support: yours
+      how: Outside Prahari. If you offer none of these, record that instead.
+      reference: Direction (v)
+
+RBI:
+  name: RBI cybersecurity directions, 2026
+  scope: Paragraph numbers are from the directions for commercial banks. RBI issued a separate one for
+    each kind of institution, where the numbers and some duties differ. Only the duties a security operations
+    centre touches are listed.
+  url: https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13643
+  duties:
+    - id: Para-75
+      title: Detect unusual activity
+      asks: Detect and deal with unusual activity on systems, servers, network devices and endpoints.
+      support: partly
+      how: Connect the sources under Connectors. Prahari checks what arrives against its detection rules
+        and raises alerts.
+      reference: Paragraph 75
+      proof: alerts_handled
+
+    - id: Para-93-94
+      title: Record useful logs
+      asks: Every system that touches critical or sensitive information keeps logs with at least date,
+        time, source and destination.
+      support: partly
+      how: Prahari shows which connected sources are sending. Add your list of critical systems.
+      reference: Paragraphs 93 and 94
+      proof: sources_reporting
+
+    - id: Para-96
+      title: Watch the logs
+      asks: Regularly monitor audit trails and system logs to detect and understand unauthorised activity.
+      support: evidence
+      how: Connect the sources under Connectors. Prahari checks what arrives against its detection rules
+        and raises alerts.
+      reference: Paragraph 96
+      proof: alerts_handled
+
+    - id: Para-105-111
+      title: Supervise privileged users
+      asks: Log what privileged users do, review it, and control their access to critical systems.
+      support: partly
+      how: Access Review lists unused and excessive rights from connected identity systems. Add the reviews
+        your managers signed.
+      reference: Paragraphs 105 and 111
+
+    - id: Para-110
+      title: Use a second factor for privileged access
+      asks: Multi-factor authentication is mandatory for privileged users of critical systems and critical
+        activities.
+      support: partly
+      how: Prahari can show this for its own users only. Add proof for your other critical systems.
+      reference: Paragraph 110
+      proof: second_factor
+
+    - id: Para-113
+      title: Notice abnormal sign-ins
+      asks: Monitor any abnormal change in the pattern of sign-ins.
+      support: partly
+      how: Connect your identity system. Rules look for guessed passwords, one password tried on many
+        accounts, and stolen sessions.
+      reference: Paragraph 113
+
+    - id: Para-143-215
+      title: Run a cyber security operations centre
+      asks: Collect logs from systems and networks, store and process them, link related events, watch
+        for anomalies and raise alerts.
+      support: evidence
+      how: This is what Prahari does. The proof lists the sources that are reporting.
+      reference: Paragraphs 143, 214 and 215
+      proof: sources_reporting
+
+    - id: Para-217
+      title: Escalate and manage incidents
+      asks: The centre monitors, analyses and escalates incidents, carries out the response and manages
+        it to the end.
+      support: partly
+      how: Cases hold the investigation, tasks and decisions, and response actions need approval. Add
+        your escalation contacts.
+      reference: Paragraph 217
+      proof: alerts_handled
+
+    - id: Para-220-5
+      title: Show who did what, when and how
+      asks: Keep clear attribution of actions and preserve the evidence.
+      support: evidence
+      how: Every action in Prahari is written to an audit trail sealed so that a later change shows.
+      reference: Paragraph 220(5)
+      proof: audit_trail
+
+    - id: Para-216
+      title: Collect indicators and run decoys
+      asks: The centre collects indicators of compromise, analyses behaviour and has honeypots.
+      support: partly
+      how: Threat intelligence collects indicators, and Decoy Traps raise an alert when someone uses a
+        planted credential. Add proof of malware analysis if you do it elsewhere.
+      reference: Paragraph 216
+
+    - id: Para-181
+      title: Find the root cause
+      asks: Analyse each incident for severity, impact and root cause, and act to stop it happening again.
+      support: evidence
+      how: Record the root cause on the case before closing it.
+      reference: Paragraph 181
+      proof: root_causes
+
+    - id: Para-182
+      title: Report to RBI within 6 hours
+      asks: Report cyber incidents on the DAKSH platform within 6 hours of detecting them, and notify
+        CERT-In too.
+      support: evidence
+      how: Start the clock on the case under Regulatory reporting. It shows the deadline, drafts the report
+        and records when you filed it.
+      reference: Paragraph 182
+      proof:
+        reports_filed:
+          - rbi_cyber_incident
+
+    - id: Para-185-186
+      title: Use and share threat intelligence
+      asks: Take in threat information from outside and inside, and share it with others in the sector.
+      support: partly
+      how: Prahari reads MISP, OpenCTI, TAXII and CISA's list, and can share over TAXII. Add proof of
+        sharing with IB-CART if you do.
+      reference: Paragraphs 184 to 186
+
+    - id: Para-221-223
+      title: Staff the centre around the clock
+      asks: Trained people watch 24 hours a day, with specialists behind them for deeper work.
+      support: yours
+      how: Prahari sorts alerts at any hour, and RBI still asks for people. Add the roster and training
+        records.
+      reference: Paragraphs 221 to 223
+
+    - id: Para-149-161
+      title: Test for weaknesses
+      asks: 'Critical systems with a customer interface: vulnerability assessment every 6 months and penetration
+        test every 12, by independent experts.'
+      support: yours
+      how: Add the reports and the closure of their findings.
+      reference: Paragraphs 149 to 161
+
+    - id: Para-192-193
+      title: Have a crisis management plan
+      asks: A Cyber Crisis Management Plan covering detection, containment, response and recovery, within
+        the Board-approved framework.
+      support: yours
+      how: Add the approved plan and the record of its last drill.
+      reference: Paragraphs 192 and 193
+
+SEBI-CSCRF:
+  name: SEBI Cybersecurity and Cyber Resilience Framework
+  scope: Duties differ by class of entity, and some are not for the smaller ones. Only the parts a security
+    operations centre touches are listed. SEBI has issued clarifications since; check them with your auditor.
+  url: https://www.sebi.gov.in/sebi_data/attachdocs/aug-2024/1724326790365.pdf
+  duties:
+    - id: DE.CM.S1
+      title: Have a security operations centre
+      asks: Cover the network, endpoints and third parties around the clock, with your own centre, a group
+        one, a managed one or the Market SOC. Client-based brokers with fewer than 100 clients are exempt.
+        Small and self-certified entities must use the Market SOC, unless they already have a centre.
+      support: partly
+      how: Prahari is the system the centre works in. Add the staffing or the service contract.
+      reference: DE.CM.S1; SEBI FAQ, June 2025
+      proof: sources_reporting
+
+    - id: DE.CM.S2
+      title: Detect attacks in time
+      asks: Monitor continuously so that unusual or malicious activity is noticed promptly, including
+        on systems exposed to the internet.
+      support: partly
+      how: Connect the sources under Connectors. Prahari checks what arrives against its detection rules
+        and raises alerts.
+      reference: DE.CM.S2
+      proof: sources_reporting
+
+    - id: DE.CM.S3
+      title: Look into every alert
+      asks: All alerts are monitored and investigated within a set time.
+      support: evidence
+      how: Alerts and their verdicts are recorded. Response Targets shows whether they were handled in
+        time.
+      reference: DE.CM.S3; RS.AN guideline 1
+      proof: alerts_handled
+
+    - id: DE.CM-efficacy
+      title: Measure how well the centre works
+      asks: 'Score it by the method in Annexure-N: half-yearly for market infrastructure institutions
+        and qualified entities, yearly for those using a managed one.'
+      support: partly
+      how: Performance Trends, Response Targets and MITRE Coverage give the measurements Prahari has.
+        The Annexure-N score itself is not calculated.
+      reference: DE.CM guideline 2; Annexure-N
+
+    - id: DE.DP.S5
+      title: Hunt for hidden threats every quarter
+      asks: Search for attacks nobody has noticed yet. Market infrastructure institutions and qualified
+        entities do this quarterly.
+      support: evidence
+      how: Run or schedule them under Threat Hunting. Each run is recorded.
+      reference: DE.DP.S5
+      proof: hunts_run
+
+    - id: PR.AA-logs
+      title: Keep access logs for 2 years
+      asks: Record who accessed critical systems and keep it 2 years, at least 6 months of it online.
+      support: partly
+      how: Prahari keeps raw logs online for up to 400 days, so six months online is covered. The rest
+        needs the archive or another store.
+      reference: PR.AA guideline 1(e)
+      proof:
+        logs_kept: 180
+
+    - id: PR.AA-mfa
+      title: Use a second factor
+      asks: For critical systems reachable from the internet, and for everyone who connects through it,
+        such as over VPN or webmail.
+      support: partly
+      how: Prahari can show this for its own users only. Add proof for your other systems.
+      reference: PR.AA guidelines 1(i) and 1(j)
+      proof: second_factor
+
+    - id: RS.CO-6h
+      title: Tell SEBI and CERT-In within 6 hours
+      asks: For incidents under CERT-In's directions, by email to SEBI. Brokers and depository participants
+        also tell their exchange or depository.
+      support: evidence
+      how: Start the clock on the case under Regulatory reporting. It shows the deadline, drafts the report
+        and records when you filed it.
+      reference: RS.CO.S1 to S3, guideline 1
+      proof:
+        reports_filed:
+          - sebi_cscrf
+
+    - id: RS.CO-24h
+      title: File on SEBI's portal within 24 hours
+      asks: Give the details on the incident reporting portal. All other incidents are due within 24 hours
+        too.
+      support: evidence
+      how: Start the clock on the case under Regulatory reporting. It shows the deadline, drafts the report
+        and records when you filed it.
+      reference: RS.CO.S1 to S3, guideline 1; SEBI circular of 24 August 2026
+      proof:
+        reports_filed:
+          - sebi_cscrf_portal
+
+    - id: RS.CO-quarterly
+      title: Report every quarter
+      asks: Send SEBI a report on attacks, threats and incidents within 15 days of the end of each quarter.
+      support: partly
+      how: The alert and case lists give the quarter's numbers. Add the report you sent.
+      reference: RS.CO guideline 4
+
+    - id: RS.AN-evidence
+      title: Collect and keep evidence
+      asks: Keep logs, network traffic and images of affected systems, in a way that would stand up to
+        examination.
+      support: partly
+      how: A case holds its alerts, timeline and decisions, and a legal hold stops deletion. Disk and
+        memory images are taken with other tools.
+      reference: RS.AN.S1 to S3
+
+    - id: RS.AN-rca
+      title: Find the root cause
+      asks: Identify the control that failed and the cause, and put the lesson into practice.
+      support: evidence
+      how: Record the root cause on the case before closing it.
+      reference: RS.AN.S4 and S5
+      proof: root_causes
+
+    - id: RS.MA.S1
+      title: Have a crisis management plan
+      asks: A Cyber Crisis Management Plan, with an incident response plan and written procedures, approved
+        by the Board, partners or proprietor.
+      support: yours
+      how: Add the approved plan.
+      reference: RS.MA.S1
+
+    - id: DE.CM.S5
+      title: Audit and test for weaknesses
+      asks: Regular cyber audit, vulnerability assessment and penetration testing.
+      support: yours
+      how: Add the reports and the closure of their findings.
+      reference: DE.CM.S5
+
+    - id: DE.DP.S4
+      title: Run red team exercises
+      asks: Market infrastructure institutions and qualified entities simulate a real attack every half
+        year.
+      support: yours
+      how: Add the results that went to the IT Committee.
+      reference: DE.DP.S4
+
+DPDP:
+  name: Digital Personal Data Protection Rules, 2025
+  scope: The rules listed take effect in May 2027, eighteen months after publication. Consent, notices
+    and the rights of individuals are not listed.
+  url: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  duties:
+    - id: Rule-6-1-a
+      title: Protect personal data itself
+      asks: Use encryption, masking or tokens on personal data.
+      support: yours
+      how: This is done in the systems that hold the data. Add their configuration.
+      reference: Rule 6(1)(a)
+
+    - id: Rule-6-1-b
+      title: Control who can reach it
+      asks: Limit access to the systems that hold personal data.
+      support: yours
+      how: Add the access rules of those systems.
+      reference: Rule 6(1)(b)
+
+    - id: Rule-6-1-c
+      title: See who accesses it
+      asks: Use logs, monitoring and review to notice unauthorised access, look into it and stop it recurring.
+      support: partly
+      how: Connect the systems that hold personal data. Prahari watches what they record, and shows which
+        are reporting.
+      reference: Rule 6(1)(c)
+      proof: sources_reporting
+
+    - id: Rule-6-1-d
+      title: Keep working after a loss
+      asks: Have backups or another way to continue if the data is lost or damaged.
+      support: yours
+      how: Add your backup schedule and the last restore test.
+      reference: Rule 6(1)(d)
+
+    - id: Rule-6-1-e
+      title: Keep the logs for one year
+      asks: Keep the logs that let you notice, investigate and repair unauthorised access for one year,
+        unless another law says otherwise.
+      support: evidence
+      how: Set the windows to a year under Settings, Retention. Raw logs are kept by the event lake, which
+        runs in the full profile.
+      reference: Rule 6(1)(e)
+      proof:
+        logs_kept: 365
+
+    - id: Rule-6-1-f
+      title: Bind your processors by contract
+      asks: Contracts with anyone who processes the data for you must require these safeguards.
+      support: yours
+      how: Add the clauses. If Prahari is run for you by someone else, that includes them.
+      reference: Rule 6(1)(f)
+
+    - id: Rule-7-1
+      title: Tell the people affected
+      asks: 'Tell each affected person without delay: what happened, what it means for them, what you
+        are doing and what they can do.'
+      support: yours
+      how: The case gives you what happened and when. Prahari does not know whose data it was. Add the
+        notice you sent.
+      reference: Rule 7(1)
+
+    - id: Rule-7-2-a
+      title: Tell the Board without delay
+      asks: 'Describe the breach to the Data Protection Board: its nature, extent, time, place and likely
+        impact.'
+      support: partly
+      how: The draft report on the case has the facts Prahari holds. No number of hours is set, so there
+        is no clock. Add what you sent.
+      reference: Rule 7(2)(a)
+
+    - id: Rule-7-2-b
+      title: Send the Board the details within 72 hours
+      asks: Causes, steps taken, findings on who did it, prevention, and how you told the people affected.
+      support: evidence
+      how: Start the clock on the case under Regulatory reporting. It shows the deadline, drafts the report
+        and records when you filed it.
+      reference: Rule 7(2)(b)
+      proof:
+        reports_filed:
+          - dpdp_board
+
+    - id: Rule-8-3
+      title: Keep processing records for a year, then erase them
+      asks: Keep personal data, traffic data and logs of its processing for at least one year, then erase
+        them unless another law needs them.
+      support: yours
+      how: This concerns the systems that process the data. Add their retention and erasure settings.
+      reference: Rule 8(3)
+
+    - id: Rule-13
+      title: Assess and audit, if you are a Significant Data Fiduciary
+      asks: Once every twelve months, a Data Protection Impact Assessment and an audit, with a report
+        to the Board.
+      support: yours
+      how: Only for organisations the government names. If you are not one, record that instead.
+      reference: Rule 13(1) and (2)

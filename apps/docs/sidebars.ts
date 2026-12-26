@@ -25,6 +25,7 @@ const sidebars: SidebarsConfig = {
         "concepts/multi-tenancy",
         "concepts/cases",
         "concepts/regulatory-clocks",
+        "concepts/compliance-checklists",
         "concepts/case-sharing",
         "concepts/playbooks",
         "concepts/detections",

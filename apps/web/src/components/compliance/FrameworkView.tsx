@@ -1,14 +1,18 @@
 'use client';
 
-import useSWR, { mutate } from 'swr';
 import { useState } from 'react';
-import { ComplianceHeatmap } from './ComplianceHeatmap';
-import { EmptyState, EmptyStateIcons } from '@/components/ui/EmptyState';
-import { apiHeaders, apiFetch } from '@/lib/api';
+import useSWR from 'swr';
+import { clsx } from 'clsx';
+import { format } from 'date-fns';
 
-interface Evidence {
+import { apiErrorDetail, apiFetch } from '@/lib/api';
+import { printChecklist } from './printChecklist';
+
+export type Status = 'accepted' | 'pending' | 'rejected' | 'missing';
+type Support = 'evidence' | 'partly' | 'yours';
+
+export interface Evidence {
   id: string;
-  control_id: string;
   evidence_type: string;
   title: string;
   description: string | null;
@@ -16,423 +20,333 @@ interface Evidence {
   collected_at: string;
 }
 
-interface Control {
-  id: string;
-  framework: string;
-  control_id: string;
-  category: string;
-  title: string;
-  description: string | null;
-}
-
-interface ControlWithEvidence {
-  control: Control;
+export interface ControlWithEvidence {
+  control: {
+    control_id: string;
+    title: string;
+    description: string | null;
+    automatable: boolean;
+    support: Support | null;
+    how: string | null;
+    reference: string | null;
+  };
   evidence: Evidence[];
-  latest_status: string;
+  latest_status: Status;
 }
 
-interface FrameworkSummary {
-  total: number;
-  collected: number;
-  review: number;
-  approved: number;
-  rejected: number;
-  missing: number;
-  pct: number;
-}
-
-interface FrameworkData {
+export interface FrameworkData {
   framework: string;
   framework_name: string;
-  summary: FrameworkSummary;
+  source: { name: string; scope: string; url: string; checked: string } | null;
+  summary: { total: number; approved: number; collected: number; rejected: number; missing: number; pct: number };
   controls: ControlWithEvidence[];
+  generated_at: string;
 }
 
-// The evidence table's own vocabulary, not a second one. A control is
-// `accepted` once an auditor has signed off an item, `pending` while
-// evidence exists but is unreviewed, `rejected` when every item was
-// rejected, and `missing` when there is none.
-const STATUS_BADGE: Record<string, string> = {
-  accepted: 'bg-green-900 text-green-300',
-  pending: 'bg-yellow-900 text-yellow-300',
-  rejected: 'bg-red-900 text-red-300',
-  missing: 'bg-gray-800 text-gray-400',
+interface CollectResult {
+  collected: number;
+  manual: number;
+  results: { control_id: string; outcome: 'collected' | 'manual'; detail: string }[];
+}
+
+/** The evidence table's own words, and how the page says them. */
+export const STATUS_LABEL: Record<Status, string> = {
+  accepted: 'Accepted',
+  pending: 'Waiting for review',
+  rejected: 'Rejected',
+  missing: 'Nothing yet',
 };
 
-const fetcher = (url: string) =>
-  apiFetch(url, { baseUrl: '', headers: apiHeaders() }).then((r) => {
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return r.json();
-  });
+const STATUS_STYLE: Record<Status, string> = {
+  accepted: 'bg-emerald-500/15 text-emerald-200',
+  pending: 'bg-amber-500/15 text-amber-200',
+  rejected: 'bg-red-500/20 text-red-200',
+  missing: 'bg-slate-500/15 text-slate-300',
+};
 
-interface Props {
-  framework: string;
+export const GROUPS: { support: Support; title: string; text: string }[] = [
+  { support: 'evidence', title: 'Prahari can show its records', text: 'Collect the proof, check it, and have an administrator accept it.' },
+  { support: 'partly', title: 'Prahari does part of this', text: 'Collect what Prahari has, and add your own proof for the rest.' },
+  { support: 'yours', title: 'Yours to show', text: 'Outside Prahari. Listed so that nobody assumes it is covered.' },
+];
+
+const KINDS = [
+  { value: 'policy', label: 'Policy or plan' },
+  { value: 'attestation', label: 'Statement' },
+  { value: 'log', label: 'Log or report' },
+  { value: 'screenshot', label: 'Screenshot' },
+  { value: 'other', label: 'Something else' },
+];
+
+const BUTTON = 'rounded-md px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-50';
+const PLAIN = 'border border-surface-border text-slate-200 hover:bg-surface-hover';
+
+async function call<T>(path: string, body?: unknown): Promise<T> {
+  const res = await apiFetch(path, {
+    method: body === undefined ? 'GET' : 'POST',
+    ...(body === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+  });
+  const text = await res.text();
+  if (res.status === 403) throw new Error('Your role does not allow this. Ask an administrator.');
+  if (!res.ok) throw new Error(apiErrorDetail(text) || `The request failed (${res.status}).`);
+  return JSON.parse(text) as T;
 }
 
-type Tab = 'controls' | 'heatmap';
+function AddProof({ framework, item, onSaved }: { framework: string; item: ControlWithEvidence; onSaved: () => void }) {
+  const [kind, setKind] = useState('policy');
+  const [summary, setSummary] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
-export function FrameworkView({ framework }: Props) {
-  const dashKey = `/api/v1/compliance/${framework}`;
-  const { data, error, isLoading } = useSWR<FrameworkData>(dashKey, fetcher, {
-    refreshInterval: 30_000,
-  });
-
-  const [collecting, setCollecting] = useState(false);
-  const [exporting, setExporting] = useState(false);
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<Tab>('controls');
-  const [filterStatus, setFilterStatus] = useState<string>('all');
-
-  async function handleCollect() {
-    setCollecting(true);
+  const save = async () => {
+    setError(null);
     try {
-      const res = await apiFetch(`/api/v1/compliance/${framework}/collect`, {
-        method: 'POST',
+      await call('/api/v1/compliance/evidence', {
+        framework,
+        control_id: item.control.control_id,
+        control_title: item.control.title,
+        evidence_kind: kind,
+        summary: summary.trim(),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      await mutate(dashKey);
-      await mutate(`/api/v1/compliance/${framework}/heatmap`);
-    } finally {
-      setCollecting(false);
+      setSummary('');
+      onSaved();
+    } catch (err) {
+      setError((err as Error).message);
     }
-  }
-
-  async function handleExport() {
-    setExporting(true);
-    try {
-      const res = await apiFetch(`/api/v1/compliance/${framework}/export?fmt=json`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const exportData = await res.json();
-
-      const html = buildExportHtml(exportData);
-      const win = window.open('', '_blank');
-      if (win) {
-        win.document.write(html);
-        win.document.close();
-      }
-    } finally {
-      setExporting(false);
-    }
-  }
-
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-64 text-gray-400">
-        Loading compliance data…
-      </div>
-    );
-  }
-
-  if (error || !data) {
-    return (
-      <div className="p-6 text-red-400">
-        Failed to load compliance data for <code>{framework}</code>.
-      </div>
-    );
-  }
-
-  const { summary, controls, framework_name } = data;
-
-  const filtered =
-    filterStatus === 'all'
-      ? controls
-      : controls.filter((c) => c.latest_status === filterStatus);
-
-  const pctBar = Math.min(100, summary.pct);
+  };
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">{framework_name}</h1>
-          <p className="text-gray-400 text-sm mt-1">
-            Compliance evidence dashboard
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <button
-            onClick={handleCollect}
-            disabled={collecting}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm rounded-md font-medium transition-colors"
-          >
-            {collecting ? 'Collecting…' : 'Auto-collect Evidence'}
-          </button>
-          <button
-            onClick={handleExport}
-            disabled={exporting}
-            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 disabled:opacity-50 text-white text-sm rounded-md font-medium transition-colors"
-          >
-            {exporting ? 'Exporting…' : 'Export PDF'}
-          </button>
-        </div>
+    <div className="space-y-2 rounded-md border border-surface-border p-3">
+      <label className="block text-xs text-slate-400" htmlFor={`proof-${item.control.control_id}`}>
+        Add your own proof: say what the document is, its date, and where it is kept. Prahari does not store the file.
+      </label>
+      <div className="flex flex-wrap gap-2">
+        <select
+          aria-label="Kind of proof"
+          value={kind}
+          onChange={(e) => setKind(e.target.value)}
+          className="rounded-md border border-surface-border bg-surface-raised px-2 py-1.5 text-sm text-slate-200"
+        >
+          {KINDS.map((k) => (
+            <option key={k.value} value={k.value}>
+              {k.label}
+            </option>
+          ))}
+        </select>
+        <input
+          id={`proof-${item.control.control_id}`}
+          value={summary}
+          onChange={(e) => setSummary(e.target.value)}
+          className="min-w-0 flex-1 rounded-md border border-surface-border bg-surface-raised px-2 py-1.5 text-sm text-slate-200"
+        />
+        <button type="button" onClick={save} disabled={!summary.trim()} className={clsx(BUTTON, 'bg-blue-600 text-white hover:bg-blue-700')}>
+          Add
+        </button>
       </div>
-
-      {/* Summary cards */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-        {[
-          { label: 'Total Controls', value: summary.total, color: 'text-white' },
-          { label: 'Approved', value: summary.approved, color: 'text-green-400' },
-          { label: 'Collected', value: summary.collected, color: 'text-blue-400' },
-          { label: 'In Review', value: summary.review, color: 'text-yellow-400' },
-          { label: 'Rejected', value: summary.rejected, color: 'text-red-400' },
-          { label: 'Missing', value: summary.missing, color: 'text-gray-400' },
-        ].map(({ label, value, color }) => (
-          <div
-            key={label}
-            className="bg-surface-card border border-gray-700 rounded-lg p-3 text-center"
-          >
-            <div className={`text-2xl font-bold ${color}`}>{value}</div>
-            <div className="text-gray-400 text-xs mt-1">{label}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Progress bar */}
-      <div className="bg-surface-card border border-gray-700 rounded-lg p-4">
-        <div className="flex justify-between text-sm mb-2">
-          <span className="text-gray-300">Evidence collected</span>
-          <span className="text-white font-semibold">{summary.pct}%</span>
-        </div>
-        <div className="w-full bg-gray-700 rounded-full h-3">
-          <div
-            className="h-3 rounded-full bg-emerald-500 transition-all"
-            style={{ width: `${pctBar}%` }}
-          />
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="flex gap-1 border-b border-gray-700">
-        {(['controls', 'heatmap'] as Tab[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2 text-sm font-medium capitalize transition-colors ${
-              activeTab === tab
-                ? 'border-b-2 border-blue-500 text-blue-400'
-                : 'text-gray-400 hover:text-gray-200'
-            }`}
-          >
-            {tab === 'heatmap' ? 'Category Heatmap' : 'Controls'}
-          </button>
-        ))}
-      </div>
-
-      {activeTab === 'heatmap' && <ComplianceHeatmap framework={framework} />}
-
-      {activeTab === 'controls' && (
-        <>
-          {/* Filter */}
-          <div className="flex items-center gap-3">
-            <span className="text-gray-400 text-sm">Filter:</span>
-            {['all', 'missing', 'collected', 'review', 'approved', 'rejected'].map(
-              (s) => (
-                <button
-                  key={s}
-                  onClick={() => setFilterStatus(s)}
-                  className={`px-3 py-1 rounded-md text-xs font-medium capitalize transition-colors ${
-                    filterStatus === s
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-                  }`}
-                >
-                  {s}
-                </button>
-              )
-            )}
-          </div>
-
-          {/* Controls list */}
-          <div className="space-y-2">
-            {filtered.length === 0 && (
-              // WS-F5 — controls come from a static framework definition, so
-              // an "empty" view here is *always* a filter miss. Give the
-              // analyst a clear path back to the full list.
-              <EmptyState
-                icon={EmptyStateIcons.search}
-                title="No controls match the current filter"
-                description="Try a different status filter, or clear it to see every control in the framework."
-                action={
-                  filterStatus !== 'all' ? (
-                    <button
-                      onClick={() => setFilterStatus('all')}
-                      className="text-xs px-3 py-1.5 rounded-md border border-blue-500/40 bg-blue-500/10 text-blue-300 hover:bg-blue-500/20 transition-colors"
-                    >
-                      Show all controls
-                    </button>
-                  ) : undefined
-                }
-                className="bg-transparent py-8"
-              />
-            )}
-            {filtered.map((cwev) => {
-              const isExpanded = expandedId === cwev.control.id;
-              return (
-                <div
-                  key={cwev.control.id}
-                  className="bg-surface-card border border-gray-700 rounded-lg overflow-hidden"
-                >
-                  <button
-                    onClick={() =>
-                      setExpandedId(isExpanded ? null : cwev.control.id)
-                    }
-                    className="w-full flex items-start gap-3 p-4 text-left hover:bg-gray-750 transition-colors"
-                  >
-                    <div className="flex-shrink-0 mt-0.5">
-                      <span
-                        className={`inline-block px-2 py-0.5 rounded text-xs font-mono font-medium ${
-                          STATUS_BADGE[cwev.latest_status] ??
-                          'bg-gray-700 text-gray-300'
-                        }`}
-                      >
-                        {cwev.latest_status}
-                      </span>
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-gray-500 font-mono">
-                          {cwev.control.control_id}
-                        </span>
-                        <span className="text-xs text-gray-600">·</span>
-                        <span className="text-xs text-gray-500">
-                          {cwev.control.category}
-                        </span>
-                      </div>
-                      <div className="text-white text-sm font-medium mt-0.5">
-                        {cwev.control.title}
-                      </div>
-                    </div>
-                    <div className="flex-shrink-0 text-gray-500 text-xs">
-                      {cwev.evidence.length} evidence
-                    </div>
-                    <span className="flex-shrink-0 text-gray-500">
-                      {isExpanded ? '▲' : '▼'}
-                    </span>
-                  </button>
-
-                  {isExpanded && (
-                    <div className="border-t border-gray-700 p-4 space-y-3">
-                      {cwev.control.description && (
-                        <p className="text-gray-300 text-sm">
-                          {cwev.control.description}
-                        </p>
-                      )}
-                      {cwev.evidence.length === 0 ? (
-                        <p className="text-gray-500 text-sm italic">
-                          No evidence collected yet.
-                        </p>
-                      ) : (
-                        <div className="space-y-2">
-                          {cwev.evidence.map((ev) => (
-                            <div
-                              key={ev.id}
-                              className="bg-gray-900 rounded-md p-3 border border-gray-700"
-                            >
-                              <div className="flex items-center justify-between mb-1">
-                                <span className="text-white text-xs font-medium">
-                                  {ev.title}
-                                </span>
-                                <span
-                                  className={`text-xs px-2 py-0.5 rounded ${
-                                    STATUS_BADGE[ev.status] ??
-                                    'bg-gray-700 text-gray-300'
-                                  }`}
-                                >
-                                  {ev.status}
-                                </span>
-                              </div>
-                              {ev.description && (
-                                <p className="text-gray-400 text-xs">
-                                  {ev.description}
-                                </p>
-                              )}
-                              <div className="text-gray-600 text-xs mt-1" suppressHydrationWarning>
-                                {ev.evidence_type} ·{' '}
-                                {new Date(ev.collected_at).toLocaleString()}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </>
-      )}
+      {error && <p className="text-xs text-red-300">{error}</p>}
     </div>
   );
 }
 
-// ---------------------------------------------------------------------------
-// PDF export HTML builder
-// ---------------------------------------------------------------------------
-function buildExportHtml(data: {
-  report_type: string;
-  framework_name: string;
-  generated_at: string;
-  summary: FrameworkSummary;
-  controls: Array<{
-    control_id: string;
-    category: string;
-    title: string;
-    description: string | null;
-    evidence: Array<{
-      type: string;
-      title: string;
-      description: string | null;
-      status: string;
-      collected_at: string;
-    }>;
-    latest_status: string;
-  }>;
-}): string {
-  const rows = data.controls
-    .map(
-      (ctrl) => `
-      <tr>
-        <td style="padding:6px;border:1px solid #ddd;font-family:monospace;font-size:12px">${ctrl.control_id}</td>
-        <td style="padding:6px;border:1px solid #ddd;font-size:12px">${ctrl.category}</td>
-        <td style="padding:6px;border:1px solid #ddd;font-size:12px">${ctrl.title}</td>
-        <td style="padding:6px;border:1px solid #ddd;font-size:12px">${ctrl.latest_status}</td>
-        <td style="padding:6px;border:1px solid #ddd;font-size:11px">${ctrl.evidence.map((e) => `${e.title} (${e.status})`).join('; ') || '—'}</td>
-      </tr>`
-    )
-    .join('');
+function ControlRow({ framework, item, looked, onChanged }: { framework: string; item: ControlWithEvidence; looked?: string; onChanged: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const { control, evidence } = item;
 
-  return `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <title>${data.report_type}</title>
-  <style>
-    body { font-family: Arial, sans-serif; padding: 24px; color: #111; }
-    h1 { font-size: 20px; margin-bottom: 4px; }
-    .sub { color: #666; font-size: 13px; margin-bottom: 20px; }
-    .summary { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-    .stat { background: #f5f5f5; border: 1px solid #ddd; border-radius: 6px; padding: 10px 16px; text-align: center; }
-    .stat .val { font-size: 22px; font-weight: bold; }
-    .stat .lbl { font-size: 11px; color: #666; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th { background: #f0f0f0; padding: 6px; border: 1px solid #ddd; text-align: left; font-size: 12px; }
-    @media print { body { padding: 0; } }
-  </style>
-</head>
-<body>
-  <h1>${data.report_type}</h1>
-  <div class="sub">Generated ${new Date(data.generated_at).toLocaleString()}</div>
-  <div class="summary">
-    ${Object.entries(data.summary)
-      .map(([k, v]) => `<div class="stat"><div class="val">${v}</div><div class="lbl">${k}</div></div>`)
-      .join('')}
-  </div>
-  <table>
-    <thead><tr><th>Control ID</th><th>Category</th><th>Title</th><th>Status</th><th>Evidence</th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table>
-</body>
-</html>`;
+  const review = async (id: string, decision: 'accepted' | 'rejected') => {
+    setError(null);
+    try {
+      await call(`/api/v1/compliance/evidence/${id}/review`, { decision });
+      onChanged();
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  };
+
+  return (
+    <li className="rounded-lg border border-surface-border bg-surface-card">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center gap-3 p-4 text-left">
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-medium text-white">{control.title}</span>
+          <span className="block text-xs text-slate-400">{control.reference ?? control.control_id}</span>
+        </span>
+        <span className={clsx('shrink-0 rounded px-2 py-0.5 text-xs', STATUS_STYLE[item.latest_status])}>{STATUS_LABEL[item.latest_status]}</span>
+      </button>
+
+      {open && (
+        <div className="space-y-3 border-t border-surface-border p-4 text-sm">
+          {control.description && (
+            <p className="text-slate-200">
+              <strong className="font-medium">What is asked:</strong> {control.description}
+            </p>
+          )}
+          {control.how && (
+            <p className="text-slate-200">
+              <strong className="font-medium">What to do:</strong> {control.how}
+            </p>
+          )}
+          {looked && <p className="rounded-md bg-amber-500/10 p-2 text-amber-100">Prahari looked and had nothing to show: {looked}</p>}
+          {evidence.map((ev) => (
+            <div key={ev.id} className="rounded-md border border-surface-border bg-surface-raised p-3">
+              <p className="text-slate-200">{ev.description ?? ev.title}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span>{format(new Date(ev.collected_at), 'd MMM yyyy, HH:mm')}</span>
+                <span className={clsx('rounded px-2 py-0.5', STATUS_STYLE[ev.status as Status])}>{STATUS_LABEL[ev.status as Status]}</span>
+                {ev.status === 'pending' && (
+                  <>
+                    <button type="button" onClick={() => review(ev.id, 'accepted')} className={clsx(BUTTON, PLAIN)}>
+                      Accept
+                    </button>
+                    <button type="button" onClick={() => review(ev.id, 'rejected')} className={clsx(BUTTON, PLAIN)}>
+                      Reject
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          ))}
+          {error && <p className="text-xs text-red-300">{error}</p>}
+          <AddProof framework={framework} item={item} onSaved={onChanged} />
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function FrameworkView({ framework }: { framework: string }) {
+  const path = `/api/v1/compliance/${framework}`;
+  const { data, error, mutate } = useSWR<FrameworkData>(path, (url: string) => call<FrameworkData>(url));
+  const [filter, setFilter] = useState<Status | 'all'>('all');
+  const [collecting, setCollecting] = useState(false);
+  const [result, setResult] = useState<CollectResult | null>(null);
+  const [failure, setFailure] = useState<string | null>(null);
+
+  if (error) return <p className="text-red-300">This checklist could not be loaded. {(error as Error).message}</p>;
+  if (!data) return <p className="text-slate-400">Loading…</p>;
+
+  const refresh = () => void mutate();
+
+  const collect = async () => {
+    setCollecting(true);
+    setFailure(null);
+    try {
+      setResult(await call<CollectResult>(`${path}/collect`, {}));
+      refresh();
+    } catch (err) {
+      setFailure((err as Error).message);
+    } finally {
+      setCollecting(false);
+    }
+  };
+
+  const download = async () => {
+    setFailure(null);
+    try {
+      const res = await apiFetch(`${path}/export?fmt=csv`);
+      if (!res.ok) throw new Error(`The download failed (${res.status}).`);
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(await res.blob());
+      link.download = `${data.framework}-evidence.csv`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    } catch (err) {
+      setFailure((err as Error).message);
+    }
+  };
+
+  // Only where Prahari has a way to look: the rest of the "manual" results say
+  // no more than the page already does.
+  const looked = Object.fromEntries(
+    (result?.results ?? [])
+      .filter((r) => r.outcome === 'manual' && data.controls.some((c) => c.control.control_id === r.control_id && c.control.automatable))
+      .map((r) => [r.control_id, r.detail]),
+  );
+  const shown = data.controls.filter((c) => filter === 'all' || c.latest_status === filter);
+  const grouped = data.controls.some((c) => c.control.support);
+  const counts: { status: Status; value: number }[] = [
+    { status: 'accepted', value: data.summary.approved },
+    { status: 'pending', value: data.summary.collected },
+    { status: 'rejected', value: data.summary.rejected },
+    { status: 'missing', value: data.summary.missing },
+  ];
+
+  const list = (items: ControlWithEvidence[]) => (
+    <ul className="space-y-2">
+      {items.map((item) => (
+        <ControlRow key={item.control.control_id} framework={data.framework} item={item} looked={looked[item.control.control_id]} onChanged={refresh} />
+      ))}
+    </ul>
+  );
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-3xl">
+          <h1 className="text-2xl font-bold text-white">{data.framework_name}</h1>
+          {data.source && (
+            <p className="mt-1 text-sm text-slate-400">
+              {data.source.scope}{' '}
+              <a href={data.source.url} target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300">
+                Read the rule
+              </a>
+              . Text checked on {format(new Date(data.source.checked), 'd MMMM yyyy')}.
+            </p>
+          )}
+          <p className="mt-1 text-sm text-slate-400">A working checklist for your auditor. It is not legal advice, and completing it is not a certificate.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={collect} disabled={collecting} className={clsx(BUTTON, 'bg-blue-600 text-white hover:bg-blue-700')}>
+            {collecting ? 'Collecting…' : 'Collect proof from Prahari'}
+          </button>
+          <button type="button" onClick={() => printChecklist(data)} className={clsx(BUTTON, PLAIN)}>
+            Print or save as PDF
+          </button>
+          <button type="button" onClick={download} className={clsx(BUTTON, PLAIN)}>
+            Download evidence
+          </button>
+        </div>
+      </div>
+
+      {failure && <p className="text-sm text-red-300">{failure}</p>}
+      {result && (
+        <p role="status" className="text-sm text-slate-200">
+          Collected proof for {result.collected} of {data.summary.total}. Open an item to review it.
+        </p>
+      )}
+
+      <div className="flex flex-wrap gap-2">
+        <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')} className={clsx(BUTTON, filter === 'all' ? 'bg-blue-600 text-white' : PLAIN)}>
+          All {data.summary.total}
+        </button>
+        {counts.map(({ status, value }) => (
+          <button
+            key={status}
+            type="button"
+            aria-pressed={filter === status}
+            onClick={() => setFilter(status)}
+            className={clsx(BUTTON, filter === status ? 'bg-blue-600 text-white' : PLAIN)}
+          >
+            {STATUS_LABEL[status]} {value}
+          </button>
+        ))}
+      </div>
+
+      {shown.length === 0 && <p className="text-sm text-slate-400">Nothing here. Choose another filter.</p>}
+      {grouped
+        ? GROUPS.map((group) => {
+            const items = shown.filter((c) => c.control.support === group.support);
+            return (
+              items.length > 0 && (
+                <section key={group.support} className="space-y-3">
+                  <div>
+                    <h2 className="text-lg font-semibold text-white">{group.title}</h2>
+                    <p className="text-sm text-slate-400">{group.text}</p>
+                  </div>
+                  {list(items)}
+                </section>
+              )
+            );
+          })
+        : list(shown)}
+    </div>
+  );
 }

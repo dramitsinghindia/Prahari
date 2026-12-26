@@ -96,7 +96,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     pages: [
       { label: 'Weekly Report', href: '/reports/digest', icon: FileText, description: 'A summary for management, to print or save as PDF', keywords: ['executive digest', 'board'] },
       { label: 'Response Targets', href: '/sla', icon: Timer, description: 'Whether you respond within your SLA', keywords: ['sla tracking', 'breach', 'deadline'] },
-      { label: 'Compliance', href: '/compliance', icon: ClipboardCheck, description: 'Controls and evidence for SOC 2, ISO 27001 and others', keywords: ['audit', 'frameworks', 'nist', 'pci'] },
+      { label: 'Compliance', href: '/compliance', icon: ClipboardCheck, description: 'Checklists and proof for CERT-In, RBI, SEBI, DPDP, ISO 27001 and others', keywords: ['audit', 'frameworks', 'nist', 'pci', 'soc 2', 'cert-in', 'rbi', 'sebi', 'dpdp'] },
       { label: 'Costs', href: '/costs', icon: Coins, description: 'What the AI and the platform cost to run', keywords: ['cost dashboard', 'spend', 'tokens'] },
       { label: 'Audit Log', href: '/audit', icon: ScrollText, description: 'Who did what in Prahari, and when', keywords: ['activity', 'history'] },
     ],

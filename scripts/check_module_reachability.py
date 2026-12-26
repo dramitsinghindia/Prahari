@@ -197,9 +197,6 @@ ALLOWED_UNREACHABLE: dict[str, str] = {
         "against prahari_compliance_evidence, so this model describes a table "
         "nothing maps through it."
     ),
-    "services/api/app/services/compliance.py": (
-        "Not the module the compliance routes use; that is compliance_mapping.py. A second compliance implementation with no caller."
-    ),
     "services/api/app/services/detections/__init__.py": "Package marker for the two importers below.",
     "services/api/app/services/detections/ocsf_mapping.py": "OCSF field mapping for detection import. No caller.",
     "services/api/app/services/detections/sigma_import.py": (
