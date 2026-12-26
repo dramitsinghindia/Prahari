@@ -1348,6 +1348,92 @@
   },
   {
     "capabilities": [
+      "pull_alerts"
+    ],
+    "category": "siem",
+    "connector_id": "defsiem",
+    "connector_name": "DefSIEM",
+    "description": "DefSIEM alerts: rule and correlation hits with their host, user, addresses and ATT&CK technique.",
+    "docs_url": "/docs/connectors/defsiem",
+    "fields": [
+      {
+        "label": "DefSIEM URL",
+        "name": "base_url",
+        "placeholder": "https://siem.example.internal:8443",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "help_text": "A dedicated DefSIEM user. The viewer role is enough.",
+        "label": "Username",
+        "name": "username",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Password",
+        "name": "password",
+        "required": true,
+        "type": "secret"
+      },
+      {
+        "help_text": "DefSIEM signs its own certificate. Paste its CA from /var/lib/defsiem/pki/ca.pem.",
+        "label": "CA Certificate",
+        "name": "ca_cert",
+        "placeholder": "-----BEGIN CERTIFICATE-----",
+        "required": false,
+        "type": "textarea"
+      },
+      {
+        "default": "medium",
+        "help_text": "DefSIEM raises a low alert for every failed login, and a higher one when they add up.",
+        "label": "Minimum Severity",
+        "name": "min_severity",
+        "options": [
+          {
+            "label": "Info",
+            "value": "info"
+          },
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Critical",
+            "value": "critical"
+          }
+        ],
+        "required": false,
+        "type": "select"
+      },
+      {
+        "default": false,
+        "help_text": "Turn on when Kavach is connected here as well (Wazuh connector), so its alerts do not arrive twice.",
+        "label": "Skip Kavach EDR Alerts",
+        "name": "skip_kavach",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "default": true,
+        "help_text": "Leave on and paste the CA certificate above. Off is for a lab only.",
+        "label": "Verify TLS Certificate",
+        "name": "verify_tls",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "capabilities": [
       "pull_alerts",
       "query_logs"
     ],
@@ -4004,7 +4090,11 @@
       "pull_vulnerabilities",
       "query_logs",
       "search_siem",
-      "pivot_host"
+      "pivot_host",
+      "isolate_host",
+      "unisolate_host",
+      "kill_process",
+      "quarantine_file"
     ],
     "category": "siem",
     "connector_id": "wazuh",
@@ -4056,6 +4146,35 @@
         "name": "verify_tls",
         "required": false,
         "type": "boolean"
+      },
+      {
+        "help_text": "PEM certificate of the private CA that signed the indexer and manager, as Kavach EDR's are.",
+        "label": "CA Certificate",
+        "name": "ca_cert",
+        "placeholder": "-----BEGIN CERTIFICATE-----",
+        "required": false,
+        "type": "textarea"
+      },
+      {
+        "help_text": "Only for responding: isolate a computer, end a process, quarantine a file. Needs Kavach EDR.",
+        "label": "Manager API URL",
+        "name": "manager_url",
+        "placeholder": "https://wazuh.example.com:55000",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "help_text": "An API user allowed agent:read and active-response:command, and nothing more.",
+        "label": "Manager API Username",
+        "name": "manager_username",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "label": "Manager API Password",
+        "name": "manager_password",
+        "required": false,
+        "type": "secret"
       },
       {
         "default": "inventory",

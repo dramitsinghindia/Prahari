@@ -51,6 +51,7 @@ from app.clients.sentinelone_client import SentinelOneClient
 from app.clients.slack_admin_client import SlackAdminClient
 from app.clients.snowflake_client import SnowflakeClient
 from app.clients.swg_clients import NetskopeClient, ZscalerClient
+from app.clients.wazuh_client import WazuhClient
 
 
 def _aws_client(params: dict) -> AWSSecurityGroupsClient | None:
@@ -227,6 +228,29 @@ def _s1_client(params: dict) -> SentinelOneClient | None:
     if not (console_url and api_token):
         return None
     return SentinelOneClient(console_url=console_url, api_token=api_token)
+
+
+def _wazuh_client(params: dict) -> WazuhClient | None:
+    """Build a client for the Wazuh manager, which runs Kavach EDR's responses.
+
+    ``None`` without the manager's address and API user. The connector can be
+    saved for reading alerts alone, and that must not look like a way to act.
+    """
+    url = params.get("wazuh_manager_url")
+    username = params.get("wazuh_manager_username")
+    password = params.get("wazuh_manager_password")
+    if not (url and username and password):
+        return None
+    return WazuhClient(
+        manager_url=str(url),
+        username=str(username),
+        password=str(password),
+        ca_cert=str(params.get("wazuh_ca_cert") or ""),
+        verify_tls=params.get("wazuh_verify_tls") is not False,
+        indexer_url=str(params.get("wazuh_indexer_url") or ""),
+        indexer_username=str(params.get("wazuh_indexer_username") or ""),
+        indexer_password=str(params.get("wazuh_indexer_password") or ""),
+    )
 
 
 def _m365_mail_client(params: dict) -> M365MailClient | None:
@@ -453,6 +477,7 @@ __all__ = [
     "_okta_client",
     "_panos_client",
     "_s1_client",
+    "_wazuh_client",
 ]
 
 

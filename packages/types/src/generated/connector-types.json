@@ -10,8 +10,8 @@
     "aliases": 2,
     "canonical-fold": 5,
     "profile": 7,
-    "registry": 98,
-    "total": 110
+    "registry": 99,
+    "total": 111
   },
   "generatedFrom": [
     "services/connectors/app/connectors/__init__.py",
@@ -50,6 +50,7 @@
     "darktrace",
     "datadog",
     "datadog_cloud_siem",
+    "defsiem",
     "devo",
     "dropbox",
     "duo_security",
@@ -162,6 +163,7 @@
     "darktrace": "registry",
     "datadog": "registry",
     "datadog_cloud_siem": "registry",
+    "defsiem": "registry",
     "devo": "registry",
     "dropbox": "registry",
     "duo_security": "registry",

@@ -130,6 +130,7 @@ const sidebars: SidebarsConfig = {
         "connectors/darktrace",
         "connectors/datadog",
         "connectors/datadog-cloud-siem",
+        "connectors/defsiem",
         "connectors/devo",
         "connectors/dropbox",
         "connectors/duo-security",

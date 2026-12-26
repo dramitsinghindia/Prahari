@@ -160,6 +160,9 @@ class TestAdoptionIsCountedNotAssumed:
         # requests it. Both fields sit top-level on every detection, so the
         # base accessors read them without overrides.
         "eset_protect": (("occurTime",), ("uuid",)),
+        # DefSIEM's list is newest first and asked for by the hour, so the
+        # cursor decides which rows are new and how many hours to ask for.
+        "defsiem": (("timestamp",), ("id",)),
         # Same mechanism again. WithSecure's BCD list is read oldest first
         # by createdTimestamp, so the cursor rests on the newest BCD raised
         # and the next window opens there: a poll the page bound cut short,

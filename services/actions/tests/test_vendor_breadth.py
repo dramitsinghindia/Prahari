@@ -48,6 +48,10 @@ EXPECTED_CALLS = {
     "CloudflareAllowDomain": ("_cloudflare_client", "unsinkhole_domain"),
     "PanOsAllowIP": ("_panos_client", "unblock_ip"),
     "FortiGateAllowIP": ("_fortigate_client", "unblock_ip"),
+    "WazuhIsolateHost": ("_wazuh_client", "contain_host"),
+    "WazuhUnisolateHost": ("_wazuh_client", "lift_containment"),
+    "WazuhKillProcess": ("_wazuh_client", "kill_process"),
+    "WazuhQuarantineFile": ("_wazuh_client", "quarantine_file"),
 }
 
 REAL_CLIENTS = {
@@ -57,6 +61,7 @@ REAL_CLIENTS = {
     "_cloudflare_client": "app.clients.cloudflare_client.CloudflareClient",
     "_panos_client": "app.clients.panos_client.PanOsClient",
     "_fortigate_client": "app.clients.fortigate_client.FortiGateClient",
+    "_wazuh_client": "app.clients.wazuh_client.WazuhClient",
 }
 
 

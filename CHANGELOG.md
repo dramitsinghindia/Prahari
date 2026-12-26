@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **DefSIEM connector.** Reads a DefSIEM server's alerts with their host, user,
+  program, file hash and ATT&CK technique.
+- **Respond through Kavach EDR.** With the manager API filled in on the Wazuh
+  connector, Prahari can isolate and release a computer, end a process and
+  quarantine a file. An isolation is verified from the computer's own report.
+  Tested against a Wazuh 4.14 manager and agent running Kavach's scripts.
+
+### Fixed
+
+- **Wazuh and Kavach alerts carry who, what and where.** The user, program,
+  command, file hash and addresses stayed inside the original record, so nothing
+  could be correlated or searched by them.
+- **An endpoint alert is not labelled as an AI agent's.** Every Wazuh and
+  Huntress alert was, because their agent id was read as one.
+- **A connector's destination address reaches the alert.** Ingest dropped it for
+  every connector that reports one.
+
 ## [25.0.0] - 2026-12-26
 
 ### BREAKING

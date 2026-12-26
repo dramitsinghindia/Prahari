@@ -91,7 +91,7 @@ def test_register_builtin_executors_returns_full_count() -> None:
     # Plus 2: the org-level gateway block pair, `block_sender_org` /
     # `unblock_sender_org` on Mimecast — the one connected mail vendor
     # publishing a tenant-wide blocked-senders verb.
-    assert count == 174
+    assert count == 178
 
 
 def test_builtin_executors_cover_canonical_vendor_capability_pairs() -> None:
@@ -280,6 +280,10 @@ def test_builtin_executors_cover_canonical_vendor_capability_pairs() -> None:
         ("zscaler", "allow_url"),
         ("zscaler", "block_domain"),
         ("zscaler", "block_url"),
+        ("wazuh", "isolate_host"),
+        ("wazuh", "unisolate_host"),
+        ("wazuh", "kill_process"),
+        ("wazuh", "quarantine_file"),
     }
     assert pairs == expected
 
@@ -310,7 +314,7 @@ def test_register_builtin_executors_is_idempotent_with_overwrite() -> None:
     register_builtin_executors()
     # Second call without overwrite would raise — confirm overwrite works.
     count = register_builtin_executors(overwrite=True)
-    assert count == 174
+    assert count == 178
 
 
 def test_register_builtin_twice_without_overwrite_raises() -> None:

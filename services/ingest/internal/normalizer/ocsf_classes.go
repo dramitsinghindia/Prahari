@@ -254,6 +254,9 @@ var connectorOCSFClass = map[string]connectorClass{
 	// antivirus or HIPS hit, a blocked network intrusion, an ESET Inspect
 	// rule match — not a telemetry event, so it is a finding.
 	"eset_protect": {classUID: classSecurityFinding},
+	// defsiem reads a DefSIEM server's alert list: every record is a rule or
+	// correlation hit, so it is a finding.
+	"defsiem": {classUID: classSecurityFinding},
 	// withsecure_elements reads the Elements /incidents/v1/incidents list:
 	// every record is a Broad Context Detection, Elements EDR's correlation
 	// of detections into one suspected attack, and the BCDs WithSecure closed

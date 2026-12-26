@@ -46,6 +46,7 @@ from app.clients.factories import (
     _okta_client,
     _panos_client,
     _s1_client,
+    _wazuh_client,
 )
 from app.models.action import ActionType
 
@@ -102,6 +103,10 @@ async def _reverse_isolate(target: str, params: dict[str, Any]) -> RollbackResul
     if s1 is not None:
         await s1.lift_containment(target)
         return RollbackResult(True, True, False, "sentinelone", f"lifted containment on {target}")
+    wazuh = _wazuh_client(params)
+    if wazuh is not None:
+        await wazuh.lift_containment(target)
+        return RollbackResult(True, True, False, "wazuh", f"release sent to {target}")
     return RollbackResult(True, False, True, None, "no EDR credentials — de-isolation simulated")
 
 

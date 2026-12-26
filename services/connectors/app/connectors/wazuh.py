@@ -11,9 +11,9 @@ Wazuh splits cleanly across three services:
 
 We poll the **indexer** (not the manager) because that is where the rolling
 alert stream lives and because the indexer's basic-auth + DSL surface is
-the same one ``ElasticConnector`` already speaks. The manager API is a
-better fit for kinetic actions and is intentionally out-of-scope for this
-read-path connector — a future ``WazuhActionClient`` can layer on top.
+the same one ``ElasticConnector`` already speaks. The manager API runs
+response actions; ``services/actions/app/clients/wazuh_client.py`` uses it
+with the ``manager_*`` fields saved here, on endpoints that run Kavach EDR.
 
 Severity ladder
 ---------------
@@ -45,6 +45,9 @@ API references
 from __future__ import annotations
 
 import base64
+import ipaddress
+import re
+import ssl
 from datetime import datetime
 from typing import Any
 
@@ -193,6 +196,109 @@ def _severity_from_detector(severity: str | None) -> str:
     return _DETECTOR_SEVERITY_MAP.get(text, "medium")
 
 
+def _text(value: Any) -> str | None:
+    """A scalar as text. Windows values arrive with every backslash doubled."""
+    if value is None or isinstance(value, (dict, list)):
+        return None
+    text = str(value).replace("\\\\", "\\").strip().strip('"')
+    return text if text and text != "-" else None
+
+
+def _first(*values: Any) -> str | None:
+    return next((text for text in map(_text, values) if text), None)
+
+
+def _remote_ip(*values: Any) -> str | None:
+    """The first address that names another machine."""
+    for text in filter(None, map(_text, values)):
+        try:
+            address = ipaddress.ip_address(text.removeprefix("::ffff:"))
+        except ValueError:
+            continue
+        if not (address.is_loopback or address.is_unspecified):
+            return str(address)
+    return None
+
+
+def _basename(path: str | None) -> str | None:
+    return re.split(r"[\\/]", path)[-1] or None if path else None
+
+
+def _observables(source: dict[str, Any]) -> dict[str, Any]:
+    """Who did what, with which program and file, from where.
+
+    Wazuh keeps these under whichever decoder produced the event: Windows
+    channels in ``data.win.eventdata``, auditd in ``data.audit``, file
+    integrity in ``syscheck``, and syslog decoders at the top of ``data``. The
+    canonical envelope carried none of them, so an alert could not be
+    correlated, searched or acted on by user, program, hash or address.
+    """
+
+    def part(parent: dict[str, Any], *path: str) -> dict[str, Any]:
+        for key in path:
+            child = parent.get(key)
+            parent = child if isinstance(child, dict) else {}
+        return parent
+
+    data, fim = part(source, "data"), part(source, "syscheck")
+    win, audit = part(data, "win", "eventdata"), part(data, "audit")
+    execve = part(audit, "execve")
+
+    image = _first(win.get("newProcessName"), win.get("image"), win.get("sourceImage"), audit.get("exe"))
+    # parentProcessName is a parent only on a 4688; elsewhere the parent is parentImage.
+    parent = _first(win.get("parentImage"), win.get("parentProcessName") if win.get("newProcessName") else None)
+    argv = sorted((int(key[1:]), str(value)) for key, value in execve.items() if re.fullmatch(r"a\d+", key))
+    # On a logon the account being tried is the target; the subject is the machine.
+    logon = win.get("ipAddress") is not None or win.get("logonType") is not None
+    account = _first(
+        win.get("targetUserName") if logon else None,
+        win.get("user"),
+        win.get("sourceUser"),
+        win.get("subjectUserName"),
+        data.get("dstuser"),
+        data.get("srcuser"),
+    )
+    domain, _, user = (account or "").rpartition("\\")
+    hashes = dict(re.findall(r"(MD5|SHA1|SHA256)=([0-9A-Fa-f]+)", str(win.get("hashes") or "")))
+
+    found = {
+        "username": user or None,
+        "user_domain": domain or None,
+        "src_ip": _remote_ip(data.get("srcip"), win.get("ipAddress"), win.get("sourceIp")),
+        "dst_ip": _remote_ip(data.get("dstip"), win.get("destinationIp")),
+        "process_name": _basename(image),
+        "process_path": image,
+        "process_id": _first(win.get("newProcessId"), win.get("processId"), audit.get("pid")),
+        "command_line": _first(win.get("commandLine"), " ".join(value for _, value in argv)),
+        "parent_process": _basename(parent),
+        "file_path": _first(fim.get("path"), part(audit, "file").get("name"), win.get("targetFilename")),
+        "sha256": _first(fim.get("sha256_after"), hashes.get("SHA256")),
+        "sha1": _first(fim.get("sha1_after"), hashes.get("SHA1")),
+        "md5": _first(fim.get("md5_after"), hashes.get("MD5")),
+    }
+    return {key: value for key, value in found.items() if value}
+
+
+def _describe(source: dict[str, Any], rule_desc: str, seen: dict[str, Any]) -> str:
+    """The original log line, or a sentence when the original is a JSON document."""
+    full_log = str(source.get("full_log") or "")
+    if full_log and not full_log.lstrip().startswith("{"):
+        return full_log[:1000]
+    facts = [
+        f"{label} {seen[key]}"
+        for key, label in (
+            ("username", "User"),
+            ("command_line", "Command"),
+            ("parent_process", "Started by"),
+            ("file_path", "File"),
+            ("src_ip", "From"),
+            ("dst_ip", "To"),
+        )
+        if seen.get(key)
+    ]
+    return ". ".join([rule_desc.rstrip("."), *facts])[:1000]
+
+
 class WazuhConnector(BaseConnector):
     """Wazuh — open-source XDR/SIEM.
 
@@ -229,15 +335,19 @@ class WazuhConnector(BaseConnector):
     @classmethod
     def capabilities(cls) -> tuple[Capability, ...]:
         # Wazuh is *both* an EDR (host-agent telemetry) and a SIEM (alert
-        # store). For the connector platform we treat it as a SIEM because
-        # the read-surface we expose is the indexer; the agent-side
-        # response actions belong in a future kinetic plugin.
+        # store). It is filed as a SIEM because the read surface is the indexer.
         return (
             Capability.PULL_ALERTS,
             Capability.PULL_VULNERABILITIES,
             Capability.QUERY_LOGS,
             Capability.SEARCH_SIEM,
             Capability.PIVOT_HOST,
+            # Through the manager API, on endpoints that carry Kavach EDR's
+            # response scripts (services/actions/app/clients/wazuh_client.py).
+            Capability.ISOLATE_HOST,
+            Capability.UNISOLATE_HOST,
+            Capability.KILL_PROCESS,
+            Capability.QUARANTINE_FILE,
         )
 
     @classmethod
@@ -300,6 +410,30 @@ class WazuhConnector(BaseConnector):
                     help_text=("Disable only for self-signed lab clusters. Production deployments must install the CA chain."),
                 ),
                 Field(
+                    "ca_cert",
+                    "textarea",
+                    "CA Certificate",
+                    required=False,
+                    placeholder="-----BEGIN CERTIFICATE-----",
+                    help_text="PEM certificate of the private CA that signed the indexer and manager, as Kavach EDR's are.",
+                ),
+                Field(
+                    "manager_url",
+                    "string",
+                    "Manager API URL",
+                    required=False,
+                    placeholder="https://wazuh.example.com:55000",
+                    help_text="Only for responding: isolate a computer, end a process, quarantine a file. Needs Kavach EDR.",
+                ),
+                Field(
+                    "manager_username",
+                    "string",
+                    "Manager API Username",
+                    required=False,
+                    help_text="An API user allowed agent:read and active-response:command, and nothing more.",
+                ),
+                Field("manager_password", "secret", "Manager API Password", required=False),
+                Field(
                     "vuln_mode",
                     "select",
                     "Vulnerability Events",
@@ -330,6 +464,10 @@ class WazuhConnector(BaseConnector):
         min_rule_level: int = 7,
         verify_tls: bool = True,
         vuln_mode: str = "inventory",
+        ca_cert: str = "",
+        manager_url: str = "",
+        manager_username: str = "",
+        manager_password: str = "",
     ):
         # Strip trailing slash so URL composition is predictable.
         self._base_url = indexer_url.rstrip("/")
@@ -340,7 +478,10 @@ class WazuhConnector(BaseConnector):
             self._min_rule_level = max(0, min(15, int(min_rule_level)))
         except (TypeError, ValueError):
             self._min_rule_level = 7
-        self._verify_tls = bool(verify_tls)
+        self._verify_tls: bool | ssl.SSLContext = bool(verify_tls)
+        if self._verify_tls and (ca_cert or "").strip():
+            self._verify_tls = ssl.create_default_context(cadata=ca_cert)
+        # The manager_* fields are read by services/actions, never here.
         # "inventory" (default): detector events become asset_vulnerabilities
         # rows, not alerts. "alerts": legacy behaviour, detector events flow
         # into the alert stream as they always did. Anything unrecognised
@@ -753,7 +894,7 @@ class WazuhConnector(BaseConnector):
 
         rule_level = rule.get("level", 0)
         rule_id = rule.get("id")
-        rule_desc = rule.get("description") or "Wazuh alert"
+        rule_desc = _text(rule.get("description")) or "Wazuh alert"
         mitre = rule.get("mitre") or {}
 
         # MITRE technique IDs come as a list under ``rule.mitre.id`` in
@@ -761,6 +902,7 @@ class WazuhConnector(BaseConnector):
         mitre_techniques = mitre.get("id") if isinstance(mitre.get("id"), list) else []
         mitre_tactics = mitre.get("tactic") if isinstance(mitre.get("tactic"), list) else []
 
+        seen = _observables(source)
         hostname = agent.get("name") or agent.get("ip")
         agent_id = agent.get("id")
         timestamp = source.get("@timestamp") or source.get("timestamp")
@@ -775,7 +917,7 @@ class WazuhConnector(BaseConnector):
             "event_type": "wazuh_alert",
             "severity": _severity_from_level(rule_level),
             "title": rule_desc,
-            "description": (source.get("full_log") or rule_desc)[:1000],
+            "description": _describe(source, rule_desc, seen),
             "alert_id": alert_id,
             # Ingest derives the replay-stable source event UUID from this
             # field. A rule id would collapse distinct hits into one payload
@@ -798,6 +940,7 @@ class WazuhConnector(BaseConnector):
             "mitre_techniques": mitre_techniques,
             "mitre_tactics": mitre_tactics,
             "decoder": (source.get("decoder") or {}).get("name"),
+            **seen,
             "data": data,
             "raw_event": source,
             "raw": raw,

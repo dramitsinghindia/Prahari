@@ -1,7 +1,7 @@
 ---
 sidebar_position: 15
 title: Wazuh
-description: Pull alerts from a Wazuh indexer (OpenSearch-compatible) into Prahari for SIEM and HIDS coverage.
+description: Pull alerts from Wazuh or Kavach EDR into Prahari, and isolate computers through Kavach.
 ---
 
 # Wazuh
@@ -13,9 +13,9 @@ indexer. The Wazuh connector polls the **indexer** directly for alerts that
 exceed a configurable rule-level threshold and normalizes them into Prahari's
 canonical event shape.
 
-This is a read-path connector — it does not modify Wazuh state. Live response
-actions ("isolate this agent", "kill this PID") are tracked separately under
-the generic `live_action` capability so the platform stays vendor-neutral.
+**[Kavach EDR](https://github.com/dramitsinghindia/edr-airgap-stack) is built on
+Wazuh and connects here too.** With Kavach, Prahari can also respond: see
+[Respond through Kavach EDR](#respond-through-kavach-edr).
 
 ## What you get
 
@@ -26,7 +26,9 @@ the generic `live_action` capability so the platform stays vendor-neutral.
 
 Events are normalized with `category: siem` and the originating Wazuh rule
 is preserved as `rule_id`, `rule_level`, and `raw_event` for downstream
-routing and pivoting.
+routing and pivoting. The user, program, command line, parent program, file,
+file hash and the addresses at both ends are filled in when the alert has them,
+from Windows events, Linux audit, file integrity and syslog decoders.
 
 ## Why we hit the indexer, not the manager
 
@@ -38,8 +40,7 @@ Wazuh exposes two HTTP surfaces:
   alert documents in `wazuh-alerts-*`. Basic-auth.
 
 For ingest we want the alert stream itself, which lives in the indexer. The
-manager API is the right surface for live response actions and is documented
-separately under [agent capabilities](/docs/concepts/capabilities).
+manager API runs [response actions](#respond-through-kavach-edr).
 
 ## Prerequisites
 
@@ -126,7 +127,7 @@ documents. This fix does not backfill them automatically.
 ## Severity mapping
 
 Wazuh emits a 0-15 numeric `rule.level`. Prahari collapses that ladder onto its
-four-tier severity taxonomy so detection logic and fusion rules stay
+five-tier severity taxonomy so detection logic and fusion rules stay
 vendor-agnostic:
 
 | Wazuh rule level | Prahari severity |
@@ -134,7 +135,8 @@ vendor-agnostic:
 | 0 – 3 | `info` |
 | 4 – 7 | `low` |
 | 8 – 11 | `medium` |
-| 12 – 15 | `high` |
+| 12 – 14 | `high` |
+| 15 | `critical` |
 
 The original `rule.level` is preserved on every event as `rule_level` so
 detection rules can still pivot on the exact Wazuh value when they need to.
@@ -173,6 +175,35 @@ override `index_pattern` to match.
 running a self-signed lab cluster. In production, install the root CA so the
 connector trusts the indexer's certificate.
 
+## Respond through Kavach EDR
+
+Kavach installs response scripts on every endpoint. With the manager API filled
+in, Prahari can run four actions, each approved by an analyst first:
+
+| Action | What happens on the computer |
+|---|---|
+| `isolate_host` | It is cut off from everything but its own EDR servers |
+| `unisolate_host` | It is reconnected |
+| `kill_process` | One process is ended, by its process id |
+| `quarantine_file` | The file is encrypted and moved where it cannot run |
+
+1. On the Kavach master, create an API user with a role that allows
+   `agent:read` and `active-response:command`, and nothing more.
+2. In the connector, fill in `manager_url` (`https://<global>:55000`),
+   `manager_username` and `manager_password`.
+3. Paste Kavach's `root-ca.pem` into `ca_cert`. It covers the indexer and the manager.
+4. Kavach is on your own network, so set `PRAHARI_SSRF_ALLOW_PRIVATE=1` in `.env`.
+   Without it Prahari refuses to call private addresses.
+
+The manager confirms that a command was sent, not that it worked, so a
+successful action reads "sent". For an isolation, Prahari then looks for the
+alert the computer raises about itself (rule 100700) and marks the action
+verified when it arrives, which takes up to a minute on a slow site link.
+
+Prahari refuses to act when the name matches no connected agent, more than one,
+or the manager itself. A plain Wazuh accepts the command but its endpoints have
+no such script, so nothing happens and the isolation is never verified.
+
 ## Backfill after a source-side outage
 
 The alert stream resumes from a **durable cursor**, not from the clock. The
@@ -204,6 +235,7 @@ findings are reconciled state that re-converges on later polls.
 
 ## Related
 
+- [DefSIEM](/docs/connectors/defsiem) — if Kavach also forwards there, set `skip_kavach` on that connector.
 - [osctrl](/docs/connectors/osctrl) and [FleetDM](/docs/connectors/fleetdm) — osquery-based fleet managers if you want host telemetry without Wazuh's full agent stack.
 - [Detection coverage](/docs/detections/coverage) — SIEM rules that fire on Wazuh alerts via the canonical event shape.
 - [Credentials vault](/docs/operations/credentials) — how the indexer password is encrypted at rest.
@@ -223,10 +255,14 @@ findings are reconciled state that re-converges on later polls.
 | `index_pattern` | Alert Index Pattern | string | no | `wazuh-alerts-*` | Override only if you have re-templated the default Wazuh index naming. |
 | `min_rule_level` | Minimum Rule Level | number | no | `7` | Drop alerts with rule.level below this value at ingest. Default 7 keeps low-signal noise out of the lake; lower to 3 for full audit coverage. |
 | `verify_tls` | Verify TLS Certificate | boolean | no | `True` | Disable only for self-signed lab clusters. Production deployments must install the CA chain. |
+| `ca_cert` | CA Certificate | textarea | no | — | PEM certificate of the private CA that signed the indexer and manager, as Kavach EDR's are. |
+| `manager_url` | Manager API URL | string | no | — | Only for responding: isolate a computer, end a process, quarantine a file. Needs Kavach EDR. |
+| `manager_username` | Manager API Username | string | no | — | An API user allowed agent:read and active-response:command, and nothing more. |
+| `manager_password` | Manager API Password | secret | no | — | **encrypted at rest** |
 | `vuln_mode` | Vulnerability Events | select | no | `inventory` | Where vulnerability-detector events go. 'inventory' (default) routes them to the asset vulnerability inventory with patch-window due dates per docs/cve-patch-policy.md; only CVSS>9, KEV, or overdue findings raise alerts. 'alerts' keeps the legacy behaviour of one alert per scan finding. · one of: `inventory`, `alerts` |
 
 :::note Credential handling
-`password` is encrypted at rest by the credential vault before the row is written, and decrypted only at poll time. The value is never logged and never returned by the API. See [credential vault](../operations/credentials.md).
+`password`, `manager_password` are encrypted at rest by the credential vault before the row is written, and decrypted only at poll time. The value is never logged and never returned by the API. See [credential vault](../operations/credentials.md).
 :::
 
 <!-- END GENERATED FIELD REFERENCE -->

@@ -57,6 +57,17 @@ VENDOR_CREDENTIAL_MAP: dict[str, dict[str, str]] = {
         "api_token": "s1_api_token",
         "base_url": "s1_console_url",
     },
+    "wazuh": {
+        "manager_url": "wazuh_manager_url",
+        "manager_username": "wazuh_manager_username",
+        "manager_password": "wazuh_manager_password",
+        "ca_cert": "wazuh_ca_cert",
+        "verify_tls": "wazuh_verify_tls",
+        # Only to read back what the endpoint reported.
+        "indexer_url": "wazuh_indexer_url",
+        "username": "wazuh_indexer_username",
+        "password": "wazuh_indexer_password",
+    },
     "okta": {
         "domain": "okta_domain",
         "api_token": "okta_api_token",
@@ -179,6 +190,8 @@ CONNECTION_OR_CREDENTIAL_FIELDS: frozenset[str] = frozenset(
         "base_url",
         "instance_url",
         "kibana_url",
+        "manager_url",
+        "indexer_url",
         "domain",
         "host",
         # secrets
@@ -189,6 +202,8 @@ CONNECTION_OR_CREDENTIAL_FIELDS: frozenset[str] = frozenset(
         "client_secret",
         "username",
         "password",
+        "manager_username",
+        "manager_password",
         "email",
         "access_key",
         "secret_key",
@@ -199,6 +214,7 @@ CONNECTION_OR_CREDENTIAL_FIELDS: frozenset[str] = frozenset(
         # transport trust
         "ssl_verify",
         "verify_tls",
+        "ca_cert",
         # scope locators: which tenant/subscription/zone the credential acts on
         "tenant_id",
         "subscription_id",

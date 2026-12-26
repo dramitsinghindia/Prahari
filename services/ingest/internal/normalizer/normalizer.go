@@ -611,6 +611,16 @@ var _canonicalAliases = []struct {
 	// reads a name that means exactly one thing. It sits last in that list,
 	// so a connector that identifies its own actor device keeps it.
 	{"target_user.name", []string{"target_user", "target_username", "target_user.name"}},
+	// The far end of a connection and the program involved. The promoter and the
+	// lake writer read these slots, and nothing filled them for a canonical
+	// envelope: an EDR alert reached an analyst without its program, and a
+	// connector's dst_ip went nowhere.
+	{"dst_endpoint.ip", []string{"dst_ip", "dest_ip", "destination_ip", "dst_endpoint.ip"}},
+	{"process.name", []string{"process_name", "process.name"}},
+	{"process.cmd_line", []string{"command_line", "process.command_line"}},
+	{"process.file.path", []string{"process_path"}},
+	{"process.parent_process.name", []string{"parent_process"}},
+	{"file.path", []string{"file_path", "file.path"}},
 	// Not identity, but the same fill-the-blank rule and the same reason to
 	// run everywhere. A vendor profile names the field its vendor's rows use
 	// — crowdstrike_falcon reads event_simpleName, not title — so a pushed

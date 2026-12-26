@@ -45,14 +45,20 @@ func deriveActor(connectorType string, payload, vendor, ocsf map[string]any) Act
 	}
 }
 
+// endpointAgentSources write `agent_id` for the program installed on a computer.
+// Reading it as an AI agent labelled every one of their alerts as one.
+var endpointAgentSources = map[string]bool{"wazuh": true, "huntress": true, "defsiem": true}
+
 // actorKind returns the kind and the vendor field it was read from. An empty
 // source string accompanies ActorUnknown and nothing else.
 func actorKind(connectorType string, payload, vendor map[string]any) (ActorKind, string) {
 	// The AI sources are first because they are the only ones that can
 	// report ai_agent, and they say so in their own envelope rather than
 	// in a vendor record.
-	if kind, source := aiActorKind(payload, vendor); kind != ActorUnknown {
-		return kind, source
+	if !endpointAgentSources[connectorType] {
+		if kind, source := aiActorKind(payload, vendor); kind != ActorUnknown {
+			return kind, source
+		}
 	}
 
 	switch connectorType {

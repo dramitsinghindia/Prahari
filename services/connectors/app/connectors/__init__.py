@@ -46,6 +46,7 @@ from app.connectors.crowdstrike import CrowdStrikeConnector
 from app.connectors.darktrace import DarktraceConnector
 from app.connectors.datadog import DatadogConnector
 from app.connectors.datadog_cloud_siem import DatadogCloudSIEMConnector
+from app.connectors.defsiem import DefSIEMConnector
 from app.connectors.devo import DevoConnector
 from app.connectors.dropbox import DropboxConnector
 from app.connectors.duo_security import DuoSecurityConnector
@@ -154,6 +155,7 @@ _CONNECTOR_CLASSES: tuple[type[BaseConnector], ...] = (
     DarktraceConnector,
     DatadogConnector,
     DatadogCloudSIEMConnector,
+    DefSIEMConnector,
     DevoConnector,
     DropboxConnector,
     DuoSecurityConnector,

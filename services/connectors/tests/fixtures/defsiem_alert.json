@@ -1,0 +1,141 @@
+{
+ "@timestamp": "2026-12-26T09:36:35.353+0000",
+ "timestamp": "2026-12-26T09:36:35.353+0000",
+ "id": "c6c31cb73fc74522b26374eeb01d6e8f",
+ "kind": "alert",
+ "site": "dc",
+ "status": "new",
+ "rule": {
+  "id": "DS-WIN-5005",
+  "name": "Backup and shadow copy destruction",
+  "description": "Deleting shadow copies, backup catalogs or recovery options - a precursor to ransomware encryption.",
+  "level": 14,
+  "severity": "critical",
+  "groups": [
+   "windows",
+   "impact",
+   "ransomware"
+  ],
+  "mitre": {
+   "tactics": [
+    "TA0040"
+   ],
+   "techniques": [
+    "T1490"
+   ]
+  },
+  "kind": "single",
+  "enabled": true,
+  "source": "windows.yml",
+  "summary": "Recovery inhibition on win-lab: bcdedit /set {default} recoveryenabled no"
+ },
+ "full_log": "(cut)",
+ "event_time": "2026-12-26T08:31:24.986+0000",
+ "data": {
+  "@timestamp": "2026-12-26T08:31:24.986+0000",
+  "event": {
+   "id": "1e74bd44d63249c185dba4d8fd1d7387",
+   "kind": "event",
+   "module": "kavach",
+   "dataset": "kavach.alert",
+   "category": "endpoint",
+   "action": "edr_alert",
+   "severity": 12
+  },
+  "observer": {
+   "ip": "127.0.0.1",
+   "type": "syslog",
+   "site": "dc"
+  },
+  "host": {
+   "hostname": "win-lab"
+  },
+  "process": {
+   "name": "bcdedit.exe",
+   "executable": "C:\\Windows\\System32\\bcdedit.exe",
+   "command_line": "bcdedit /set {default} recoveryenabled no",
+   "pid": 4242,
+   "parent": {
+    "executable": "C:\\Windows\\explorer.exe",
+    "name": "explorer.exe"
+   }
+  },
+  "log": {
+   "syslog": {
+    "priority": 132,
+    "facility": {
+     "code": 16,
+     "name": "local0"
+    },
+    "severity": {
+     "code": 4,
+     "name": "warning"
+    }
+   }
+  },
+  "kavach": {
+   "alert_id": "1798273884.854089",
+   "agent_id": "999",
+   "rule": {
+    "id": "100301",
+    "level": 12,
+    "description": "Ransomware preparation: shadow copies or recovery being deleted",
+    "groups": [
+     "edr",
+     "edr_ransomware",
+     "edr_auto_isolate"
+    ]
+   }
+  },
+  "threat": {
+   "technique": {
+    "id": [
+     "T1490"
+    ]
+   },
+   "tactic": {
+    "id": [
+     "TA0040"
+    ]
+   }
+  },
+  "user": {
+   "name": "analyst",
+   "domain": "LAB"
+  },
+  "file": {
+   "hash": {
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+   }
+  },
+  "agent": {}
+ },
+ "agent": {},
+ "host": {
+  "hostname": "win-lab"
+ },
+ "user": {
+  "name": "analyst",
+  "domain": "LAB"
+ },
+ "process": {
+  "name": "bcdedit.exe",
+  "executable": "C:\\Windows\\System32\\bcdedit.exe",
+  "command_line": "bcdedit /set {default} recoveryenabled no",
+  "pid": 4242,
+  "parent": {
+   "executable": "C:\\Windows\\explorer.exe",
+   "name": "explorer.exe"
+  }
+ },
+ "file": {
+  "hash": {
+   "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  }
+ },
+ "assignee": null,
+ "case_id": null,
+ "updated": "2026-12-26T09:36:35.353+0000",
+ "notes": [],
+ "summary": "Recovery inhibition on win-lab: bcdedit /set {default} recoveryenabled no"
+}

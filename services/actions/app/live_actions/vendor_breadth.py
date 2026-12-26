@@ -42,6 +42,7 @@ from app.clients.factories import (
     _gws_client,
     _panos_client,
     _s1_client,
+    _wazuh_client,
 )
 from app.live_actions.capability_contracts import apply_contract
 from app.live_actions.executor import LiveActionExecutor
@@ -462,6 +463,83 @@ class FortiGateAllowIP(LiveActionExecutor):
         )
 
 
+# ─── Kavach EDR, through the Wazuh manager ───────────────────────────────────
+#
+# The manager confirms sending, not effect, so every summary says "sent".
+
+
+@apply_contract
+class WazuhIsolateHost(LiveActionExecutor):
+    vendor_id = "wazuh"
+    capability = "isolate_host"
+    description = "Cut an endpoint off from everything but its EDR servers, through Kavach EDR."
+    requires_credentials = True
+
+    async def execute(self, request: LiveActionRequest) -> LiveActionResult:
+        return await _run(
+            self,
+            request,
+            "Kavach EDR",
+            _wazuh_client,
+            lambda c, t, p: c.contain_host(t),
+            "isolation sent to {target}; Kavach alert 100700 confirms it",
+        )
+
+
+@apply_contract
+class WazuhUnisolateHost(LiveActionExecutor):
+    vendor_id = "wazuh"
+    capability = "unisolate_host"
+    description = "Reconnect an endpoint isolated by Kavach EDR."
+    requires_credentials = True
+
+    async def execute(self, request: LiveActionRequest) -> LiveActionResult:
+        return await _run(
+            self,
+            request,
+            "Kavach EDR",
+            _wazuh_client,
+            lambda c, t, p: c.lift_containment(t),
+            "release sent to {target}; Kavach alert 100701 confirms it",
+        )
+
+
+@apply_contract
+class WazuhKillProcess(LiveActionExecutor):
+    vendor_id = "wazuh"
+    capability = "kill_process"
+    description = "End one process, by id, on a Kavach EDR endpoint."
+    requires_credentials = True
+
+    async def execute(self, request: LiveActionRequest) -> LiveActionResult:
+        return await _run(
+            self,
+            request,
+            "Kavach EDR",
+            _wazuh_client,
+            lambda c, t, p: c.kill_process(t, p.get("pid")),
+            "process kill sent to {target}; Kavach alert 100702 confirms it",
+        )
+
+
+@apply_contract
+class WazuhQuarantineFile(LiveActionExecutor):
+    vendor_id = "wazuh"
+    capability = "quarantine_file"
+    description = "Move a file into the encrypted quarantine on a Kavach EDR endpoint."
+    requires_credentials = True
+
+    async def execute(self, request: LiveActionRequest) -> LiveActionResult:
+        return await _run(
+            self,
+            request,
+            "Kavach EDR",
+            _wazuh_client,
+            lambda c, t, p: c.quarantine_file(t, str(p.get("file_path") or "")),
+            "file quarantine sent to {target}; Kavach alert 100702 confirms it",
+        )
+
+
 VENDOR_BREADTH_EXECUTORS: tuple[type[LiveActionExecutor], ...] = (
     SentinelOneUnisolateHost,
     SentinelOneKillProcess,
@@ -480,4 +558,8 @@ VENDOR_BREADTH_EXECUTORS: tuple[type[LiveActionExecutor], ...] = (
     CloudflareAllowDomain,
     PanOsAllowIP,
     FortiGateAllowIP,
+    WazuhIsolateHost,
+    WazuhUnisolateHost,
+    WazuhKillProcess,
+    WazuhQuarantineFile,
 )

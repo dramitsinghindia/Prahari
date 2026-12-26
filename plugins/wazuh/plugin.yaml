@@ -1,16 +1,17 @@
 id: wazuh
 name: Wazuh Connector
-version: "1.0.0"
+version: "1.1.0"
 plugin_type: connector
 tier: stable
 description: >
   Wazuh — open-source XDR/SIEM. Pulls alerts from the Wazuh indexer
   (OpenSearch-compatible) above a configurable rule-level threshold and
-  collapses the 0-15 rule-level ladder onto Prahari's four-tier severity
-  taxonomy (info | low | medium | high) so detection and fusion logic
-  stays vendor-agnostic.
+  maps the 0-15 rule level onto Prahari's five severity tiers, with the user,
+  program, file hash and addresses filled in. With the manager API configured,
+  Prahari can isolate or release a computer, end a process and quarantine a
+  file on endpoints that run Kavach EDR.
 author: Prahari Core Team
-tags: [siem, xdr, wazuh, opensource, hids, fim]
+tags: [siem, xdr, edr, wazuh, kavach, opensource, hids, fim]
 homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/wazuh.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
@@ -53,3 +54,16 @@ config_schema:
         self-signed lab clusters; production deployments must install the
         CA chain instead.
       default: true
+    ca_cert:
+      type: string
+      description: PEM certificate of the private CA that signed the indexer and manager.
+    manager_url:
+      type: string
+      description: "Wazuh manager API for response actions. Example: https://wazuh.example.com:55000"
+    manager_username:
+      type: string
+      description: An API user allowed agent:read and active-response:command, and nothing more.
+    manager_password:
+      type: string
+      description: Password of the manager API user.
+      secret: true

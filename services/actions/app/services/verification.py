@@ -30,7 +30,7 @@ from typing import Any
 
 import structlog
 
-from app.clients.factories import _entra_client, _gmail_client, _m365_mail_client, _mde_client, _okta_client
+from app.clients.factories import _entra_client, _gmail_client, _m365_mail_client, _mde_client, _okta_client, _wazuh_client
 from app.clients.fileshare_clients import (
     BoxShareClient,
     DropboxShareClient,
@@ -82,11 +82,13 @@ async def _probe_isolate(target: str, params: dict[str, Any]) -> bool | None:
     not, so it would have certified an uncontained host as VERIFIED. Now it
     reads the device's actual ``status``.
 
-    Absent CrowdStrike credentials we return None → UNVERIFIED (honest).
+    Kavach EDR is read through the alert the endpoint raises about itself.
+    Absent credentials for either we return None → UNVERIFIED (honest).
     """
     cs = _cs_client(params)
     if cs is None:
-        return None
+        wazuh = _wazuh_client(params)
+        return await wazuh.isolation_state(target) if wazuh is not None else None
     device_id = await cs.get_device_id(target)
     if not device_id:
         # The host cannot be found at all, so containment cannot be confirmed.

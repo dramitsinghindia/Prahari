@@ -1,0 +1,46 @@
+id: defsiem
+name: DefSIEM Connector
+version: "1.0.0"
+plugin_type: connector
+tier: stable
+description: >
+  DefSIEM alerts over its REST API: rule and correlation hits with their host,
+  user, addresses, program, file hash and ATT&CK technique. Severity is
+  DefSIEM's own five tiers. Read-only; a viewer account is enough. Alerts that
+  DefSIEM received from Kavach EDR can be skipped when Kavach is connected
+  directly.
+author: Prahari Core Team
+tags: [siem, defsiem, air-gapped, on-premises, correlation]
+homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/defsiem.py
+license: AGPL-3.0-only
+min_prahari_version: "25.1.0"
+config_schema:
+  type: object
+  required: [base_url, username, password]
+  properties:
+    base_url:
+      type: string
+      description: "Address of the DefSIEM server, e.g. https://siem.example.internal:8443"
+    username:
+      type: string
+      description: A dedicated DefSIEM user. The viewer role is enough.
+    password:
+      type: string
+      description: Password of that user.
+      secret: true
+    ca_cert:
+      type: string
+      description: DefSIEM's CA certificate in PEM form, from /var/lib/defsiem/pki/ca.pem.
+    min_severity:
+      type: string
+      enum: [info, low, medium, high, critical]
+      description: Alerts below this are left in DefSIEM.
+      default: medium
+    skip_kavach:
+      type: boolean
+      description: Leave out alerts DefSIEM received from Kavach EDR. Turn on when Kavach is connected directly.
+      default: false
+    verify_tls:
+      type: boolean
+      description: Verify the server's certificate. Leave on outside a lab.
+      default: true

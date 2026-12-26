@@ -135,6 +135,20 @@ names = ["Wazuh"]
 reason = "First-party connector recurrence regression: source-event identity through the Go normalizer, authenticated ingest, Kafka and fusion, plus the CI steps that run it. These name the integration being tested."
 
 [[allow]]
+paths = [
+  "services/actions/app/clients/factories.py",
+  "services/actions/app/live_actions/vendor_breadth.py",
+  "services/actions/app/services/credential_resolver.py",
+  "services/actions/app/services/rollback.py",
+  "services/actions/app/services/verification.py",
+  "services/actions/tests/test_live_action_builtins.py",
+  "services/ingest/internal/activity/actor.go",
+  "docs/audit/executor-arms.json",
+]
+names = ["Wazuh"]
+reason = "First-party response actions: the manager API is how Kavach EDR isolates a host, and `wazuh` is the connector id its client, credentials, read-back and rollback are registered under. The arms file is generated from them."
+
+[[allow]]
 # The published spec is generated from the code above, so a connector field
 # that legitimately names a first-party integration reappears here on every
 # regeneration. `wazuh_locator` on the alert envelope is the deep link back to
