@@ -5,15 +5,59 @@ description: Ingest Zeek notice + Suricata eve.json alerts into Prahari (zeek_su
 
 # Zeek / Suricata NDR
 
-The **Zeek / Suricata NDR** connector (`zeek_suricata`, category `ndr`) pulls Zeek notice + Suricata eve.json alerts and normalizes each into the Prahari alert shape, mapping the source severity onto the five-tier ladder (`info | low | medium | high | critical`).
+Suricata alerts and Zeek notices become alerts. Their other records, such as
+connections and DNS lookups, are stored for searching.
 
-## Setup
+## Send the logs to Prahari
 
-1. In **Connectors -> Add connector**, choose **Zeek / Suricata NDR**.
-2. Fill in the connection fields shown in the wizard (endpoint URL + API token; secrets are stored in the credential vault, never in plaintext).
-3. Click **Test connection** to verify credentials, then **Save**. The in-process scheduler begins polling on the default cadence.
+Neither sensor can send HTTP itself, so a log shipper reads the file and posts it.
 
-Events flow through ingest (OCSF normalize) -> Kafka -> fusion, where detections fire and alerts are auto-triaged (copilot).
+**1. Create an address.** In **Connectors → Universal capture (push)** choose
+**Suricata (eve.json)** or **Zeek (JSON logs)** and select **Mint URL**.
+
+**2. Point a log shipper at it.** With Fluent Bit, for Suricata:
+
+```ini
+[INPUT]
+    Name    tail
+    Path    /var/log/suricata/eve.json
+    Parser  json
+
+[OUTPUT]
+    Name    http
+    Match   *
+    Host    ingest.example.com
+    Port    443
+    tls     On
+    URI     /v1/inbox/<token>
+    Format  json_lines
+```
+
+For Zeek, first make it write JSON with `@load policy/tuning/json-logs` in
+`local.zeek`, then use the same configuration with the path of `notice.log`.
+
+Send `eve.json` alerts only, or `notice.log` only, if you do not want the rest
+stored. A busy sensor's full output is large.
+
+Suricata can also log to syslog. Then use the
+[syslog listener](syslog-listener.md) and no shipper is needed.
+
+## Severity
+
+| Sensor | Prahari severity |
+|---|---|
+| Suricata severity 1 / 2 / 3 | high / medium / low |
+| Zeek notice for a scan, password guessing, SQL injection or an intelligence match | medium |
+| Zeek notice for a successful Heartbleed attack, a login after guessing, or a known malware hash | high |
+| Any other Zeek notice | low |
+
+## Or let Prahari collect them
+
+If you already run something that serves the sensor's records over HTTP, add the
+**Zeek / Suricata NDR** connector and give it that address. It sends
+`GET <spool URL>?engine=suricata&limit=500&since=300` with your token as a bearer
+credential, and expects a JSON list of records, or `{"events": [...]}`. Neither
+sensor provides such an address by itself.
 
 <!-- BEGIN GENERATED FIELD REFERENCE -->
 

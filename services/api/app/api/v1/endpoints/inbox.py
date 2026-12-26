@@ -93,6 +93,10 @@ ALLOWED_TEMPLATE_IDS: tuple[str, ...] = (
     "otlp-logs",
     "splunk-hec",
     "email-forwarded",
+    # Open-source sensors that push. None of them has an API to poll.
+    "falco",
+    "suricata",
+    "zeek",
     # AI estate. Both templates shipped with the feature and both are what
     # packages/prahari-ai-sdk tells users to mint, but neither was ever added
     # here — so the documented setup for the AI-estate feature returned 400
@@ -311,6 +315,21 @@ _TEMPLATE_CATALOG: dict[str, dict[str, str]] = {
         "label": "Syslog / CEF",
         "description": "ArcSight Common Event Format over HTTPS.",
         "category": "siem",
+    },
+    "falco": {
+        "label": "Falco",
+        "description": "Give this address to Falco's http_output, or to falcosidekick's webhook output.",
+        "category": "alerting",
+    },
+    "suricata": {
+        "label": "Suricata (eve.json)",
+        "description": "Post eve.json from a log shipper such as Fluent Bit or Vector. Alerts raise alerts; the rest is stored.",
+        "category": "network",
+    },
+    "zeek": {
+        "label": "Zeek (JSON logs)",
+        "description": "Post Zeek's JSON logs from a log shipper such as Fluent Bit or Vector. Notices raise alerts; the rest is stored.",
+        "category": "network",
     },
     "syslog": {
         "label": "Syslog (RFC 5424 / RFC 3164)",

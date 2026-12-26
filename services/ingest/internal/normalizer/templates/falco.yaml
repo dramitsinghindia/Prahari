@@ -1,0 +1,42 @@
+# Falco, posted by Falco's own http_output or by falcosidekick's webhook output.
+# Both send one JSON object per rule hit with the same fields.
+#
+# A rule hit is the vendor's judgement, so it is a Finding. The severity ladder is
+# the one services/connectors/app/connectors/falco.py documents: syslog order puts
+# Emergency and Alert above Critical, so all three share the top tier.
+id: falco
+vendor_name: Falco
+product_name: Falco
+class_uid: 2001
+class_name: Security Finding
+activity_id: 1
+field_map:
+  rule: message
+  output: finding.desc
+  uuid: finding.uid
+  hostname: device.name
+  output_fields.user.name: actor.user.name
+  output_fields.proc.name: process.name
+  output_fields.proc.cmdline: process.cmd_line
+  output_fields.fd.name: file.path
+  output_fields.fd.cip: src_endpoint.ip
+  output_fields.fd.sip: dst_endpoint.ip
+  output_fields.container.name: finding.evidence.container
+  output_fields.container.image.repository: finding.evidence.image
+  output_fields.k8s.ns.name: finding.evidence.namespace
+  output_fields.k8s.pod.name: finding.evidence.pod
+technique_fields: [tags]
+severity_field: priority
+severity_map:
+  emergency: 5
+  alert: 5
+  critical: 5
+  error: 3
+  warning: 2
+  notice: 1
+  informational: 1
+  info: 1
+  debug: 1
+time_field: time
+constants:
+  source_type: falco

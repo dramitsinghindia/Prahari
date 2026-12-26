@@ -1,0 +1,49 @@
+# Zeek's logs in JSON, posted by a log shipper. Zeek cannot send HTTP itself.
+#
+# Only notice.log carries `note`: a notice is Zeek's judgement, so a Finding. Any
+# other log (conn, dns, http, ssl) is stored as network activity.
+#
+# Zeek gives a notice no severity. The ladder raises the few that mean an attack
+# and calls the rest low.
+id: zeek
+vendor_name: Zeek
+product_name: Zeek
+class_uid: 4001
+class_name: Network Activity
+class_field: note
+class_map:
+  "*": {class_uid: 2001, class_name: Security Finding}
+activity_id: 1
+field_map:
+  note: message
+  msg: finding.desc
+  # The connection's id, which several alerts can share.
+  uid: connection_info.uid
+  sub: finding.evidence.detail
+  peer_descr: device.name
+  id.orig_h: src_endpoint.ip
+  id.orig_p: src_endpoint.port
+  id.resp_h: dst_endpoint.ip
+  id.resp_p: dst_endpoint.port
+  src: src_endpoint.ip
+  dst: dst_endpoint.ip
+  p: dst_endpoint.port
+  proto: connection_info.protocol_name
+severity_field: note
+severity_map:
+  intel::notice: 3
+  scan::address_scan: 3
+  scan::port_scan: 3
+  ssh::password_guessing: 3
+  ssh::login_by_password_guesser: 4
+  ftp::bruteforcing: 3
+  http::sql_injection_attacker: 3
+  http::sql_injection_victim: 3
+  heartbleed::ssl_heartbeat_attack: 3
+  heartbleed::ssl_heartbeat_attack_success: 4
+  teamcymrumalwarehashregistry::match: 4
+  "*": 2
+time_field: ts
+message_field: _path
+constants:
+  source_type: zeek

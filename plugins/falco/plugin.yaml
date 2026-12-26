@@ -4,10 +4,9 @@ version: "1.0.0"
 plugin_type: connector
 tier: stable
 description: >
-  Falco runtime security connector for Linux and Kubernetes. Receives JSON
-  rule-engine output over HTTP from falcosidekick or Falco's built-in HTTP
-  output plugin, optionally validating a shared-secret header on each
-  delivery. Push-driven — no API key required.
+  Falco runtime security events for Linux and Kubernetes. Falco pushes its rule
+  hits to an inbox address made with the Falco template, from its own HTTP
+  output or from falcosidekick.
 author: Prahari Core Team
 tags: [siem, runtime, kubernetes, linux, cncf, falco]
 homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/falco.py
@@ -15,26 +14,4 @@ license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:
   type: object
-  required: [webhook_path]
-  properties:
-    webhook_path:
-      type: string
-      description: "Path on the Prahari ingest service where Falco / falcosidekick POSTs events"
-      default: "/v1/webhooks/falco"
-    shared_secret:
-      type: string
-      description: "Optional shared secret validated against the X-Falco-Secret header"
-      secret: true
-    minimum_priority:
-      type: string
-      description: "Minimum Falco priority that will be accepted"
-      enum:
-        - DEBUG
-        - INFORMATIONAL
-        - NOTICE
-        - WARNING
-        - ERROR
-        - CRITICAL
-        - ALERT
-        - EMERGENCY
-      default: DEBUG
+  properties: {}

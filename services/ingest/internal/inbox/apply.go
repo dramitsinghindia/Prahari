@@ -1,6 +1,9 @@
 package inbox
 
 import (
+	"maps"
+	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -32,7 +35,7 @@ func (t *Template) Apply(payload map[string]any, tenantID, connectorRef, receive
 	// default rather than vanishing.
 	if t.ClassField != "" && len(t.ClassMap) > 0 {
 		if kind := getNestedString(payload, t.ClassField); kind != "" {
-			if o, ok := t.ClassMap[strings.ToLower(strings.TrimSpace(kind))]; ok {
+			if o, ok := lookupOrAny(t.ClassMap, kind); ok {
 				ocsf["class_uid"] = o.ClassUID
 				ocsf["class_name"] = o.ClassName
 				ocsf["category_uid"] = o.ClassUID / 1000
@@ -52,6 +55,8 @@ func (t *Template) Apply(payload map[string]any, tenantID, connectorRef, receive
 	}
 	if v := getNestedString(payload, timeField); v != "" {
 		ocsf["time"] = normaliseTime(v, receivedAt)
+	} else if epoch, ok := getNested(payload, timeField).(float64); ok && epoch > 0 && epoch < 1e11 {
+		ocsf["time"] = time.UnixMicro(int64(epoch * 1e6)).UTC().Format(time.RFC3339Nano)
 	} else {
 		ocsf["time"] = receivedAt
 	}
@@ -72,8 +77,13 @@ func (t *Template) Apply(payload map[string]any, tenantID, connectorRef, receive
 	}
 
 	// Field map — copy vendor paths onto OCSF paths.
-	for src, dst := range t.FieldMap {
-		if v := getNested(payload, src); v != nil {
+	//
+	// In sorted order, so two paths sharing a slot resolve the same way every
+	// time. "<NA>" is Falco for "no value": kept, every such event would share
+	// one user.
+	for _, src := range slices.Sorted(maps.Keys(t.FieldMap)) {
+		dst := t.FieldMap[src]
+		if v := getNested(payload, src); v != nil && v != "<NA>" {
 			setNested(ocsf, dst, v)
 		}
 	}
@@ -86,9 +96,12 @@ func (t *Template) Apply(payload map[string]any, tenantID, connectorRef, receive
 	if sevField == "" {
 		sevField = "severity"
 	}
-	if raw := getNestedString(payload, sevField); raw != "" {
-		key := strings.ToLower(strings.TrimSpace(raw))
-		if id, ok := t.SeverityMap[key]; ok {
+	raw := getNestedString(payload, sevField)
+	if n, ok := getNested(payload, sevField).(float64); ok {
+		raw = strconv.FormatFloat(n, 'f', -1, 64)
+	}
+	if raw != "" {
+		if id, ok := lookupOrAny(t.SeverityMap, raw); ok {
 			ocsf["severity_id"] = id
 			ocsf["severity"] = canonicalSeverity(id)
 		} else {
@@ -159,8 +172,19 @@ func canonicalSeverity(id int) string {
 	}
 }
 
+// lookupOrAny reads a map keyed on lower-cased vendor values, falling back to
+// its "*" entry for a value it does not list.
+func lookupOrAny[V any](m map[string]V, key string) (V, bool) {
+	if v, ok := m[strings.ToLower(strings.TrimSpace(key))]; ok {
+		return v, true
+	}
+	v, ok := m["*"]
+	return v, ok
+}
+
 // getNested walks dot-notation paths and returns the leaf, or nil if
-// any segment is missing. Arrays are not supported in the source path
+// any segment is missing. A key that itself contains dots, as Zeek's
+// "id.orig_h" and Falco's "user.name" do, is matched whole. Arrays are not supported in the source path
 // (vendor templates that need to address arrays are rare; if the user
 // hits one they can use a real connector).
 func getNested(m map[string]any, path string) any {
@@ -169,10 +193,13 @@ func getNested(m map[string]any, path string) any {
 	}
 	parts := strings.Split(path, ".")
 	var cur any = m
-	for _, p := range parts {
+	for i, p := range parts {
 		mm, ok := cur.(map[string]any)
 		if !ok {
 			return nil
+		}
+		if whole, ok := mm[strings.Join(parts[i:], ".")]; ok {
+			return whole
 		}
 		cur = mm[p]
 	}
@@ -222,7 +249,7 @@ func normaliseTime(s, fallback string) string {
 		"2006-01-02T15:04:05.000Z",
 		"2006-01-02T15:04:05Z",
 		"2006-01-02 15:04:05",
-		"2006-01-02T15:04:05.000-0700",
+		"2006-01-02T15:04:05-0700",
 		"01/02/2006 15:04:05",
 	}
 	for _, f := range formats {

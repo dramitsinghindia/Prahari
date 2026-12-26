@@ -1,89 +1,63 @@
 ---
 sidebar_position: 72
 title: Falco
-description: Receive Falco / falcosidekick runtime security events over HTTP into Prahari.
+description: Send Falco runtime security events to Prahari.
 ---
 
 # Falco
 
-The Falco connector receives **JSON rule hits over HTTP** from one of two sources:
+Falco sends its rule hits to Prahari. Each one becomes an alert unless Falco rates
+it Notice or lower.
 
-1. **falcosidekick HTTP output** — the de-facto forwarder that sits next to Falco, receives the rule-engine output, and fans it out to Prahari. Sends batched JSON arrays.
-2. **Falco's built-in HTTP output plugin** — Falco itself can POST events directly. Sends one event per request.
+## Set it up
 
-The connector accepts either shape. Events are normalised with `source: falco`, `category: siem`.
+**1. Create an address.** In **Connectors → Universal capture (push)** choose the
+**Falco** template and select **Mint URL**. Copy the address; it is shown once.
+Falco must be able to reach the host in it, so replace `localhost` with the ingest
+service's own name. See [universal capture](universal-capture.md).
 
-This connector is **push-based** — there is no polling and no API key. The poll loop drains an in-memory webhook buffer instead.
-
-## Prerequisites
-
-- A running **Falco** install (Linux node-agent or Kubernetes DaemonSet).
-- Either **falcosidekick ≥ 2.x** configured to forward to Prahari, *or* Falco's `http_output` plugin enabled directly.
-- (Optional) A shared secret to validate the `X-Falco-Secret` header on each delivery.
-
-## Setup walkthrough
-
-### 1. Add the connector in Prahari
-
-1. **Connectors → Add connector → Falco**.
-2. `webhook_path` = the path the Prahari ingest service exposes; defaults to `/v1/webhooks/falco`.
-3. `shared_secret` *(optional)* = a random 32-byte secret. Save it; you'll configure it on the Falco side next.
-4. `minimum_priority` = lowest Falco priority that will be accepted (drop everything below). Use `WARNING` in noisy environments, `DEBUG` for full firehose.
-5. **Save**.
-
-### 2. Point falcosidekick at Prahari
-
-In your `falcosidekick.yaml` (Helm `values.yaml` or stand-alone config):
+**2. Give it to Falco.** With falcosidekick:
 
 ```yaml
 webhook:
-  address: "https://prahari.acme.io/v1/webhooks/falco"
-  method: "POST"
-  customHeaders: "X-Falco-Secret: <your-shared-secret>"
+  address: "https://ingest.example.com/v1/inbox/<token>"
 ```
 
-Or, with the Falco built-in `http_output` plugin:
+Or straight from Falco, in `falco.yaml`:
 
 ```yaml
+json_output: true
 http_output:
   enabled: true
-  url: "https://prahari.acme.io/v1/webhooks/falco"
-  user_agent: "falco/0.x"
-  echo: false
+  url: "https://ingest.example.com/v1/inbox/<token>"
 ```
 
-(The built-in plugin doesn't support arbitrary headers; leave `shared_secret` blank in the Prahari connector if you use it directly.)
+`json_output` matters: without it Falco sends plain text, which is refused.
 
-## Severity mapping
+**3. Try it.** `docker exec -it <any container> sh` triggers Falco's *Terminal
+shell in container* rule. Falco rates it Notice, so look for it in the event
+search rather than the alert list.
 
-Falco's syslog-style priority ladder maps onto the Prahari five-tier ladder:
+The token in the address is the credential. Leave the signing secret blank: Falco
+does not sign its requests.
 
-| Falco priority | Prahari severity |
-|---|---|
-| `EMERGENCY` | `critical` |
-| `ALERT` | `critical` |
-| `CRITICAL` | `critical` |
-| `ERROR` | `medium` |
-| `WARNING` / `WARN` | `low` |
-| `NOTICE` | `info` |
-| `INFORMATIONAL` / `INFO` / `DEBUG` | `info` |
+## Severity
 
-In syslog ordering `EMERGENCY` and `ALERT` outrank `CRITICAL`, so all three
-share Prahari's top tier. Nothing from Falco maps to `high`.
+| Falco priority | Prahari severity | Alert |
+|---|---|---|
+| Emergency, Alert, Critical | critical | yes |
+| Error | medium | yes |
+| Warning | low | yes |
+| Notice, Informational, Debug | info | no, stored for searching |
 
-The `minimum_priority` field is enforced *server-side* before normalisation, so dropped events never count against ingest quotas.
+To raise an alert for a Notice rule, raise that rule's priority in Falco.
 
-## Webhook verification
+An alert carries the host, user, process and command line, the file or address
+involved, and the ATT&CK techniques in the rule's tags. The container, image and
+Kubernetes namespace and pod are kept with the event.
 
-If `shared_secret` is set, every incoming POST must include a matching `X-Falco-Secret` header. The connector uses a constant-time compare to avoid timing oracles. If the secret is blank, the endpoint accepts unauthenticated deliveries (acceptable for in-cluster traffic that's already mTLS-fronted; not recommended for internet-facing ingestion).
-
-## Troubleshooting
-
-**No events arriving** — confirm the Falco / falcosidekick pod can resolve the Prahari ingest hostname and that no NetworkPolicy is blocking egress. Test with `kubectl exec` + `curl`.
-
-**HTTP 401 on every POST** — the shared secret doesn't match. Compare the value in the Prahari connector edit screen with `customHeaders` in falcosidekick config; ensure no trailing newline.
-
-**All events drop with priority floor set** — Falco emits a lot of `DEBUG` / `INFORMATIONAL` traffic from default rules. Lowering `minimum_priority` will unblock those; but consider tuning the Falco ruleset instead so the noise doesn't reach Prahari.
+Falco has no API to poll, so the **Falco** entry under **Add connector** only
+points here.
 
 ## What this connector does **not** cover
 
@@ -101,14 +75,6 @@ If `shared_secret` is set, every incoming POST must include a matching `X-Falco-
 {/* Generated by scripts/generate_connector_docs.py from the connector's
     schema(). Edit the schema, not this table. */}
 
-| Field | Label | Type | Required | Default | Notes |
-|-------|-------|------|----------|---------|-------|
-| `webhook_path` | Webhook path | string | yes | `/v1/webhooks/falco` | Path on the Prahari ingest service where Falco / falcosidekick should POST events. |
-| `shared_secret` | Shared secret (optional) | secret | no | — | **encrypted at rest** · If set, each incoming request must include the matching value in the X-Falco-Secret header. |
-| `minimum_priority` | Minimum priority | select | no | `DEBUG` | Drop events whose Falco priority is below this threshold. Defaults to DEBUG so nothing is filtered server-side. · one of: `DEBUG`, `INFORMATIONAL`, `NOTICE`, `WARNING`, `ERROR`, `CRITICAL`, `ALERT`, `EMERGENCY` |
-
-:::note Credential handling
-`shared_secret` is encrypted at rest by the credential vault before the row is written, and decrypted only at poll time. The value is never logged and never returned by the API. See [credential vault](../operations/credentials.md).
-:::
+This connector takes no configuration.
 
 <!-- END GENERATED FIELD REFERENCE -->

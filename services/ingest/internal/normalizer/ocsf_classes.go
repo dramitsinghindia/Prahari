@@ -202,8 +202,9 @@ var connectorOCSFClass = map[string]connectorClass{
 	// decision taken on an HTTP request reaching an application.
 	"cloudflare_zt": {classUID: classHTTPActivity},
 	// Flow records and network-monitoring telemetry.
-	"aws_vpc_flow":  {classUID: classNetworkActivity},
-	"zeek_suricata": {classUID: classNetworkActivity},
+	"aws_vpc_flow": {classUID: classNetworkActivity},
+	// Its two engines read Suricata alerts and Zeek notices, not flows.
+	"zeek_suricata": {classUID: classSecurityFinding},
 	// extrahop is network-shaped and deliberately *not* 4001. RevealX reads
 	// /detections, not flows: each record has already passed the vendor's
 	// own correlation and carries a risk score, so it is a finding in the
@@ -399,9 +400,8 @@ var connectorOCSFClass = map[string]connectorClass{
 	"darktrace":        {genericReason: "NDR model breaches: already judged by the vendor"},
 	"greynoise":        {genericReason: "threat-intel verdicts on an address already observed"},
 	"wazuh":            {genericReason: "agent alerts above a rule-level threshold: judged by the vendor's ruleset"},
-	// Falco's connector drops anything below the configured priority, so
-	// what reaches ingest is a rule hit the operator asked to see.
-	"falco": {genericReason: "rule hits above a configured priority: the rule is the judgement"},
+	// Falco pushes to the `falco` inbox template; there is nothing to poll.
+	"falco": {genericReason: "rule hits: the rule is the judgement; they arrive through the falco inbox template", contextOnly: true},
 	// Netskope's connector reads /api/v2/events/data/alert, not the web
 	// traffic log, so what arrives is already an alert.
 	"netskope": {genericReason: "CASB alerts, not the web traffic log: already judged by the vendor"},

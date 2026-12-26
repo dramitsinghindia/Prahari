@@ -12,6 +12,7 @@ either engine via the `engine` selector.
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -25,7 +26,26 @@ _LIMIT = 500
 # Suricata alert.severity: 1 = highest priority.
 _SURICATA_SEV = {1: "high", 2: "medium", 3: "low"}
 # Zeek notice types that warrant elevation.
-_ZEEK_HIGH_NOTES = ("scan::", "intel::", "ssl::invalid", "sqlinjection", "teamcymru", "heartbleed")
+_ZEEK_HIGH_NOTES = (
+    "scan::",
+    "intel::",
+    "ssl::invalid",
+    "sqlinjection",
+    "teamcymru",
+    "heartbleed",
+    "password_guess",
+    "bruteforc",
+    "sql_injection",
+)
+
+
+def _when(value: Any) -> str | None:
+    """Ingest reads neither Suricata's `+0000` nor Zeek's epoch seconds."""
+    try:
+        when = datetime.fromtimestamp(value, UTC) if isinstance(value, int | float) else datetime.fromisoformat(str(value))
+    except (ValueError, OverflowError, OSError):
+        return None
+    return when.isoformat()
 
 
 class ZeekSuricataConnector(BaseConnector):
@@ -42,10 +62,9 @@ class ZeekSuricataConnector(BaseConnector):
             connector_name=cls.connector_name,
             category=cls.connector_category,
             description=(
-                "Pull network-detection events from a Zeek (notice.log) or "
-                "Suricata (eve.json alert) sensor's JSON spool. Suricata alert "
-                "severity (1=highest) and Zeek notice types map to the "
-                "five-tier ladder."
+                "Pull Suricata alerts or Zeek notices from an HTTP endpoint you "
+                "run that serves them as JSON. Neither sensor has one built in, "
+                "so most installations push instead: see the setup guide."
             ),
             docs_url="/docs/connectors/zeek_suricata",
             fields=[
@@ -129,7 +148,7 @@ class ZeekSuricataConnector(BaseConnector):
             "src_ip": raw.get("src_ip"),
             "dst_ip": raw.get("dest_ip"),
             "event_type": "zeek_suricata.suricata.alert",
-            "created_at": raw.get("timestamp"),
+            "created_at": _when(raw.get("timestamp")),
             "raw_event": raw,
         }
 
@@ -147,6 +166,6 @@ class ZeekSuricataConnector(BaseConnector):
             "src_ip": raw.get("id.orig_h") or raw.get("src"),
             "dst_ip": raw.get("id.resp_h") or raw.get("dst"),
             "event_type": "zeek_suricata.zeek.notice",
-            "created_at": raw.get("ts"),
+            "created_at": _when(raw.get("ts")),
             "raw_event": raw,
         }

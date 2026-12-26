@@ -65,7 +65,6 @@ func TestRoutineTelemetryIsNotPromotedAsAFinding(t *testing.T) {
 		{"cisco_umbrella", "one record per DNS lookup, verdict not blocked"},
 		{"zscaler", "one record per web request, action Allow"},
 		{"aws_vpc_flow", "one record per accepted flow"},
-		{"zeek_suricata", "network session telemetry"},
 		{"windows_event", "a Windows event id outside the high-risk set"},
 		{"auditd", "a syscall record with no matching audit key"},
 		{"google_workspace", "a routine Workspace activity"},
@@ -107,6 +106,7 @@ func TestVendorFindingsStillPromoteOnClass(t *testing.T) {
 		// stream are judgements, and demoting them would have silenced a
 		// medium-severity vendor finding.
 		"netskope", "proofpoint", "abnormal_security", "falco", "email_inbox",
+		"zeek_suricata",
 	} {
 		t.Run(connector, func(t *testing.T) {
 			ocsf := normalizeCanonical(t, connector, map[string]interface{}{

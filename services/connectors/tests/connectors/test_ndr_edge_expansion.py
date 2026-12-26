@@ -91,6 +91,14 @@ def test_zeek_intel_notice_is_medium():
     assert out["stream"] == "zeek"
 
 
+def test_sensor_times_reach_ingest_in_a_form_it_reads():
+    suricata = ZeekSuricataConnector(engine="suricata", spool_url="https://s", api_token="t")
+    zeek = ZeekSuricataConnector(engine="zeek", spool_url="https://s", api_token="t")
+    assert suricata.normalize({"timestamp": "2026-12-26T15:30:00.000000+0530"})["created_at"] == "2026-12-26T15:30:00+05:30"
+    assert zeek.normalize({"ts": 1798279200.0})["created_at"] == "2026-12-26T10:00:00+00:00"
+    assert zeek.normalize({})["created_at"] is None
+
+
 # ── Generic syslog / CEF ──────────────────────────────────────────────────────
 
 

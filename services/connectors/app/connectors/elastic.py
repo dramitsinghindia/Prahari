@@ -27,6 +27,9 @@ from app.federated.translators import to_esql
 
 logger = structlog.get_logger()
 
+#: Alerts read per poll, oldest first. ES|QL's own ceiling is 10,000 rows.
+_ALERT_LIMIT = 5000
+
 
 class ElasticConnector(BaseConnector):
     connector_id = "elastic"
@@ -178,7 +181,10 @@ class ElasticConnector(BaseConnector):
 
     async def fetch_alerts(self, since_seconds: int = 300) -> list[dict[str, Any]]:
         # Elastic Security stores detection rule alerts in this hidden index pattern.
-        esql = f"FROM .alerts-security.alerts-* | WHERE @timestamp > NOW() - {since_seconds} seconds | LIMIT 100"
+        esql = (
+            f"FROM .alerts-security.alerts-* | WHERE @timestamp > NOW() - {since_seconds} seconds "
+            f"| SORT @timestamp ASC | LIMIT {_ALERT_LIMIT}"
+        )
         async with httpx.AsyncClient(timeout=60.0, verify=self._ssl_verify) as client:
             resp = await client.post(
                 f"{self._base_url}/_query",
@@ -248,6 +254,14 @@ class ElasticConnector(BaseConnector):
             "severity": severity_map.get(severity, "medium"),
             "hostname": _ecs(raw, "host.name"),
             "username": _ecs(raw, "user.name"),
+            "src_ip": _ecs(raw, "source.ip"),
+            "dst_ip": _ecs(raw, "destination.ip"),
+            "process_name": _ecs(raw, "process.name"),
+            "command_line": _ecs(raw, "process.command_line"),
+            "file_path": _ecs(raw, "file.path"),
+            "sha256": _ecs(raw, "file.hash.sha256") or _ecs(raw, "process.hash.sha256"),
+            "sha1": _ecs(raw, "file.hash.sha1") or _ecs(raw, "process.hash.sha1"),
+            "md5": _ecs(raw, "file.hash.md5") or _ecs(raw, "process.hash.md5"),
             "raw_event": raw,
             "created_at": raw.get("@timestamp"),
         }
@@ -264,10 +278,15 @@ def _ecs(raw: dict[str, Any], path: str) -> Any:
     nothing for the other.
     """
     if raw.get(path) not in (None, ""):
-        return raw[path]
+        return _first(raw[path])
     node: Any = raw
     for part in path.split("."):
         if not isinstance(node, dict):
             return None
         node = node.get(part)
-    return node if node not in (None, "") else None
+    return _first(node) if node not in (None, "") else None
+
+
+def _first(value: Any) -> Any:
+    """ES|QL returns a field that holds several values as a list."""
+    return next(iter(value), None) if isinstance(value, list) else value

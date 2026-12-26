@@ -1,7 +1,7 @@
 {
   "$schema": "https://example.com/schemas/marketplace/v1.json",
   "version": "1.0.0",
-  "generated": "2026-12-26T09:47:26Z",
+  "generated": "2026-12-26T11:03:02Z",
   "categories": [
     {
       "id": "playbooks",
@@ -254552,7 +254552,7 @@
       "id": "falco",
       "type": "plugin",
       "name": "Falco (Runtime Security)",
-      "description": "Falco runtime security connector for Linux and Kubernetes. Receives JSON rule-engine output over HTTP from falcosidekick or Falco's built-in HTTP output plugin, optionally validating a shared-secret header on each delivery. Push-driven \u2014 no API key required.",
+      "description": "Falco runtime security events for Linux and Kubernetes. Falco pushes its rule hits to an inbox address made with the Falco template, from its own HTTP output or from falcosidekick.",
       "version": "1.0.0",
       "author": "Prahari Core Team",
       "tags": [
@@ -254573,7 +254573,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/falco/plugin.yaml",
-      "sha256": "c99c3787578be37aa3ed62c8302dda8eb0eea17b15971df1dcb22bf1efa9cdc7"
+      "sha256": "250dcf3fcd78e30a1dc26a16b70eb1e3bc0dbb1015e2b88697cce5f20ab39969"
     },
     {
       "id": "fleetdm",

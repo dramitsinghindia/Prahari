@@ -522,6 +522,9 @@ Source: [`services/ingest/internal/config/config.go`](https://github.com/dramits
 | `VULN_CORREL_ENABLED` | `false` | Toggle CVE correlation against ingested events |
 | `VULN_KAFKA_TOPIC` | `security.vulnerabilities` | Topic for emitted vulnerability findings |
 | `NVD_API_KEY` | — | NVD API key (raises NVD rate limits when set) |
+| `PRAHARI_SYSLOG_ENABLED` | `false` | Receive syslog. `infra/compose/docker-compose.syslog.yml` turns it on and opens the port. |
+| `PRAHARI_SYSLOG_TOKEN` | empty | An inbox token made with the Syslog template. |
+| `PRAHARI_SYSLOG_TIMEZONE` | `UTC` | The zone name, such as `Asia/Kolkata`, for devices that send local time and no zone. |
 
 ---
 
@@ -589,6 +592,18 @@ All variables use the `PURPLE_TEAM_` prefix.
 | `PURPLE_TEAM_PORT` | `8006` | HTTP listener port |
 
 ---
+
+## Threat intelligence service (`services/threatintel`)
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `MISP_URL` | empty | Address of your MISP server. Empty means MISP is not read. |
+| `MISP_API_KEY` | empty | A MISP automation key with read access. |
+| `MISP_VERIFY_SSL` | `true` | `false` accepts a self-signed certificate. |
+| `OPENCTI_URL` | empty | Address of your OpenCTI server. Empty means OpenCTI is not read. |
+| `OPENCTI_TOKEN` | empty | The API token of an OpenCTI user with read access. |
+| `OPENCTI_VERIFY_SSL` | `true` | `false` accepts a self-signed certificate. |
+| `OPENCTI_POLL_INTERVAL` | `1800` | Seconds between reads. |
 
 ## Web app (`apps/web`)
 

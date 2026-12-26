@@ -1779,68 +1779,9 @@
     "category": "siem",
     "connector_id": "falco",
     "connector_name": "Falco",
-    "description": "Falco runtime security events for Linux and Kubernetes. Receives JSON rule hits over HTTP, either from falcosidekick or from Falco's built-in HTTP output plugin. Optionally validates a shared-secret header on each delivery.",
+    "description": "Falco runtime security events for Linux and Kubernetes. Falco sends its events to Prahari, so there is nothing to connect to. Under Connectors, Universal capture (push), create an address with the Falco template and give it to Falco.",
     "docs_url": "/docs/connectors/falco",
-    "fields": [
-      {
-        "default": "/v1/webhooks/falco",
-        "help_text": "Path on the Prahari ingest service where Falco / falcosidekick should POST events.",
-        "label": "Webhook path",
-        "name": "webhook_path",
-        "placeholder": "/v1/webhooks/falco",
-        "required": true,
-        "type": "string"
-      },
-      {
-        "help_text": "If set, each incoming request must include the matching value in the X-Falco-Secret header.",
-        "label": "Shared secret (optional)",
-        "name": "shared_secret",
-        "required": false,
-        "type": "secret"
-      },
-      {
-        "default": "DEBUG",
-        "help_text": "Drop events whose Falco priority is below this threshold. Defaults to DEBUG so nothing is filtered server-side.",
-        "label": "Minimum priority",
-        "name": "minimum_priority",
-        "options": [
-          {
-            "label": "DEBUG (everything)",
-            "value": "DEBUG"
-          },
-          {
-            "label": "INFORMATIONAL",
-            "value": "INFORMATIONAL"
-          },
-          {
-            "label": "NOTICE",
-            "value": "NOTICE"
-          },
-          {
-            "label": "WARNING",
-            "value": "WARNING"
-          },
-          {
-            "label": "ERROR",
-            "value": "ERROR"
-          },
-          {
-            "label": "CRITICAL",
-            "value": "CRITICAL"
-          },
-          {
-            "label": "ALERT",
-            "value": "ALERT"
-          },
-          {
-            "label": "EMERGENCY",
-            "value": "EMERGENCY"
-          }
-        ],
-        "required": false,
-        "type": "select"
-      }
-    ],
+    "fields": [],
     "oauth": {
       "supported_in_hosted": false
     }
@@ -4336,7 +4277,7 @@
     "category": "ndr",
     "connector_id": "zeek_suricata",
     "connector_name": "Zeek / Suricata NDR",
-    "description": "Pull network-detection events from a Zeek (notice.log) or Suricata (eve.json alert) sensor's JSON spool. Suricata alert severity (1=highest) and Zeek notice types map to the five-tier ladder.",
+    "description": "Pull Suricata alerts or Zeek notices from an HTTP endpoint you run that serves them as JSON. Neither sensor has one built in, so most installations push instead: see the setup guide.",
     "docs_url": "/docs/connectors/zeek_suricata",
     "fields": [
       {

@@ -15,6 +15,25 @@ import structlog
 logger = structlog.get_logger(__name__)
 
 
+def _split(attr: dict[str, Any]) -> list[tuple[Any, Any]]:
+    """The indicators in one attribute.
+
+    MISP joins two values in one, as `ip-dst|port` and `filename|sha256`. Nothing
+    ever sees that joined text, so it could never match. The port and the file
+    name are dropped: neither identifies anything alone.
+    """
+    kind, value = str(attr.get("type") or ""), str(attr.get("value") or "")
+    left, bar, right = kind.partition("|")
+    first, split, second = value.partition("|")
+    if not bar or not split:
+        return [(attr.get("type"), attr.get("value"))]
+    if left == "filename":
+        return [(right, second)]
+    if kind == "domain|ip":
+        return [("domain", first), ("ip-dst", second)]
+    return [(left, first)]
+
+
 class MispClient:
     """
     Async MISP REST API client.
@@ -88,12 +107,19 @@ class MispClient:
                 return None
 
     def extract_iocs(self, event: dict[str, Any]) -> list[dict[str, Any]]:
-        """Extract IOC attributes from a MISP event dict."""
+        """Extract IOC attributes from a MISP event dict.
+
+        MISP keeps related attributes together in objects (a file's name and
+        hashes, a domain and its address), and most events use them.
+        """
         iocs: list[dict[str, Any]] = []
-        for attr in event.get("Attribute", []):
+        attributes = list(event.get("Attribute") or [])
+        for obj in event.get("Object") or []:
+            attributes.extend(obj.get("Attribute") or [])
+        for attr, ioc_type, value in ((a, t, v) for a in attributes for t, v in _split(a)):
             ioc = {
-                "type": attr.get("type"),
-                "value": attr.get("value"),
+                "type": ioc_type,
+                "value": value,
                 "category": attr.get("category"),
                 "to_ids": attr.get("to_ids", False),
                 "comment": attr.get("comment", ""),

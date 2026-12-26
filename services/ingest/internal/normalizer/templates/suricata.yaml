@@ -1,0 +1,39 @@
+# Suricata's eve.json, posted by a log shipper. Suricata cannot send HTTP itself.
+#
+# eve.json mixes alerts with a record of every flow, DNS lookup and TLS session.
+# Only an alert is a Finding; the rest is stored as network activity.
+id: suricata
+vendor_name: Suricata
+product_name: Suricata
+class_uid: 4001
+class_name: Network Activity
+class_field: event_type
+class_map:
+  alert: {class_uid: 2001, class_name: Security Finding}
+activity_id: 1
+field_map:
+  alert.signature: message
+  alert.category: finding.types
+  alert.signature_id: metadata.event_code
+  alert.action: activity_name
+  # The connection's id, which several alerts can share.
+  flow_id: connection_info.uid
+  host: device.name
+  src_ip: src_endpoint.ip
+  src_port: src_endpoint.port
+  dest_ip: dst_endpoint.ip
+  dest_port: dst_endpoint.port
+  proto: connection_info.protocol_name
+  http.url: http_request.url.text
+  fileinfo.filename: file.name
+technique_fields: [alert.metadata.mitre_technique_id]
+severity_field: alert.severity
+severity_map:
+  "1": 4
+  "2": 3
+  "3": 2
+  "*": 2
+time_field: timestamp
+message_field: event_type
+constants:
+  source_type: suricata

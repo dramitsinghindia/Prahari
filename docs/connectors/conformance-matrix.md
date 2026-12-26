@@ -48,7 +48,7 @@
 | eset_protect | edr | 3 | 1 | 1 | ✅ | ✅ | ✅ |
 | exabeam | siem | 4 | 2 | 2 | ✅ | ✅ | ✅ |
 | extrahop | ndr | 4 | 1 | 1 | ✅ | ✅ | ✅ |
-| falco | siem | 3 | 1 | 2 | ✅ | ✅ | ✅ |
+| falco | siem | 0 | 0 | 2 | ✅ | ✅ | ✅ |
 | fleetdm | edr | 4 | 1 | 4 | ✅ | ✅ | ✅ |
 | gcp_cloud_audit | cloud | 2 | 1 | 1 | ✅ | ✅ | ✅ |
 | gcp_pubsub | cloud | 4 | 1 | 2 | ✅ | ✅ | ✅ |

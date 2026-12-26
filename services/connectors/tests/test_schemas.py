@@ -59,7 +59,8 @@ def test_schema_metadata_is_well_formed(registry):
         assert schema.connector_name, f"{cls.__name__}: connector_name is empty"
         assert schema.category in ALLOWED_CATEGORIES, f"{cls.__name__}: category {schema.category!r} not in {ALLOWED_CATEGORIES}"
         assert schema.description, f"{cls.__name__}: description is empty"
-        assert schema.fields, f"{cls.__name__}: at least one field is required"
+        # Falco pushes and has nothing to connect to; its card only says where to point it.
+        assert schema.fields or cls.connector_id == "falco", f"{cls.__name__}: at least one field is required"
 
 
 def test_schema_fields_are_well_formed(registry):

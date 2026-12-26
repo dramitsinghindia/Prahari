@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   failed sign-ins raise one. Start with
   `-f infra/compose/docker-compose.syslog.yml`.
 - **`PRAHARI_SYSLOG_TIMEZONE`** for devices that send local time and no zone.
+- **Push addresses for Falco, Suricata and Zeek.** Under Connectors, Universal
+  capture, choose the sensor's template and give it the address.
 - **DefSIEM connector.** Reads a DefSIEM server's alerts with their host, user,
   program, file hash and ATT&CK technique.
 - **Respond through Kavach EDR.** With the manager API filled in on the Wazuh
@@ -26,6 +28,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **The syslog listener can be turned on under Docker Compose.** Its settings
   never reached the container and its port was not published.
+- **Falco can send to Prahari.** Its guide named an address that did not exist.
+  An existing Falco connector can be deleted; make a push address instead.
+- **OpenCTI works under Docker Compose.** Its settings never reached the service,
+  and neither did `MISP_VERIFY_SSL`.
+- **MISP objects are read**, and joined values such as `ip-dst|port` are split so
+  they can match. Most file hashes in MISP are in objects.
+- **Elastic alerts keep their addresses, process, command line and file hash**,
+  and a poll reads 5,000 alerts instead of 100.
+- **Medium and low Suricata alerts and Zeek notices raise alerts** through the
+  Zeek / Suricata connector. They were filed as ordinary traffic.
 - **Wazuh and Kavach alerts carry who, what and where.** The user, program,
   command, file hash and addresses stayed inside the original record, so nothing
   could be correlated or searched by them.
