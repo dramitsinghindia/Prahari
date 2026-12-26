@@ -137,12 +137,15 @@ reason = "First-party connector recurrence regression: source-event identity thr
 [[allow]]
 paths = [
   "services/actions/app/clients/factories.py",
+  "services/actions/app/clients/wazuh_client.py",
   "services/actions/app/live_actions/vendor_breadth.py",
   "services/actions/app/services/credential_resolver.py",
   "services/actions/app/services/rollback.py",
   "services/actions/app/services/verification.py",
   "services/actions/tests/test_live_action_builtins.py",
+  "services/actions/tests/test_wazuh_client.py",
   "services/ingest/internal/activity/actor.go",
+  "services/ingest/internal/normalizer/endpoint_observables_test.go",
   "docs/audit/executor-arms.json",
 ]
 names = ["Wazuh"]
